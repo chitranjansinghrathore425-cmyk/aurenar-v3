@@ -1,7 +1,7 @@
 
 import { supabase } from "./supabase.js";
 
-/* AURENAR — Storefront compatible with the current SQL schema */
+/* AURENAR — Storefront */
 
 const CART_KEY = "aurenar_cart";
 const WISH_KEY = "aurenar_wishlist";
@@ -11,36 +11,12 @@ const all = selector => [...document.querySelectorAll(selector)];
 
 let products = [];
 let activeFilter = "all";
-
-const fallbackProducts = [
-  {
-    id: "fallback-1",
-    name: "White Linen Shirt",
-    price: 1499,
-    image_url: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=85",
-    category: "men",
-    sizes: ["S", "M", "L", "XL"],
-    description: "A clean linen essential."
-  },
-  {
-    id: "fallback-2",
-    name: "Noir Overshirt",
-    price: 1899,
-    image_url: "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1000&q=85",
-    category: "men",
-    sizes: ["S", "M", "L", "XL"],
-    description: "A structured everyday layer."
-  },
-  {
-    id: "fallback-3",
-    name: "Stone Trousers",
-    price: 1799,
-    image_url: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1000&q=85",
-    category: "men",
-    sizes: ["30", "32", "34", "36"],
-    description: "Relaxed tailored trousers."
-  }
-];
+let cart = readArray(CART_KEY).map(item => ({
+  id: String(item.id),
+  size: item.size || "",
+  qty: Math.max(1, Number(item.qty || item.quantity || 1))
+}));
+let wishlist = readArray(WISH_KEY).map(String);
 
 function readArray(key) {
   try {
@@ -50,9 +26,6 @@ function readArray(key) {
     return [];
   }
 }
-
-let cart = readArray(CART_KEY);
-let wishlist = readArray(WISH_KEY).map(String);
 
 function saveCart() {
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -76,37 +49,52 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function getImage(product) {
-  if (Array.isArray(product.images) && product.images.length) {
-    return product.images[0];
+function safeImage(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return ["http:", "https:"].includes(parsed.protocol)
+      ? parsed.href
+      : "";
+  } catch {
+    return "";
   }
-
-  if (typeof product.images === "string" && product.images.trim()) {
-    try {
-      const parsed = JSON.parse(product.images);
-      if (Array.isArray(parsed) && parsed[0]) return parsed[0];
-    } catch {
-      return product.images;
-    }
-  }
-
-  return product.image_url || "";
 }
 
 function normalizeProduct(product) {
-  let sizes = product.sizes;
+  let images = [];
 
+  if (Array.isArray(product.images)) {
+    images = product.images;
+  } else if (typeof product.images === "string") {
+    try {
+      const parsed = JSON.parse(product.images);
+      if (Array.isArray(parsed)) images = parsed;
+    } catch {
+      if (product.images.trim()) images = [product.images.trim()];
+    }
+  }
+
+  if (product.image_url) images.unshift(product.image_url);
+
+  images = [...new Set(images.map(safeImage).filter(Boolean))];
+
+  let sizes = product.sizes;
   if (typeof sizes === "string") {
     try {
       sizes = JSON.parse(sizes);
     } catch {
-      sizes = sizes.split(",").map(size => size.trim());
+      sizes = sizes.split(",").map(size => size.trim()).filter(Boolean);
     }
   }
 
   return {
     ...product,
-    sizes: Array.isArray(sizes) ? sizes : ["S", "M", "L", "XL"]
+    id: String(product.id),
+    name: product.name || "AURENAR Piece",
+    price: Number(product.price || 0),
+    images,
+    sizes: Array.isArray(sizes) ? sizes : []
   };
 }
 
@@ -127,45 +115,60 @@ function toast(message) {
 
 async function loadProducts() {
   const status = $("productStatus");
+  const container = $("products");
+
+  if (status) status.textContent = "Loading collection…";
 
   try {
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,price,image_url,category,sizes,description,is_active,created_at")
+      .select("*")
       .eq("is_active", true)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
     products = (data || []).map(normalizeProduct);
-  } catch (error) {
-    console.error("AURENAR product loading error:", error);
-    products = [];
-  }
 
-  if (!products.length) {
-    products = fallbackProducts.map(normalizeProduct);
+    // Keep only cart entries whose products are still active.
+    cart = cart.filter(item =>
+      products.some(product => product.id === item.id)
+    );
+    saveCart();
 
-    if (status) {
-      status.textContent = "Preview collection";
+    renderProducts();
+    updateBagCount();
+    renderBag();
+    updateWishlistButton();
+
+    if (status && !products.length) {
+      status.textContent = "The collection is being prepared.";
     }
+  } catch (error) {
+    console.error("AURENAR catalogue error:", error);
+    products = [];
+
+    if (status) status.textContent = "Collection could not be loaded.";
+    if (container) {
+      container.innerHTML =
+        '<div class="empty-products">Unable to load the collection. Please try again later.</div>';
+    }
+
+    updateBagCount();
+    renderBag();
   }
-
-  renderProducts();
-  updateBagCount();
-  renderBag();
-  updateWishlistButton();
 }
-
-/* FILTERS */
 
 function filteredProducts() {
   if (activeFilter === "all") return products;
 
-  return products.filter(product => {
-    const category = String(product.category || "").toLowerCase();
-    return category === activeFilter;
-  });
+  return products.filter(product =>
+    String(product.category || "").toLowerCase() === activeFilter
+  );
+}
+
+function getProductImage(product) {
+  return product.images[0] || "";
 }
 
 /* PRODUCT CARDS */
@@ -177,28 +180,26 @@ function renderProducts() {
   const visible = filteredProducts();
   const status = $("productStatus");
 
-  if (status && !status.textContent.includes("Preview")) {
+  if (status && !status.textContent.includes("could not")) {
     status.textContent =
       `${visible.length} ${visible.length === 1 ? "piece" : "pieces"}`;
   }
 
   if (!visible.length) {
     container.innerHTML =
-      '<div class="empty-products">No pieces available in this collection.</div>';
+      '<div class="empty-products">No pieces available in this collection yet.</div>';
     return;
   }
 
   container.innerHTML = visible.map(product => {
-    const image = getImage(product);
-    const saved = wishlist.includes(String(product.id));
+    const image = getProductImage(product);
+    const saved = wishlist.includes(product.id);
+    const href = `/product.html?id=${encodeURIComponent(product.id)}`;
 
     return `
       <article class="product-card">
         <div class="photo">
-          <a
-            href="/product.html?id=${encodeURIComponent(product.id)}"
-            aria-label="${escapeHTML(product.name)}"
-          >
+          <a href="${href}" aria-label="${escapeHTML(product.name)}">
             ${
               image
                 ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
@@ -212,18 +213,11 @@ function renderProducts() {
             data-wishlist="${escapeHTML(product.id)}"
             aria-label="${saved ? "Remove from wishlist" : "Add to wishlist"}"
             aria-pressed="${saved}"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7C3.2 5.8 5.3 4 7.8 4c1.7 0 3.3.9 4.2 2.3C12.9 4.9 14.5 4 16.2 4c2.5 0 4.6 1.8 4.6 4.7Z"></path>
-            </svg>
-          </button>
+          >♡</button>
         </div>
 
         <div class="info">
-          <a
-            href="/product.html?id=${encodeURIComponent(product.id)}"
-            class="product-link"
-          >
+          <a href="${href}" class="product-link">
             <div class="name">${escapeHTML(product.name)}</div>
             <div class="price">${money(product.price)}</div>
           </a>
@@ -232,9 +226,7 @@ function renderProducts() {
             type="button"
             class="cardbtn"
             data-add="${escapeHTML(product.id)}"
-          >
-            ADD TO BAG
-          </button>
+          >ADD TO BAG</button>
         </div>
       </article>
     `;
@@ -277,7 +269,7 @@ function showWishlist() {
   if (input) input.value = "";
 
   const saved = products.filter(product =>
-    wishlist.includes(String(product.id))
+    wishlist.includes(product.id)
   );
 
   results.innerHTML = saved.length
@@ -292,40 +284,60 @@ function showWishlist() {
           </button>
         </div>
       `).join("")
-    : '<p class="msg">Your wishlist is empty. Save a piece you love.</p>';
+    : '<p class="msg">Your wishlist is empty.</p>';
 
   openDrawer("searchDrawer");
 }
 
-/* BAG */
+/* BAG — shares the same storage format as product.js */
 
 function addToBag(id) {
-  const product = products.find(item => String(item.id) === String(id));
+  const product = products.find(item => item.id === String(id));
   if (!product) return;
 
-  const existing = cart.find(item => String(item.id) === String(id));
+  const size = product.sizes[0] || "";
+
+  const existing = cart.find(item =>
+    item.id === product.id && item.size === size
+  );
 
   if (existing) {
-    existing.qty = Number(existing.qty || 1) + 1;
+    existing.qty += 1;
   } else {
-    cart.push({ id: product.id, qty: 1 });
+    cart.push({
+      id: product.id,
+      size,
+      qty: 1
+    });
   }
 
   saveCart();
   updateBagCount();
   renderBag();
 
-  toast("Added to bag");
+  toast(size ? `Added to bag · Size ${size}` : "Added to bag");
   openDrawer("bagDrawer");
 }
 
-function changeQuantity(id, amount) {
-  const item = cart.find(entry => String(entry.id) === String(id));
+function changeQuantity(id, size, amount) {
+  const item = cart.find(entry =>
+    entry.id === String(id) && entry.size === (size || "")
+  );
+
   if (!item) return;
 
-  item.qty = Number(item.qty || 1) + amount;
+  item.qty += amount;
+  cart = cart.filter(entry => entry.qty > 0);
 
-  cart = cart.filter(entry => item !== entry || item.qty > 0);
+  saveCart();
+  updateBagCount();
+  renderBag();
+}
+
+function removeCartItem(id, size) {
+  cart = cart.filter(item =>
+    !(item.id === String(id) && item.size === (size || ""))
+  );
 
   saveCart();
   updateBagCount();
@@ -346,12 +358,6 @@ function renderBag() {
   const foot = $("bagFoot");
   if (!body) return;
 
-  cart = cart.filter(item =>
-    products.some(product => String(product.id) === String(item.id))
-  );
-
-  saveCart();
-
   if (!cart.length) {
     body.innerHTML = '<p class="msg">Your bag is empty.</p>';
     if (foot) foot.innerHTML = "";
@@ -363,15 +369,24 @@ function renderBag() {
 
   body.innerHTML = cart.map(item => {
     const product = products.find(
-      candidate => String(candidate.id) === String(item.id)
+      candidate => candidate.id === item.id
     );
 
-    if (!product) return "";
+    if (!product) {
+      return `
+        <div class="bagrow">
+          <p>Product unavailable</p>
+          <button type="button"
+            data-remove-id="${escapeHTML(item.id)}"
+            data-remove-size="${escapeHTML(item.size)}">REMOVE</button>
+        </div>
+      `;
+    }
 
-    const lineTotal = Number(product.price || 0) * Number(item.qty || 1);
+    const lineTotal = product.price * item.qty;
     subtotal += lineTotal;
 
-    const image = getImage(product);
+    const image = getProductImage(product);
 
     return `
       <div class="bagrow">
@@ -384,13 +399,29 @@ function renderBag() {
         <div>
           <strong>${escapeHTML(product.name)}</strong>
           <br>
+          <span class="msg">Size: ${escapeHTML(item.size || "Not selected")}</span>
+          <br>
           <span class="msg">${money(product.price)}</span>
         </div>
 
         <div>
-          <button type="button" data-quantity="${escapeHTML(product.id)}" data-change="-1" aria-label="Decrease quantity">−</button>
-          <span>${Number(item.qty || 1)}</span>
-          <button type="button" data-quantity="${escapeHTML(product.id)}" data-change="1" aria-label="Increase quantity">+</button>
+          <button type="button"
+            data-quantity="${escapeHTML(product.id)}"
+            data-size="${escapeHTML(item.size)}"
+            data-change="-1"
+            aria-label="Decrease quantity">−</button>
+
+          <span>${item.qty}</span>
+
+          <button type="button"
+            data-quantity="${escapeHTML(product.id)}"
+            data-size="${escapeHTML(item.size)}"
+            data-change="1"
+            aria-label="Increase quantity">+</button>
+
+          <button type="button"
+            data-remove-id="${escapeHTML(product.id)}"
+            data-remove-size="${escapeHTML(item.size)}">REMOVE</button>
         </div>
       </div>
     `;
@@ -436,6 +467,8 @@ function openDrawer(id) {
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
 
+  document.body.style.overflow = "hidden";
+
   if (overlay) {
     overlay.hidden = false;
     requestAnimationFrame(() => overlay.classList.add("open"));
@@ -453,12 +486,16 @@ function closeDrawers() {
   if (overlay) {
     overlay.classList.remove("open");
     setTimeout(() => {
-      if (!document.querySelector(".drawer.open")) overlay.hidden = true;
+      if (!document.querySelector(".drawer.open")) {
+        overlay.hidden = true;
+      }
     }, 250);
   }
+
+  document.body.style.overflow = "";
 }
 
-/* SEARCH — name, category, and description */
+/* SEARCH */
 
 function searchProducts(query) {
   const results = $("searchResults");
@@ -467,7 +504,8 @@ function searchProducts(query) {
   const term = String(query || "").trim().toLowerCase();
 
   if (!term) {
-    results.innerHTML = '<p class="msg">Search the AURENAR collection.</p>';
+    results.innerHTML =
+      '<p class="msg">Search the AURENAR collection.</p>';
     return;
   }
 
@@ -475,7 +513,9 @@ function searchProducts(query) {
     const searchable = [
       product.name,
       product.category,
-      product.description
+      product.description,
+      product.colour,
+      product.material
     ].join(" ").toLowerCase();
 
     return searchable.includes(term);
@@ -483,7 +523,8 @@ function searchProducts(query) {
 
   results.innerHTML = matches.length
     ? matches.map(product => `
-        <a class="search-result" href="/product.html?id=${encodeURIComponent(product.id)}">
+        <a class="search-result"
+          href="/product.html?id=${encodeURIComponent(product.id)}">
           <span>${escapeHTML(product.name)}</span>
           <span>${money(product.price)} ↗</span>
         </a>
@@ -501,14 +542,10 @@ function renderAccount() {
     <div class="account-panel">
       <p class="eyebrow">AURENAR ACCOUNT</p>
       <h3>Your account</h3>
-      <p class="msg">
-        Account sign-in and order history can be connected here.
-      </p>
-      <a
-        href="/checkout.html"
+      <p class="msg">Sign-in and order history will be available here.</p>
+      <a href="/checkout.html"
         class="primary"
-        style="display:block;text-align:center;margin-top:25px"
-      >
+        style="display:block;text-align:center;margin-top:25px">
         CONTINUE TO CHECKOUT
       </a>
     </div>
@@ -522,7 +559,6 @@ document.addEventListener("click", event => {
 
   if (filter) {
     event.preventDefault();
-
     activeFilter = filter.dataset.filter || "all";
 
     all(".filter").forEach(button => {
@@ -533,13 +569,7 @@ document.addEventListener("click", event => {
     });
 
     renderProducts();
-
-    const mobileNav = $("mobileNav");
-    if (mobileNav) {
-      mobileNav.classList.remove("open");
-      mobileNav.setAttribute("aria-hidden", "true");
-    }
-
+    $("mobileNav")?.classList.remove("open");
     return;
   }
 
@@ -571,7 +601,18 @@ document.addEventListener("click", event => {
     event.preventDefault();
     changeQuantity(
       quantity.dataset.quantity,
+      quantity.dataset.size,
       Number(quantity.dataset.change)
+    );
+    return;
+  }
+
+  const removeItem = event.target.closest("[data-remove-id]");
+  if (removeItem) {
+    event.preventDefault();
+    removeCartItem(
+      removeItem.dataset.removeId,
+      removeItem.dataset.removeSize
     );
     return;
   }
@@ -615,9 +656,8 @@ document.addEventListener("click", event => {
 
   if (event.target.closest("#checkoutButton")) {
     closeDrawers();
-    const checkout = $("checkoutDrawer");
 
-    if (checkout) {
+    if ($("checkoutDrawer")) {
       openDrawer("checkoutDrawer");
     } else {
       window.location.href = "/checkout.html";
@@ -631,17 +671,11 @@ document.addEventListener("input", event => {
   }
 });
 
-document.addEventListener("submit", event => {
-  if (event.target.id === "checkoutForm") {
-    event.preventDefault();
-    toast("Online payment is not connected yet.");
-  }
-});
-
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeDrawers();
 });
 
 /* START */
 
+updateBagCount();
 loadProducts();
