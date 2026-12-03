@@ -2,1085 +2,684 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0b">
-  <meta name="description" content="AURENAR — Contemporary fashion, distinctive silhouettes and considered everyday clothing.">
-  <meta name="robots" content="index, follow">
-  <title>AURENAR — Contemporary Fashion</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg:#0b0b0b;
-      --surface:#141414;
-      --text:#f1eee9;
-      --muted:#99938d;
-      --line:rgba(255,255,255,.14);
-      --red:#84262c;
-      --gold:#b39a70;
-      --sans:'DM Sans',sans-serif;
-      --display:'Manrope',sans-serif;
-      --page:1440px;
-    }
-
-    * { box-sizing:border-box; }
-
-    html {
-      scroll-behavior:smooth;
-      scroll-padding-top:100px;
-    }
-
-    body {
-      margin:0;
-      min-width:320px;
-      background:var(--bg);
-      color:var(--text);
-      font-family:var(--sans);
-      -webkit-font-smoothing:antialiased;
-    }
-
-    body.drawer-open { overflow:hidden; }
-
-    img { display:block; max-width:100%; }
-    a { color:inherit; text-decoration:none; }
-    button,input { font:inherit; }
-    button { color:inherit; cursor:pointer; }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible {
-      outline:2px solid var(--gold);
-      outline-offset:3px;
-    }
-
-    ::selection { background:var(--red); color:white; }
-    [hidden] { display:none!important; }
-
-    .wrap {
-      width:min(calc(100% - 56px),var(--page));
-      margin-inline:auto;
-    }
-
-    .announcement {
-      min-height:30px;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      padding:6px 12px;
-      background:#181513;
-      color:#d3c8b9;
-      text-align:center;
-      font-size:9px;
-      letter-spacing:.19em;
-      text-transform:uppercase;
-    }
-
-    /* HEADER */
-
-    .site-header {
-      position:sticky;
-      z-index:150;
-      top:0;
-      background:rgba(11,11,11,.96);
-      backdrop-filter:blur(18px);
-      border-bottom:1px solid var(--line);
-    }
-
-    .header-inner {
-      width:min(calc(100% - 48px),var(--page));
-      min-height:74px;
-      margin:auto;
-      display:grid;
-      grid-template-columns:1fr auto 1fr;
-      align-items:center;
-      gap:20px;
-    }
-
-    .header-left,
-    .header-right,
-    .desktop-nav {
-      display:flex;
-      align-items:center;
-    }
-
-    .header-left { gap:20px; }
-
-    .header-right {
-      justify-content:flex-end;
-      gap:19px;
-    }
-
-    .desktop-nav {
-      justify-content:center;
-      gap:clamp(18px,3vw,40px);
-    }
-
-    .desktop-nav a,
-    .header-link,
-    .header-action {
-      color:#d0ccc6;
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      transition:color .2s;
-    }
-
-    .desktop-nav a:hover,
-    .header-link:hover,
-    .header-action:hover { color:white; }
-
-    /* BRAND + YOUR UPLOADED COMPASS LOGO */
-
-    .brand {
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:3px;
-      font-family:var(--display);
-      font-size:23px;
-      font-weight:800;
-      letter-spacing:.2em;
-      text-align:center;
-      white-space:nowrap;
-    }
-
-    .brand-emblem {
-      display:block;
-      width:37px;
-      height:37px;
-      object-fit:contain;
-      flex-shrink:0;
-      filter:grayscale(1);
-    }
-
-    .brand small {
-      display:block;
-      margin-top:-3px;
-      color:#77716b;
-      font-size:6px;
-      letter-spacing:.55em;
-    }
-
-    .header-action {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:6px;
-      padding:8px 0;
-      border:0;
-      background:transparent;
-    }
-
-    .count {
-      min-width:17px;
-      height:17px;
-      display:inline-grid;
-      place-items:center;
-      padding:0 4px;
-      border-radius:50%;
-      background:var(--red);
-      color:white;
-      font-size:9px;
-      letter-spacing:0;
-    }
-
-    .menu-btn {
-      display:none;
-      width:39px;
-      height:39px;
-      border:1px solid var(--line);
-      background:transparent;
-      font-size:20px;
-    }
-
-    /* MOBILE MENU */
-
-    .mobile-nav { display:none; }
-
-    .mobile-nav.open {
-      display:flex;
-    }
-
-    /* HERO */
-
-    .hero {
-      position:relative;
-      min-height:min(760px,78vw);
-      display:flex;
-      align-items:end;
-      overflow:hidden;
-      isolation:isolate;
-      background:#171514;
-    }
-
-    .hero::before {
-      position:absolute;
-      z-index:-2;
-      inset:0;
-      content:"";
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.12) 85%),
-        linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),
-        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=90") center 35%/cover;
-      transform:scale(1.01);
-    }
-
-    .hero-content {
-      width:min(calc(100% - 56px),var(--page));
-      margin:auto;
-      padding:100px 0 80px;
-    }
-
-    .eyebrow {
-      color:#c8bbaa;
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-    }
-
-    .hero h1 {
-      max-width:950px;
-      margin:18px 0 20px;
-      font-family:var(--display);
-      font-size:clamp(55px,10vw,130px);
-      font-weight:600;
-      letter-spacing:-.085em;
-      line-height:.88;
-      text-transform:uppercase;
-    }
-
-    .hero h1 span { color:#b7aaa0; }
-
-    .hero-copy {
-      max-width:420px;
-      color:#d1cbc4;
-      font-size:13px;
-      line-height:1.85;
-    }
-
-    .hero-actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:11px;
-      margin-top:28px;
-    }
-
-    .btn {
-      min-height:48px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:0 25px;
-      border:1px solid transparent;
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:.16em;
-      text-align:center;
-      text-transform:uppercase;
-      transition:background .2s,color .2s,border-color .2s;
-    }
-
-    .btn-light {
-      background:#eee9e1;
-      color:#111;
-    }
-
-    .btn-light:hover { background:white; }
-
-    .btn-outline {
-      border-color:rgba(255,255,255,.65);
-      background:transparent;
-      color:white;
-    }
-
-    .btn-outline:hover {
-      background:white;
-      color:#111;
-    }
-
-    /* INTRO */
-
-    .intro {
-      padding:92px 0 57px;
-      text-align:center;
-    }
-
-    .intro .eyebrow { color:var(--gold); }
-
-    .intro h2 {
-      max-width:850px;
-      margin:17px auto;
-      font-family:var(--display);
-      font-size:clamp(30px,5vw,59px);
-      font-weight:500;
-      letter-spacing:-.06em;
-      line-height:1.08;
-    }
-
-    .intro p {
-      max-width:550px;
-      margin:auto;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-    }
-
-    /* COLLECTIONS */
-
-    .collections {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:13px;
-    }
-
-    .collection {
-      position:relative;
-      min-height:580px;
-      display:flex;
-      align-items:end;
-      overflow:hidden;
-      isolation:isolate;
-      background:#211e1c;
-    }
-
-    .collection::before {
-      position:absolute;
-      z-index:-2;
-      inset:0;
-      content:"";
-      background:var(--image) center/cover;
-      transition:transform .8s;
-    }
-
-    .collection::after {
-      position:absolute;
-      z-index:-1;
-      inset:0;
-      content:"";
-      background:linear-gradient(0deg,rgba(0,0,0,.83),transparent 76%);
-    }
-
-    .collection:hover::before { transform:scale(1.045); }
-
-    .collection-copy {
-      width:100%;
-      padding:40px;
-    }
-
-    .collection-copy h3 {
-      margin:11px 0 17px;
-      font-family:var(--display);
-      font-size:clamp(42px,6vw,76px);
-      font-weight:600;
-      letter-spacing:-.075em;
-      line-height:.94;
-      text-transform:uppercase;
-    }
-
-    .collection-copy p {
-      max-width:340px;
-      margin-bottom:23px;
-      color:#d1cbc4;
-      font-size:12px;
-      line-height:1.8;
-    }
-
-    /* EDITORIAL */
-
-    .editorial {
-      padding:110px 0;
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:65px;
-      align-items:center;
-    }
-
-    .editorial-image {
-      min-height:560px;
-      background:url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85") center/cover;
-    }
-
-    .editorial-copy h2 {
-      margin:15px 0 20px;
-      font-family:var(--display);
-      font-size:clamp(38px,5vw,68px);
-      letter-spacing:-.07em;
-      line-height:1;
-      text-transform:uppercase;
-    }
-
-    .editorial-copy p {
-      max-width:450px;
-      margin-bottom:27px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-    }
-
-    /* PRODUCTS */
-
-    .products-section { padding:35px 0 110px; }
-
-    .section-top {
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-      gap:20px;
-      margin-bottom:25px;
-    }
-
-    .section-top h2 {
-      margin:8px 0 0;
-      font-family:var(--display);
-      font-size:clamp(31px,5vw,55px);
-      letter-spacing:-.065em;
-      text-transform:uppercase;
-    }
-
-    #productStatus {
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .filters {
-      display:flex;
-      flex-wrap:wrap;
-      gap:9px;
-      margin-bottom:22px;
-    }
-
-    .filter {
-      padding:10px 15px;
-      border:1px solid var(--line);
-      background:transparent;
-      color:#bdb7af;
-      font-size:9px;
-      letter-spacing:.13em;
-      text-transform:uppercase;
-    }
-
-    .filter:hover,
-    .filter.active,
-    .filter.is-active {
-      border-color:#eee9e1;
-      background:#eee9e1;
-      color:#111;
-    }
-
-    #products {
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:26px 13px;
-    }
-
-    .empty-products {
-      grid-column:1/-1;
-      padding:45px 15px;
-      border:1px solid var(--line);
-      color:var(--muted);
-      text-align:center;
-    }
-
-    /* MANIFESTO */
-
-    .manifesto {
-      padding:100px 20px;
-      background:#151312;
-      text-align:center;
-    }
-
-    .manifesto .eyebrow { color:var(--gold); }
-
-    .manifesto h2 {
-      max-width:900px;
-      margin:20px auto;
-      font-family:var(--display);
-      font-size:clamp(37px,7vw,80px);
-      letter-spacing:-.075em;
-      line-height:1;
-      text-transform:uppercase;
-    }
-
-    .manifesto p {
-      max-width:500px;
-      margin:auto;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      padding:65px 0 25px;
-      border-top:1px solid var(--line);
-    }
-
-    .footer-grid {
-      display:grid;
-      grid-template-columns:1.5fr 1fr 1fr 1fr;
-      gap:35px;
-      padding-bottom:55px;
-    }
-
-    .footer-brand {
-      font-family:var(--display);
-      font-size:24px;
-      font-weight:800;
-      letter-spacing:.2em;
-    }
-
-    .footer p {
-      max-width:280px;
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.9;
-    }
-
-    .footer h4 {
-      margin:5px 0 17px;
-      font-size:10px;
-      letter-spacing:.17em;
-      text-transform:uppercase;
-    }
-
-    .footer a {
-      display:block;
-      margin:11px 0;
-      color:#aaa39a;
-      font-size:12px;
-    }
-
-    .footer a:hover { color:white; }
-
-    .footer-bottom {
-      padding-top:20px;
-      border-top:1px solid var(--line);
-      display:flex;
-      justify-content:space-between;
-      gap:20px;
-      color:#777;
-      font-size:10px;
-    }
-
-    /* DRAWERS */
-
-    .overlay {
-      position:fixed;
-      z-index:180;
-      inset:0;
-      background:rgba(0,0,0,.68);
-      opacity:0;
-      transition:opacity .25s;
-    }
-
-    .overlay.show,
-    .overlay.open { opacity:1; }
-
-    .drawer {
-      position:fixed;
-      z-index:190;
-      top:0;
-      right:0;
-      width:min(440px,100%);
-      height:100dvh;
-      display:flex;
-      flex-direction:column;
-      border-left:1px solid var(--line);
-      background:#111;
-      transform:translateX(105%);
-      transition:transform .28s;
-    }
-
-    .drawer.open { transform:translateX(0); }
-
-    .drawer-head {
-      min-height:70px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:0 23px;
-      border-bottom:1px solid var(--line);
-    }
-
-    .drawer-head h3 {
-      font-size:12px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-    }
-
-    .drawer-close {
-      width:36px;
-      height:36px;
-      border:1px solid var(--line);
-      background:transparent;
-      font-size:21px;
-    }
-
-    .drawer-content {
-      flex:1;
-      overflow:auto;
-      padding:22px;
-    }
-
-    .drawer-foot {
-      padding:20px 22px;
-      border-top:1px solid var(--line);
-    }
-
-    .msg {
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.8;
-    }
-
-    .search-box {
-      width:100%;
-      padding:15px 0;
-      border:0;
-      border-bottom:1px solid #777;
-      outline:none;
-      background:transparent;
-      color:white;
-    }
-
-    .toast {
-      position:fixed;
-      z-index:250;
-      left:50%;
-      bottom:25px;
-      padding:12px 20px;
-      background:#eee9e1;
-      color:#111;
-      font-size:11px;
-      opacity:0;
-      pointer-events:none;
-      transform:translate(-50%,20px);
-      transition:.2s;
-    }
-
-    .toast.show {
-      opacity:1;
-      transform:translate(-50%,0);
-    }
-
-    /* TABLET */
-
-    @media(max-width:900px) {
-      #products { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      .collection { min-height:480px; }
-      .editorial { gap:35px; }
-      .desktop-nav { gap:15px; }
-      .desktop-nav a { font-size:9px; }
-    }
-
-    /* MOBILE */
-
-    @media(max-width:650px) {
-      .wrap { width:calc(100% - 32px); }
-
-      .announcement {
-        min-height:29px;
-        font-size:8px;
-        letter-spacing:.12em;
-      }
-
-      .header-inner {
-        width:calc(100% - 28px);
-        min-height:65px;
-        grid-template-columns:1fr auto 1fr;
-        gap:8px;
-      }
-
-      .desktop-nav { display:none; }
-      .header-left { gap:0; }
-      .header-right { gap:13px; }
-
-      .header-left > .header-link { display:none; }
-
-      .menu-btn {
-        display:block;
-        width:36px;
-        height:36px;
-      }
-
-      .brand {
-        font-size:19px;
-        letter-spacing:.15em;
-        gap:2px;
-      }
-
-      .brand-emblem {
-        width:29px;
-        height:29px;
-      }
-
-      .brand small {
-        font-size:5px;
-        letter-spacing:.45em;
-      }
-
-      .header-action { font-size:0; }
-
-      .header-action .count { font-size:9px; }
-
-      .mobile-nav {
-        position:absolute;
-        top:65px;
-        left:0;
-        right:0;
-        z-index:160;
-        display:flex;
-        flex-direction:column;
-        max-height:calc(100dvh - 94px);
-        overflow-y:auto;
-        padding:8px 22px 20px;
-        border-bottom:1px solid var(--line);
-        background:#111;
-        visibility:hidden;
-        opacity:0;
-        transform:translateY(-8px);
-        transition:opacity .2s,transform .2s,visibility .2s;
-      }
-
-      .mobile-nav.open {
-        visibility:visible;
-        opacity:1;
-        transform:translateY(0);
-      }
-
-      .mobile-nav a {
-        display:block;
-        width:100%;
-        min-height:48px;
-        padding:15px 0;
-        border-bottom:1px solid var(--line);
-        color:#eee;
-        font-size:11px;
-        font-weight:600;
-        letter-spacing:.15em;
-        line-height:1.5;
-        text-transform:uppercase;
-      }
-
-      .hero {
-        min-height:690px;
-        min-height:78svh;
-      }
-
-      .hero::before { background-position:58% center; }
-
-      .hero-content {
-        width:calc(100% - 36px);
-        padding:75px 0 55px;
-      }
-
-      .hero h1 { font-size:clamp(55px,15vw,88px); }
-
-      .hero-copy { max-width:310px; font-size:12px; }
-
-      .intro { padding:65px 0 38px; }
-
-      .collections {
-        grid-template-columns:1fr;
-        gap:10px;
-      }
-
-      .collection { min-height:490px; }
-      .collection-copy { padding:28px; }
-
-      .editorial {
-        padding:75px 0;
-        grid-template-columns:1fr;
-        gap:25px;
-      }
-
-      .editorial-image { min-height:430px; }
-
-      .products-section { padding:25px 0 75px; }
-
-      .section-top {
-        align-items:flex-start;
-        flex-direction:column;
-        gap:8px;
-      }
-
-      #products {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:22px 10px;
-      }
-
-      .manifesto { padding:75px 20px; }
-
-      .footer-grid {
-        grid-template-columns:1fr 1fr;
-        gap:30px 18px;
-      }
-
-      .footer-grid>div:first-child { grid-column:1/-1; }
-
-      .footer-bottom {
-        flex-direction:column;
-        gap:8px;
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        scroll-behavior:auto!important;
-        transition:none!important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="AURENAR — Contemporary clothing and experimental silhouettes.">
+<title>AURENAR — Contemporary Clothing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles.css">
+
+<style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#141414;
+  --text:#f2f0ec;
+  --muted:#99948e;
+  --line:rgba(255,255,255,.13);
+  --silver:#c7c7c7;
+  --red:#a20d16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.site-header{
+  position:sticky;top:0;z-index:150;
+  background:rgba(10,10,10,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+.header-inner{
+  min-height:82px;
+  max-width:1500px;
+  padding:12px 4%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.header-left,.header-right,.desktop-nav{
+  display:flex;align-items:center;gap:22px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  flex-shrink:0;
+}
+.brand-emblem{
+  width:48px;height:48px;
+  object-fit:contain;
+  filter:grayscale(1);
+}
+.brand-copy{display:flex;flex-direction:column;gap:2px}
+.brand-name{
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;letter-spacing:5px;
+  line-height:1;
+}
+.brand-copy small{
+  font-size:8px;letter-spacing:2.2px;
+  color:#a8a8a8;
+}
+.desktop-nav a,.header-action{
+  font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:#ddd;
+}
+.header-action{
+  background:none;border:0;color:#eee;
+  padding:8px 0;
+}
+.header-action:hover,.desktop-nav a:hover{color:#aaa}
+.menu-btn{display:none}
+.hero{
+  min-height:680px;
+  display:flex;align-items:flex-end;
+  position:relative;
+  padding:8% 7%;
+  background:
+   linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),
+   linear-gradient(90deg,rgba(0,0,0,.48),transparent),
+   url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85") center 35%/cover;
+}
+.hero-content{max-width:650px;position:relative;z-index:1}
+.eyebrow{
+  font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:#c5c0ba;
+}
+.hero h1{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(65px,10vw,130px);
+  font-weight:400;line-height:.83;
+  letter-spacing:-3px;margin:22px 0;
+}
+.hero p{
+  max-width:390px;color:#d0cbc5;
+  font-size:12px;line-height:1.9;
+}
+.outline-link{
+  display:inline-flex;margin-top:24px;
+  padding:14px 25px;border:1px solid rgba(255,255,255,.6);
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  transition:.25s;
+}
+.outline-link:hover{background:#eee;color:#111}
+.section{padding:90px 6%;max-width:1600px;margin:auto}
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:20px;margin-bottom:35px;
+}
+.section-heading h2{
+  font:400 clamp(38px,5vw,64px)/1 "Cormorant Garamond",serif;
+  margin:0;
+}
+.section-heading p{
+  color:var(--muted);font-size:11px;line-height:1.8;
+  max-width:320px;
+}
+.collection-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.collection{
+  position:relative;min-height:520px;overflow:hidden;
+  background:#191919;
+}
+.collection img{
+  width:100%;height:100%;min-height:520px;
+  object-fit:cover;transition:transform .8s;
+  filter:brightness(.78);
+}
+.collection:hover img{transform:scale(1.035)}
+.collection-copy{
+  position:absolute;left:30px;bottom:30px;z-index:1;
+}
+.collection-copy h3{
+  font:400 54px "Cormorant Garamond",serif;margin:0 0 12px;
+}
+.collection-copy span{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+}
+.editorial{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:50px;align-items:center;
+}
+.editorial img{width:100%;max-height:650px;object-fit:cover}
+.editorial h2{
+  font:400 clamp(42px,6vw,76px)/.98 "Cormorant Garamond",serif;
+}
+.editorial p{font-size:12px;line-height:2;color:var(--muted);max-width:420px}
+#products{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+}
+#productStatus{color:var(--muted);font-size:12px;margin:15px 0}
+.product-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.product-card h3{font-size:12px;font-weight:400}
+.product-card p{font-size:12px;color:#aaa}
+.tracking-section{
+  background:#111;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:90px 6%;
+}
+.tracking-inner{max-width:700px;margin:auto;text-align:center}
+.tracking-inner h2{
+  font:400 clamp(42px,6vw,70px)/1 "Cormorant Garamond",serif;
+  margin:12px 0;
+}
+.tracking-inner p{font-size:12px;color:var(--muted);line-height:1.8}
+.tracking-form{
+  display:flex;gap:10px;margin:30px auto 0;max-width:560px;
+}
+.tracking-form input{
+  flex:1;min-width:0;background:#080808;
+  border:1px solid #444;color:white;
+  padding:15px;font-size:12px;outline:none;
+}
+.tracking-form button{
+  background:#eee;color:#111;border:0;
+  padding:0 22px;font-size:10px;letter-spacing:1px;
+}
+.tracking-result{
+  display:none;margin:25px auto 0;padding:22px;
+  border:1px solid var(--line);text-align:left;
+}
+.tracking-result.visible{display:block}
+.tracking-loader{
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;min-height:115px;
+}
+.tracking-loader.visible{display:flex}
+.tracking-loader p{font-size:10px;letter-spacing:2px}
+.tracking-error{color:#d7a4a4;font-size:11px}
+.tracking-note{font-size:10px!important;color:#777!important}
+.site-footer{
+  padding:50px 6%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:10px;color:#aaa}
+.footer-brand{font:28px "Cormorant Garamond",serif;letter-spacing:4px}
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);z-index:170;
+}
+.overlay.active{display:block}
+.drawer{
+  position:fixed;right:0;top:0;bottom:0;
+  width:min(440px,92vw);background:#111;
+  z-index:180;padding:28px;overflow-y:auto;
+  transform:translateX(105%);transition:.35s;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--line);
+  padding-bottom:18px;margin-bottom:20px;
+}
+.drawer-head h3{
+  font:30px "Cormorant Garamond",serif;margin:0;
+}
+.drawer-close{background:none;color:white;border:0;font-size:23px}
+.drawer-content{font-size:12px;color:#bbb}
+.drawer-content input{
+  width:100%;padding:13px;background:#080808;
+  border:1px solid #444;color:white;margin:8px 0 14px;
+}
+.drawer-content button{
+  background:#eee;color:#111;padding:13px 18px;border:0;
+}
+.mobile-nav{
+  display:none;padding:20px 5%;
+  border-top:1px solid var(--line);
+  background:#101010;
+}
+.mobile-nav a{
+  display:block;padding:13px 0;
+  font-size:11px;letter-spacing:2px;
+}
+.mobile-nav:not([hidden]){display:block}
+.toast{
+  position:fixed;bottom:25px;left:50%;
+  transform:translateX(-50%);
+  background:#eee;color:#111;padding:12px 20px;
+  font-size:11px;z-index:250;display:none;
+}
+.toast.show{display:block}
+
+/* Floating Grim Reaper */
+.reaper-float{
+  position:fixed;left:72%;top:55%;
+  width:54px;height:76px;z-index:90;
+  border:0;padding:0;background:transparent;
+  cursor:pointer;filter:drop-shadow(0 5px 9px rgba(0,0,0,.8));
+  animation:reaperHover 3.5s ease-in-out infinite;
+  transition:left 2.8s ease-in-out,top 2.8s ease-in-out;
+  touch-action:manipulation;
+}
+.reaper-float svg{width:100%;height:100%;overflow:visible}
+.reaper-side,.reaper-front{transition:opacity .25s}
+.reaper-front{opacity:0}
+.reaper-float.facing .reaper-side{opacity:0}
+.reaper-float.facing .reaper-front{opacity:1}
+.reaper-float.facing{
+  filter:drop-shadow(0 0 8px rgba(150,0,10,.4));
+}
+.reaper-float.facing .eye-glow{
+  filter:drop-shadow(0 0 5px #ff0018);
+}
+@keyframes reaperHover{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+@media(max-width:850px){
+  .desktop-nav{display:none}
+  .menu-btn{display:block}
+  .header-inner{min-height:70px;gap:10px}
+  .header-left,.header-right{gap:12px}
+  .brand-emblem{width:38px;height:38px}
+  .brand-name{font-size:25px;letter-spacing:3px}
+  .brand-copy small{font-size:7px;letter-spacing:1.4px}
+  .header-action{font-size:9px}
+  .hero{min-height:590px}
+  .section{padding:65px 5%}
+  #products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection{min-height:380px}
+  .collection img{min-height:380px}
+  .editorial{gap:25px}
+  .reaper-float{width:43px;height:61px}
+}
+@media(max-width:560px){
+  .header-inner{padding:10px 4%;gap:7px}
+  .header-left,.header-right{gap:9px}
+  .brand{gap:7px}
+  .brand-emblem{width:32px;height:32px}
+  .brand-name{font-size:21px;letter-spacing:2px}
+  .brand-copy small{font-size:6px;letter-spacing:1px}
+  .header-action{font-size:8px;letter-spacing:.6px}
+  .hero{min-height:570px;padding:12% 6%}
+  .hero h1{font-size:76px}
+  .collection-grid{grid-template-columns:1fr}
+  .collection,.collection img{min-height:440px}
+  .editorial{grid-template-columns:1fr}
+  .editorial img{max-height:470px}
+  .section-heading{display:block}
+  .tracking-form{flex-direction:column}
+  .tracking-form button{padding:15px}
+  .site-footer{display:block}
+  .footer-links{margin-top:20px}
+  .reaper-float{width:38px;height:54px}
+}
+</style>
 </head>
 
 <body>
-  <div class="announcement">
-    A different perspective on everyday dressing
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="header-action menu-btn" id="menuBtn" type="button">MENU</button>
+    </div>
+
+    <a href="/" class="brand" aria-label="AURENAR home">
+      <img src="/aurenar-logo-exact.png" class="brand-emblem" alt="AURENAR compass emblem">
+      <span class="brand-copy">
+        <span class="brand-name">AURENAR</span>
+        <small>BEYOND THE ORDINARY</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="/men.html">Men</a>
+      <a href="/women.html">Women</a>
+      <a href="#new-arrivals">New Arrivals</a>
+      <a href="#tracking">Track Order</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="header-action" id="searchBtn" type="button">Search</button>
+      <button class="header-action" id="wishlistBtn" type="button">Wishlist</button>
+      <button class="header-action" id="bagBtn" type="button">Bag <span id="bagCount">0</span></button>
+    </div>
   </div>
 
-  <header class="site-header">
-    <div class="header-inner">
+  <nav class="mobile-nav" id="mobileNav" hidden>
+    <a href="/men.html">MEN</a>
+    <a href="/women.html">WOMEN</a>
+    <a href="#new-arrivals">NEW ARRIVALS</a>
+    <a href="#tracking">TRACK ORDER</a>
+    <a href="/info.html">INFORMATION</a>
+  </nav>
+</header>
 
-      <div class="header-left">
-        <button class="menu-btn" id="menuBtn" type="button"
-          aria-label="Open menu" aria-expanded="false">☰</button>
-        <a class="header-link" href="/men.html">Men</a>
-      </div>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A contemporary clothing label</div>
+      <h1>Quietly<br>Distinct.</h1>
+      <p>Contemporary clothing shaped by considered proportions, texture and form.</p>
+      <a class="outline-link" href="/men.html">Explore Collection</a>
+    </div>
+  </section>
 
-      <!-- YOUR UPLOADED LOGO; ORIGINAL BRAND NAME PRESERVED -->
-      <a href="/" class="brand" aria-label="AURENAR home">
-        <img
-          src="/aurenar-logo-exact.png"
-          class="brand-emblem"
-          alt="AURENAR compass emblem"
-        >
-        AURENAR
-        <small>BEYOND THE ORDINARY</small>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/men.html">Men</a>
-        <a href="/women.html">Women</a>
-        <a href="#new-arrivals">New arrivals</a>
-      </nav>
-
-      <div class="header-right">
-        <button class="header-action" id="searchBtn" type="button" aria-label="Search">Search</button>
-        <button class="header-action" id="accountBtn" type="button" aria-label="Account">Account</button>
-        <button class="header-action" id="wishlistBtn" type="button" aria-label="Wishlist">♡</button>
-        <button class="header-action" id="bagBtn" type="button" aria-label="Shopping bag">
-          Bag <span class="count" id="bagCount" hidden>0</span>
-        </button>
-      </div>
+  <section class="section">
+    <div class="section-heading">
+      <h2>Collections</h2>
+      <p>Explore the latest AURENAR collections.</p>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" hidden>
-      <a href="/">Home</a>
-      <a href="/men.html">Men's collection</a>
-      <a href="/women.html">Women's collection</a>
-      <a href="#new-arrivals">New arrivals</a>
-      <a href="/search.html">Search all pieces</a>
-      <a href="#" data-open-wishlist>My wishlist</a>
-      <a href="#" data-open-account>My account</a>
-      <a href="#" data-open-bag>Shopping bag</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">AURENAR · Contemporary clothing</div>
-        <h1>Wear the<br><span>Unwritten.</span></h1>
-        <p class="hero-copy">
-          Considered shapes, expressive textures and distinctive everyday
-          pieces. Discover contemporary clothing by AURENAR.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="/men.html">Explore men</a>
-          <a class="btn btn-outline" href="/women.html">Explore women</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="intro wrap">
-      <div class="eyebrow">The AURENAR collection</div>
-      <h2>Contemporary pieces. Considered details.</h2>
-      <p>
-        Explore distinctive clothing, deliberate details and silhouettes
-        designed for everyday wear.
-      </p>
-    </section>
-
-    <section class="collections wrap" aria-label="Shop collections">
-      <a class="collection" href="/men.html"
-        style="--image:url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85')">
+    <div class="collection-grid">
+      <a class="collection" href="/men.html">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1100&q=85" alt="Men's contemporary clothing">
         <div class="collection-copy">
-          <div class="eyebrow">01 · Menswear</div>
-          <h3>Men's<br>collection.</h3>
-          <p>Distinctive silhouettes, washed textures and contemporary essentials.</p>
-          <span class="btn btn-outline">Shop men ↗</span>
+          <h3>Men</h3>
+          <span>Explore menswear →</span>
         </div>
       </a>
 
-      <a class="collection" href="/women.html"
-        style="--image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85')">
+      <a class="collection" href="/women.html">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="Women's fashion">
         <div class="collection-copy">
-          <div class="eyebrow">02 · Womenswear</div>
-          <h3>Women's<br>collection.</h3>
-          <p>Expressive prints, considered forms and contemporary styling.</p>
-          <span class="btn btn-outline">Shop women ↗</span>
+          <h3>Women</h3>
+          <span>Explore womenswear →</span>
         </div>
       </a>
-    </section>
+    </div>
+  </section>
 
-    <section class="editorial wrap">
-      <div class="editorial-image" role="img" aria-label="Fashion editorial"></div>
+  <section class="section editorial">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="AURENAR editorial fashion">
+    <div>
+      <div class="eyebrow">AURENAR / EDITORIAL</div>
+      <h2>Form.<br>Fabric.<br>Function.</h2>
+      <p>Explore clothing through considered details, modern silhouettes and carefully selected materials.</p>
+      <a class="outline-link" href="/men.html">Discover More</a>
+    </div>
+  </section>
 
-      <div class="editorial-copy">
-        <div class="eyebrow">AURENAR · Design details</div>
-        <h2>Shape.<br>Texture.<br>Form.</h2>
-        <p>
-          Explore an evolving selection of contemporary clothing, defined
-          by thoughtful details, distinctive proportions and versatile styling.
-        </p>
-        <a class="btn btn-outline" href="/search.html">Discover all pieces</a>
-      </div>
-    </section>
+  <section class="section" id="new-arrivals">
+    <div class="section-heading">
+      <h2>New Arrivals</h2>
+      <p>Discover the latest additions to the collection.</p>
+    </div>
+    <div id="productStatus">Loading products...</div>
+    <div id="products"></div>
+  </section>
 
-    <section class="products-section wrap" id="new-arrivals">
-      <div class="section-top">
-        <div>
-          <div class="eyebrow">The latest selection</div>
-          <h2>Latest pieces</h2>
+  <section class="tracking-section" id="tracking">
+    <div class="tracking-inner">
+      <div class="eyebrow">AURENAR / ORDER SERVICES</div>
+      <h2>Track Your Order</h2>
+      <p>Enter your order ID to check your order status.</p>
+
+      <form class="tracking-form" id="trackingForm">
+        <input id="trackingOrderId" type="text" placeholder="Enter your order ID" required autocomplete="off">
+        <button type="submit">TRACK ORDER</button>
+      </form>
+
+      <div class="tracking-result" id="trackingResult" aria-live="polite">
+        <div class="tracking-loader" id="trackingLoader">
+          <!-- Matching Grim Reaper loading animation -->
+          <svg width="48" height="66" viewBox="0 0 100 130" aria-label="Loading">
+            <path d="M46 24 Q38 9 53 4 Q73 0 79 20 Q81 30 70 39 L68 49 L42 48 Z" fill="#080808" stroke="#777" stroke-width="2"/>
+            <path d="M53 25 L67 23 L72 30 L62 35 Z" fill="#b5b5b5"/>
+            <path d="M48 48 Q20 65 24 120 L83 120 Q80 73 68 48 Q59 55 48 48Z" fill="#101010" stroke="#777" stroke-width="2"/>
+            <path d="M72 44 L92 9" stroke="#aaa" stroke-width="3"/>
+            <path d="M92 9 Q105 0 96 27 Q91 38 82 34 Q91 24 92 9Z" fill="#bbb" stroke="#777" stroke-width="1"/>
+            <path d="M43 28 L54 29" stroke="#e00017" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <p>CHECKING YOUR ORDER</p>
         </div>
-        <div id="productStatus" aria-live="polite">Loading collection…</div>
+        <div id="trackingMessage"></div>
       </div>
 
-      <div class="filters" aria-label="Filter products">
-        <button class="filter active" type="button" data-filter="all">All pieces</button>
-        <button class="filter" type="button" data-filter="men">Men</button>
-        <button class="filter" type="button" data-filter="women">Women</button>
-        <button class="filter" type="button" data-filter="unisex">Unisex</button>
-      </div>
-
-      <div id="products" aria-live="polite">
-        <div class="empty-products">Loading the AURENAR collection…</div>
-      </div>
-
-      <div style="text-align:center;margin-top:38px">
-        <a class="btn btn-outline" href="/search.html">View all pieces</a>
-      </div>
-    </section>
-
-    <section class="manifesto">
-      <div class="eyebrow">AURENAR · Contemporary clothing</div>
-      <h2>Designed with<br>consideration.</h2>
-      <p>
-        Clothing shaped by considered details, distinctive forms and
-        an evolving point of view.
-      </p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">AURENAR</div>
-          <p>Contemporary clothing, distinctive silhouettes and considered details.</p>
-        </div>
-
-        <div>
-          <h4>Explore</h4>
-          <a href="/men.html">Men</a>
-          <a href="/women.html">Women</a>
-          <a href="/search.html">All pieces</a>
-        </div>
-
-        <div>
-          <h4>Your account</h4>
-          <a href="#" data-open-account>My account</a>
-          <a href="#" data-open-bag>Shopping bag</a>
-          <a href="#" data-open-wishlist>Wishlist</a>
-        </div>
-
-        <div>
-          <h4>Information</h4>
-          <a href="/info.html#shipping">Shipping</a>
-          <a href="/info.html#returns">Returns</a>
-          <a href="/info.html#contact">Contact</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> AURENAR. All rights reserved.</span>
-        <span>BEYOND THE ORDINARY.</span>
-      </div>
+      <p class="tracking-note">Your order status will appear here when order tracking is connected to the store's order records.</p>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <div class="overlay" id="overlay" hidden></div>
+<footer class="site-footer">
+  <div>
+    <div class="footer-brand">AURENAR</div>
+    <p style="font-size:10px;color:#777;letter-spacing:1px">CONTEMPORARY CLOTHING</p>
+  </div>
+  <div class="footer-links">
+    <a href="/men.html">MEN</a>
+    <a href="/women.html">WOMEN</a>
+    <a href="/info.html#shipping">SHIPPING</a>
+    <a href="/info.html#returns">RETURNS</a>
+    <a href="/info.html#contact">CONTACT</a>
+  </div>
+</footer>
 
-  <aside class="drawer" id="searchDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <h3>Search</h3>
-      <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="drawer-content">
-      <input class="search-box" id="searchInput" type="search"
-        placeholder="Search the collection…" autocomplete="off">
-      <div id="searchResults" style="margin-top:20px">
-        <p class="msg">Search the AURENAR collection.</p>
-      </div>
-    </div>
-  </aside>
+<!-- Search drawer -->
+<div class="overlay" id="overlay"></div>
 
-  <aside class="drawer" id="bagDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <h3>Your bag</h3>
-      <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="drawer-content" id="bagBody">
-      <p class="msg">Your bag is empty.</p>
-    </div>
-    <div class="drawer-foot" id="bagFoot"></div>
-  </aside>
+<aside class="drawer" id="searchDrawer">
+  <div class="drawer-head">
+    <h3>Search</h3>
+    <button class="drawer-close" type="button" data-close-drawers>×</button>
+  </div>
+  <div class="drawer-content">
+    <input id="searchInput" type="search" placeholder="Search products...">
+    <div id="searchResults"></div>
+  </div>
+</aside>
 
-  <aside class="drawer" id="accountDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <h3>Your account</h3>
-      <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="drawer-content" id="accountBody">
-      <p class="msg">Account access is loading…</p>
-    </div>
-  </aside>
+<!-- Bag drawer -->
+<aside class="drawer" id="bagDrawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" type="button" data-close-drawers>×</button>
+  </div>
+  <div class="drawer-content" id="bagBody"></div>
+  <div class="drawer-content" id="bagFoot"></div>
+</aside>
 
-  <aside class="drawer" id="wishlistDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <h3>Your wishlist</h3>
-      <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <div class="drawer-content" id="wishlistBody">
-      <p class="msg">Your wishlist is empty.</p>
-    </div>
-  </aside>
+<!-- Wishlist drawer -->
+<aside class="drawer" id="wishlistDrawer">
+  <div class="drawer-head">
+    <h3>Wishlist</h3>
+    <button class="drawer-close" type="button" data-close-drawers>×</button>
+  </div>
+  <div class="drawer-content" id="wishlistBody">Your saved items will appear here.</div>
+</aside>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Account drawer -->
+<aside class="drawer" id="accountDrawer">
+  <div class="drawer-head">
+    <h3>Account</h3>
+    <button class="drawer-close" type="button" data-close-drawers>×</button>
+  </div>
+  <div class="drawer-content" id="accountBody"></div>
+</aside>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+<!-- Checkout drawer -->
+<aside class="drawer" id="checkoutDrawer">
+  <div class="drawer-head">
+    <h3>Checkout</h3>
+    <button class="drawer-close" type="button" data-close-drawers>×</button>
+  </div>
+  <div class="drawer-content">
+    <form id="checkoutForm">
+      <p>Checkout and payment setup will be available after payment integration.</p>
+    </form>
+  </div>
+</aside>
 
-  <script type="module" src="/store.js"></script>
+<div class="toast" id="toast"></div>
+
+<!-- Floating Reaper: homepage only -->
+<button class="reaper-float" id="reaperFloat" type="button" aria-label="Turn the Grim Reaper toward you">
+  <svg viewBox="0 0 100 130" role="img" aria-label="Hooded Grim Reaper holding a scythe">
+    <defs>
+      <linearGradient id="cloakShade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#777"/>
+        <stop offset=".25" stop-color="#292929"/>
+        <stop offset=".75" stop-color="#080808"/>
+        <stop offset="1" stop-color="#444"/>
+      </linearGradient>
+      <linearGradient id="bladeShade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".45" stop-color="#858585"/>
+        <stop offset="1" stop-color="#333"/>
+      </linearGradient>
+      <filter id="redGlow">
+        <feGaussianBlur stdDeviation="2.2" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Scythe shaft and curved blade -->
+    <path d="M78 118 L87 15" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M86 20 Q72 -2 46 5 Q66 12 76 29 Q84 36 92 30 Q89 25 86 20Z"
+      fill="url(#bladeShade)" stroke="#aaa" stroke-width="1.2"/>
+    <path d="M85 22 Q73 10 58 9" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
+
+    <!-- Cloak -->
+    <path d="M39 42 Q18 52 17 90 L8 122 Q46 115 77 124 L72 91 Q80 60 60 43Z"
+      fill="url(#cloakShade)" stroke="#555" stroke-width="1.6"/>
+    <path d="M40 49 Q27 78 30 113" fill="none" stroke="#888" stroke-width="1" opacity=".5"/>
+    <path d="M57 50 Q67 79 61 117" fill="none" stroke="#555" stroke-width="1.3"/>
+    <path d="M18 91 Q39 100 70 92" fill="none" stroke="#222" stroke-width="2"/>
+
+    <!-- Hood -->
+    <path d="M31 41 Q25 9 49 5 Q76 3 75 35 L65 54 Q48 62 33 49Z"
+      fill="#080808" stroke="#666" stroke-width="2"/>
+    <path d="M37 35 Q42 14 60 13 Q73 17 68 39 Q60 51 43 47Z"
+      fill="#020202"/>
+
+    <!-- Default side profile -->
+    <g class="reaper-side">
+      <path d="M48 27 Q57 22 67 31 L63 37 L55 38 L50 44 L44 40Z" fill="#aaa"/>
+      <path d="M55 32 L64 33" stroke="#a50012" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M43 44 L53 47 L61 42" fill="none" stroke="#444" stroke-width="2"/>
+    </g>
+
+    <!-- Face-on state -->
+    <g class="reaper-front">
+      <path d="M39 25 Q49 14 64 25 L65 40 Q59 49 50 49 Q40 46 38 39Z" fill="#b4b4b4"/>
+      <path class="eye-glow" d="M41 32 L49 33 M54 33 L62 32"
+        stroke="#ff0018" stroke-width="3" stroke-linecap="round" filter="url(#redGlow)"/>
+      <path d="M50 34 L47 42 L53 42" fill="none" stroke="#333" stroke-width="1.5"/>
+      <path d="M43 46 L58 46" stroke="#333" stroke-width="1.5"/>
+    </g>
+
+    <!-- Hand gripping the scythe -->
+    <path d="M69 70 Q79 65 82 74 Q83 81 75 83 L68 79Z"
+      fill="#888" stroke="#444" stroke-width="1.3"/>
+    <path d="M69 74 L79 77" stroke="#222" stroke-width="2"/>
+    <path d="M32 66 Q38 60 45 65 L49 74 L38 78Z"
+      fill="#181818" stroke="#555" stroke-width="1"/>
+  </svg>
+</button>
+
+<script type="module" src="/store.js"></script>
+
+<script>
+/* Mobile navigation */
+const menuBtn=document.getElementById("menuBtn");
+const mobileNav=document.getElementById("mobileNav");
+
+menuBtn?.addEventListener("click",()=>{
+  mobileNav.hidden=!mobileNav.hidden;
+});
+
+/* Drawer controls */
+const overlay=document.getElementById("overlay");
+const drawerIds=["searchDrawer","bagDrawer","wishlistDrawer","accountDrawer","checkoutDrawer"];
+
+function closeDrawers(){
+  drawerIds.forEach(id=>document.getElementById(id)?.classList.remove("open"));
+  overlay?.classList.remove("active");
+}
+function openDrawer(id){
+  closeDrawers();
+  document.getElementById(id)?.classList.add("open");
+  overlay?.classList.add("active");
+}
+overlay?.addEventListener("click",closeDrawers);
+document.querySelectorAll("[data-close-drawers]").forEach(btn=>{
+  btn.addEventListener("click",closeDrawers);
+});
+document.getElementById("searchBtn")?.addEventListener("click",()=>openDrawer("searchDrawer"));
+document.getElementById("bagBtn")?.addEventListener("click",()=>openDrawer("bagDrawer"));
+document.getElementById("wishlistBtn")?.addEventListener("click",()=>openDrawer("wishlistDrawer"));
+
+/* Reaper movement and face interaction */
+const reaper=document.getElementById("reaperFloat");
+let reaperMoveTimer=null;
+
+function moveReaper(){
+  if(!reaper || reaper.classList.contains("facing")) return;
+  const margin=85;
+  const maxX=Math.max(margin,window.innerWidth-margin);
+  const maxY=Math.max(120,window.innerHeight-margin);
+  const x=margin+Math.random()*(maxX-margin);
+  const y=100+Math.random()*(maxY-100);
+  reaper.style.left=x+"px";
+  reaper.style.top=y+"px";
+}
+function scheduleReaper(){
+  clearTimeout(reaperMoveTimer);
+  reaperMoveTimer=setTimeout(()=>{
+    moveReaper();
+    scheduleReaper();
+  },4500+Math.random()*3500);
+}
+reaper?.addEventListener("click",()=>{
+  reaper.classList.toggle("facing");
+  if(reaper.classList.contains("facing")){
+    clearTimeout(reaperMoveTimer);
+  }else{
+    scheduleReaper();
+  }
+});
+window.addEventListener("resize",moveReaper);
+setTimeout(()=>{
+  moveReaper();
+  scheduleReaper();
+},1800);
+
+/* Order tracking interface */
+const trackingForm=document.getElementById("trackingForm");
+const trackingResult=document.getElementById("trackingResult");
+const trackingLoader=document.getElementById("trackingLoader");
+const trackingMessage=document.getElementById("trackingMessage");
+
+trackingForm?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const orderId=document.getElementById("trackingOrderId").value.trim();
+  if(!orderId)return;
+
+  trackingResult.classList.add("visible");
+  trackingLoader.classList.add("visible");
+  trackingMessage.innerHTML="";
+
+  await new Promise(resolve=>setTimeout(resolve,1300));
+
+  trackingLoader.classList.remove("visible");
+  trackingMessage.innerHTML=
+    '<p class="tracking-error">Order lookup is not connected yet. Please contact <a href="mailto:aurenar.co@gmail.com">aurenar.co@gmail.com</a> with your order ID: <strong>'+escapeTrackingText(orderId)+'</strong>.</p>';
+});
+
+function escapeTrackingText(value){
+  return value.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+</script>
+
 </body>
 </html>
