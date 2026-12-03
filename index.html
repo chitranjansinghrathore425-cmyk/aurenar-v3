@@ -5,19 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
-  <meta name="description" content="AURENAR — Contemporary streetwear, distinctive silhouettes and an independent expression of modern fashion.">
+  <meta name="description" content="AURENAR — Contemporary fashion, distinctive silhouettes and considered everyday clothing.">
   <meta name="robots" content="index, follow">
-  <title>AURENAR — Beyond the Ordinary</title>
+  <title>AURENAR — Contemporary Fashion</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg:#0b0b0b;
       --surface:#141414;
-      --surface2:#1d1b1a;
       --text:#f1eee9;
       --muted:#99938d;
       --line:rgba(255,255,255,.14);
@@ -25,7 +24,6 @@
       --gold:#b39a70;
       --sans:'DM Sans',sans-serif;
       --display:'Manrope',sans-serif;
-      --serif:'Playfair Display',serif;
       --page:1440px;
     }
 
@@ -48,11 +46,8 @@
     body.drawer-open { overflow:hidden; }
 
     img { display:block; max-width:100%; }
-
     a { color:inherit; text-decoration:none; }
-
     button,input { font:inherit; }
-
     button { color:inherit; cursor:pointer; }
 
     button:focus-visible,
@@ -63,6 +58,7 @@
     }
 
     ::selection { background:var(--red); color:white; }
+    [hidden] { display:none!important; }
 
     .wrap {
       width:min(calc(100% - 56px),var(--page));
@@ -87,7 +83,7 @@
 
     .site-header {
       position:sticky;
-      z-index:100;
+      z-index:150;
       top:0;
       background:rgba(11,11,11,.96);
       backdrop-filter:blur(18px);
@@ -136,9 +132,7 @@
 
     .desktop-nav a:hover,
     .header-link:hover,
-    .header-action:hover {
-      color:white;
-    }
+    .header-action:hover { color:white; }
 
     .brand {
       display:block;
@@ -168,8 +162,7 @@
       background:transparent;
     }
 
-    .count,
-    .bag-count {
+    .count {
       min-width:17px;
       height:17px;
       display:inline-grid;
@@ -191,11 +184,9 @@
       font-size:20px;
     }
 
-    /* MOBILE NAVIGATION */
+    /* MOBILE MENU */
 
-    .mobile-nav {
-      display:none;
-    }
+    .mobile-nav { display:none; }
 
     .mobile-nav.open {
       display:flex;
@@ -418,11 +409,9 @@
       line-height:1.9;
     }
 
-    /* PRODUCT GRID */
+    /* PRODUCTS */
 
-    .products-section {
-      padding:35px 0 110px;
-    }
+    .products-section { padding:35px 0 110px; }
 
     .section-top {
       display:flex;
@@ -463,6 +452,7 @@
     }
 
     .filter:hover,
+    .filter.active,
     .filter.is-active {
       border-color:#eee9e1;
       background:#eee9e1;
@@ -576,6 +566,7 @@
       transition:opacity .25s;
     }
 
+    .overlay.show,
     .overlay.open { opacity:1; }
 
     .drawer {
@@ -665,8 +656,6 @@
       transform:translate(-50%,0);
     }
 
-    [hidden] { display:none!important; }
-
     /* TABLET */
 
     @media(max-width:900px) {
@@ -696,10 +685,10 @@
       }
 
       .desktop-nav { display:none; }
-
       .header-left { gap:0; }
-
       .header-right { gap:13px; }
+
+      .header-left > .header-link { display:none; }
 
       .menu-btn {
         display:block;
@@ -714,15 +703,14 @@
 
       .header-action { font-size:0; }
 
-      .header-action .count,
-      .header-action .bag-count { font-size:9px; }
+      .header-action .count { font-size:9px; }
 
       .mobile-nav {
         position:absolute;
         top:65px;
         left:0;
         right:0;
-        z-index:110;
+        z-index:160;
         display:flex;
         flex-direction:column;
         max-height:calc(100dvh - 94px);
@@ -754,8 +742,6 @@
         letter-spacing:.15em;
         line-height:1.5;
         text-transform:uppercase;
-        white-space:normal;
-        overflow:visible;
       }
 
       .hero {
@@ -782,7 +768,6 @@
       }
 
       .collection { min-height:490px; }
-
       .collection-copy { padding:28px; }
 
       .editorial {
@@ -839,7 +824,8 @@
     <div class="header-inner">
 
       <div class="header-left">
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button class="menu-btn" id="menuBtn" type="button"
+          aria-label="Open menu" aria-expanded="false">☰</button>
         <a class="header-link" href="/men.html">Men</a>
       </div>
 
@@ -859,32 +845,31 @@
         <button class="header-action" id="accountBtn" type="button" aria-label="Account">Account</button>
         <button class="header-action" id="wishlistBtn" type="button" aria-label="Wishlist">♡</button>
         <button class="header-action" id="bagBtn" type="button" aria-label="Shopping bag">
-          Bag <span class="count" id="bagCount">0</span>
+          Bag <span class="count" id="bagCount" hidden>0</span>
         </button>
       </div>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" hidden>
       <a href="/">Home</a>
       <a href="/men.html">Men's collection</a>
       <a href="/women.html">Women's collection</a>
       <a href="#new-arrivals">New arrivals</a>
       <a href="/search.html">Search all pieces</a>
-      <a href="/wishlist.html">My wishlist</a>
-      <a href="/account.html">My account</a>
-      <a href="/cart.html">Shopping bag</a>
+      <a href="#" data-open-wishlist>My wishlist</a>
+      <a href="#" data-open-account>My account</a>
+      <a href="#" data-open-bag>Shopping bag</a>
     </nav>
   </header>
 
   <main>
-
     <section class="hero">
       <div class="hero-content">
-        <div class="eyebrow">AURENAR · A new expression</div>
+        <div class="eyebrow">AURENAR · Contemporary clothing</div>
         <h1>Wear the<br><span>Unwritten.</span></h1>
         <p class="hero-copy">
-          Not made to blend in. A study in shape, texture and individuality.
-          Discover a different side of contemporary fashion.
+          Considered shapes, expressive textures and distinctive everyday
+          pieces. Discover contemporary clothing by AURENAR.
         </p>
         <div class="hero-actions">
           <a class="btn btn-light" href="/men.html">Explore men</a>
@@ -894,64 +879,61 @@
     </section>
 
     <section class="intro wrap">
-      <div class="eyebrow">The AURENAR point of view</div>
-      <h2>Beyond trends. Beyond the expected.</h2>
+      <div class="eyebrow">The AURENAR collection</div>
+      <h2>Contemporary pieces. Considered details.</h2>
       <p>
-        Distinctive pieces, deliberate details and silhouettes that speak
-        without asking for attention. Fashion on your own terms.
+        Explore distinctive clothing, deliberate details and silhouettes
+        designed for everyday wear.
       </p>
     </section>
 
     <section class="collections wrap" aria-label="Shop collections">
-
       <a class="collection" href="/men.html"
-         style="--image:url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85')">
+        style="--image:url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85')">
         <div class="collection-copy">
-          <div class="eyebrow">Collection 01 · Menswear</div>
-          <h3>Dark<br>by nature.</h3>
-          <p>Washed textures. Uncompromising silhouettes. A darker point of view.</p>
+          <div class="eyebrow">01 · Menswear</div>
+          <h3>Men's<br>collection.</h3>
+          <p>Distinctive silhouettes, washed textures and contemporary essentials.</p>
           <span class="btn btn-outline">Shop men ↗</span>
         </div>
       </a>
 
       <a class="collection" href="/women.html"
-         style="--image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85')">
+        style="--image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85')">
         <div class="collection-copy">
-          <div class="eyebrow">Collection 02 · Womenswear</div>
-          <h3>Untamed<br>instinct.</h3>
-          <p>Expressive prints. Confident forms. A world of her own.</p>
+          <div class="eyebrow">02 · Womenswear</div>
+          <h3>Women's<br>collection.</h3>
+          <p>Expressive prints, considered forms and contemporary styling.</p>
           <span class="btn btn-outline">Shop women ↗</span>
         </div>
       </a>
-
     </section>
 
     <section class="editorial wrap">
-      <div class="editorial-image" role="img" aria-label="AURENAR fashion editorial"></div>
+      <div class="editorial-image" role="img" aria-label="Fashion editorial"></div>
 
       <div class="editorial-copy">
-        <div class="eyebrow">A study in individuality</div>
-        <h2>Make your<br>own rules.</h2>
+        <div class="eyebrow">AURENAR · Design details</div>
+        <h2>Shape.<br>Texture.<br>Form.</h2>
         <p>
-          AURENAR exists for those who see clothing as more than a uniform.
-          Explore an evolving collection shaped by contrast, confidence and
-          the freedom to be different.
+          Explore an evolving selection of contemporary clothing, defined
+          by thoughtful details, distinctive proportions and versatile styling.
         </p>
-        <a class="btn btn-outline" href="/search.html">Discover the collection</a>
+        <a class="btn btn-outline" href="/search.html">Discover all pieces</a>
       </div>
     </section>
 
     <section class="products-section wrap" id="new-arrivals">
       <div class="section-top">
         <div>
-          <div class="eyebrow">Curated for now</div>
+          <div class="eyebrow">The latest selection</div>
           <h2>Latest pieces</h2>
         </div>
         <div id="productStatus" aria-live="polite">Loading collection…</div>
       </div>
 
       <div class="filters" aria-label="Filter products">
-        <button class="filter is-active" type="button" data-filter="all">All pieces</button>
+        <button class="filter active" type="button" data-filter="all">All pieces</button>
         <button class="filter" type="button" data-filter="men">Men</button>
         <button class="filter" type="button" data-filter="women">Women</button>
         <button class="filter" type="button" data-filter="unisex">Unisex</button>
@@ -967,23 +949,21 @@
     </section>
 
     <section class="manifesto">
-      <div class="eyebrow">AURENAR · Est. for the individual</div>
-      <h2>Quiet confidence.<br>Unmistakable presence.</h2>
+      <div class="eyebrow">AURENAR · Contemporary clothing</div>
+      <h2>Designed with<br>consideration.</h2>
       <p>
-        The strongest statement is the one that feels entirely your own.
-        Find your expression.
+        Clothing shaped by considered details, distinctive forms and
+        an evolving point of view.
       </p>
     </section>
-
   </main>
 
   <footer class="footer">
     <div class="wrap">
       <div class="footer-grid">
-
         <div>
           <div class="footer-brand">AURENAR</div>
-          <p>Contemporary fashion for an independent point of view. Beyond the ordinary.</p>
+          <p>Contemporary clothing, distinctive silhouettes and considered details.</p>
         </div>
 
         <div>
@@ -995,18 +975,17 @@
 
         <div>
           <h4>Your account</h4>
-          <a href="/account.html">My account</a>
-          <a href="/cart.html">Shopping bag</a>
-          <a href="/wishlist.html">Wishlist</a>
+          <a href="#" data-open-account>My account</a>
+          <a href="#" data-open-bag>Shopping bag</a>
+          <a href="#" data-open-wishlist>Wishlist</a>
         </div>
 
         <div>
           <h4>Information</h4>
-          <a href="/shipping.html">Shipping</a>
-          <a href="/returns.html">Returns</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/info.html#shipping">Shipping</a>
+          <a href="/info.html#returns">Returns</a>
+          <a href="/info.html#contact">Contact</a>
         </div>
-
       </div>
 
       <div class="footer-bottom">
@@ -1020,12 +999,12 @@
 
   <aside class="drawer" id="searchDrawer" aria-hidden="true">
     <div class="drawer-head">
-      <h3>Search / Wishlist</h3>
+      <h3>Search</h3>
       <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
     </div>
     <div class="drawer-content">
       <input class="search-box" id="searchInput" type="search"
-             placeholder="Search the collection…" autocomplete="off">
+        placeholder="Search the collection…" autocomplete="off">
       <div id="searchResults" style="margin-top:20px">
         <p class="msg">Search the AURENAR collection.</p>
       </div>
@@ -1053,35 +1032,21 @@
     </div>
   </aside>
 
+  <aside class="drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your wishlist</h3>
+      <button class="drawer-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="drawer-content" id="wishlistBody">
+      <p class="msg">Your wishlist is empty.</p>
+    </div>
+  </aside>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const menuButton = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileNav");
-
-    function closeMobileMenu() {
-      mobileMenu.classList.remove("open");
-      mobileMenu.setAttribute("aria-hidden","true");
-      menuButton.setAttribute("aria-expanded","false");
-      menuButton.textContent = "☰";
-    }
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("open");
-      mobileMenu.setAttribute("aria-hidden",String(!isOpen));
-      menuButton.setAttribute("aria-expanded",String(isOpen));
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
-
-    mobileMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMobileMenu);
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 650) closeMobileMenu();
-    });
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
 
   <script type="module" src="/store.js"></script>
