@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase.js";
 
 const app = document.getElementById("app");
@@ -7,38 +8,38 @@ let products = [];
 let editingId = null;
 let busy = false;
 let storeSettings = {};
-let activeTab = "dashboard";
+let currentView = "dashboard";
 
 const PRODUCT_COLUMNS =
-  "id,name,price,image_url,category,sizes,description,is_active,created_at";
+  "id,name,price,image_url,images,colour,material,slug,category,sizes,description,is_active,created_at";
 
 const DEFAULT_SETTINGS = {
   home: {
-    title: "Quietly Distinct",
-    subtitle: "A considered approach to modern dressing.",
+    title: "BEYOND THE ORDINARY",
+    subtitle: "An expression of individuality.",
     heroImage: "",
-    buttonText: "DISCOVER THE COLLECTION",
+    buttonText: "EXPLORE COLLECTION",
     buttonLink: "/search.html"
   },
   men: {
-    title: "THE MEN'S COLLECTION",
-    subtitle: "Refined essentials. Timeless character.",
+    title: "BUILT DIFFERENT.",
+    subtitle: "Experimental streetwear. Uncompromising identity.",
     heroImage: "",
-    background: "#100b0e",
-    textColor: "#f7f1ed",
-    accent: "#70283d"
+    background: "#090909",
+    textColor: "#f2f0ec",
+    accent: "#792b36"
   },
   women: {
-    title: "THE WOMEN'S COLLECTION",
-    subtitle: "A softer kind of statement.",
+    title: "UNTAMED INSTINCT",
+    subtitle: "A different kind of statement.",
     heroImage: "",
-    background: "#f7e9f8",
-    textColor: "#38213f",
-    accent: "#bd83d4"
+    background: "#211a17",
+    textColor: "#f1e7dc",
+    accent: "#a88968"
   },
   themes: {
-    homeBackground: "#f8f6f2",
-    homeText: "#24201f",
+    homeBackground: "#090909",
+    homeText: "#f2f0ec",
     font: "Cormorant Garamond",
     buttonStyle: "minimal"
   },
@@ -49,7 +50,7 @@ const DEFAULT_SETTINGS = {
     discoverLabel: "Discover"
   },
   announcement: {
-    text: "Complimentary shipping on orders over ₹2,500",
+    text: "AURENAR — NEW COLLECTION",
     enabled: true
   }
 };
@@ -80,46 +81,41 @@ function money(value) {
   }).format(Number(value) || 0);
 }
 
-function msg(text, id = "notice") {
-  const el = document.getElementById(id);
-  if (el) el.textContent = text;
+function slugify(value) {
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function notice(text, id = "notice") {
+  const element = document.getElementById(id);
+  if (element) element.textContent = text;
 }
 
 function showLogin(message = "") {
   app.innerHTML = `
     <section class="admin-login">
       <div class="admin-login-inner">
-        <p class="eyebrow">AURENAR</p>
-        <h1>Store Admin</h1>
-        <p class="admin-muted">Manage your store.</p>
-
+        <p class="eyebrow">AURENAR / PRIVATE ACCESS</p>
+        <h1>Admin Studio</h1>
+        <p class="admin-muted">Store management portal.</p>
         <form id="loginForm" class="admin-form">
-          <label>
-            EMAIL ADDRESS
-            <input id="email" type="email"
-              autocomplete="username" required>
+          <label>EMAIL ADDRESS
+            <input id="email" type="email" autocomplete="username" required>
           </label>
-
-          <label>
-            PASSWORD
-            <input id="password" type="password"
-              autocomplete="current-password" required>
+          <label>PASSWORD
+            <input id="password" type="password" autocomplete="current-password" required>
           </label>
-
-          <button class="primary-btn" id="loginButton" type="submit">
-            SIGN IN
-          </button>
-
-          <p id="loginMessage" class="form-message" role="status">
-            ${esc(message)}
-          </p>
+          <button class="primary-btn" id="loginButton" type="submit">SIGN IN</button>
+          <p id="loginMessage" class="form-message" role="status">${esc(message)}</p>
         </form>
       </div>
     </section>
   `;
 
-  document.getElementById("loginForm")
-    .addEventListener("submit", login);
+  document.getElementById("loginForm").addEventListener("submit", login);
 }
 
 async function login(event) {
@@ -129,7 +125,7 @@ async function login(event) {
   const message = document.getElementById("loginMessage");
 
   button.disabled = true;
-  button.textContent = "SIGNING IN…";
+  button.textContent = "SIGNING IN...";
   message.textContent = "";
 
   try {
@@ -139,7 +135,6 @@ async function login(event) {
     });
 
     if (error) throw error;
-
     await checkAdmin();
   } catch (error) {
     message.textContent = error.message || "Login failed.";
@@ -150,14 +145,9 @@ async function login(event) {
 
 async function checkAdmin() {
   const { data, error } = await supabase.auth.getSession();
-
-  if (error) {
-    showLogin(error.message);
-    return;
-  }
+  if (error) throw error;
 
   const user = data.session?.user;
-
   if (!user) {
     showLogin();
     return;
@@ -171,13 +161,11 @@ async function checkAdmin() {
 
   if (profileError || profile?.role !== "admin") {
     await supabase.auth.signOut();
-
     showLogin(
       profileError
-        ? "Could not verify admin access. Check profiles permissions."
+        ? "Could not verify admin access: " + profileError.message
         : "This account does not have admin access."
     );
-
     return;
   }
 
@@ -193,543 +181,93 @@ async function loadSettings() {
     .maybeSingle();
 
   if (error) {
-    console.error("Settings load failed:", error);
+    console.warn("Settings could not be loaded:", error.message);
     storeSettings = structuredClone(DEFAULT_SETTINGS);
     return;
   }
 
-  storeSettings = {
-    ...structuredClone(DEFAULT_SETTINGS),
-    ...(data?.settings || {})
-  };
+  storeSettings = structuredClone(DEFAULT_SETTINGS);
 
   for (const section of Object.keys(DEFAULT_SETTINGS)) {
     storeSettings[section] = {
-      ...structuredClone(DEFAULT_SETTINGS[section]),
+      ...DEFAULT_SETTINGS[section],
       ...(data?.settings?.[section] || {})
     };
   }
 }
 
-async function saveSettings() {
-  const button = document.getElementById("saveSettings");
-  if (busy || !button) return;
-
-  busy = true;
-  button.disabled = true;
-  button.textContent = "SAVING…";
-  msg("Saving settings…");
-
-  try {
-    const { data, error } = await supabase
-      .from("site_settings")
-      .upsert({
-        id: "storefront",
-        settings: storeSettings,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "id" })
-      .select("id");
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      throw new Error(
-        "Nothing saved. Check the admin account and database policies."
-      );
-    }
-
-    msg("Settings saved to the database.");
-  } catch (error) {
-    console.error(error);
-    msg("Save failed: " + error.message);
-  } finally {
-    busy = false;
-    button.disabled = false;
-    button.textContent = "SAVE ALL SETTINGS";
-  }
-}
-
-function updateSetting(section, key, value) {
-  if (!storeSettings[section]) storeSettings[section] = {};
-  storeSettings[section][key] = value;
-}
-
-function field(section, key, label, value, type = "text") {
-  return `
-    <label>
-      ${esc(label)}
-      <input
-        type="${type}"
-        data-section="${esc(section)}"
-        data-key="${esc(key)}"
-        value="${esc(value)}"
-      >
-    </label>
-  `;
-}
-
-function textareaField(section, key, label, value) {
-  return `
-    <label>
-      ${esc(label)}
-      <textarea rows="3"
-        data-section="${esc(section)}"
-        data-key="${esc(key)}">${esc(value)}</textarea>
-    </label>
-  `;
-}
-
-function colorField(section, key, label, value) {
-  return `
-    <label>
-      ${esc(label)}
-      <input type="color"
-        data-section="${esc(section)}"
-        data-key="${esc(key)}"
-        value="${/^#[0-9a-f]{6}$/i.test(value || "")
-          ? value : "#000000"}">
-    </label>
-  `;
-}
-
-function checkboxField(section, key, label, value) {
-  return `
-    <label class="checkbox-label">
-      <input type="checkbox"
-        data-section="${esc(section)}"
-        data-key="${esc(key)}"
-        ${value ? "checked" : ""}>
-      ${esc(label)}
-    </label>
-  `;
-}
-
-function settingsSection(title, description, content) {
-  return `
-    <section class="admin-form-wrap" style="margin-bottom:24px">
-      <p class="eyebrow">AURENAR SETTINGS</p>
-      <h2>${esc(title)}</h2>
-      <p class="admin-muted">${esc(description)}</p>
-      <div class="admin-form">${content}</div>
-    </section>
-  `;
-}
-
-function renderSettings() {
-  const s = storeSettings;
-
-  app.innerHTML = `
-    <section class="admin-page">
-      <header class="admin-top">
-        <div>
-          <p class="eyebrow">AURENAR</p>
-          <h1>Website Settings</h1>
-        </div>
-        <button class="secondary-btn" id="backDashboard">
-          DASHBOARD
-        </button>
-      </header>
-
-      <p class="admin-muted">
-        Changes are saved to Supabase. Storefront pages must read
-        these settings before changes appear on the live website.
-      </p>
-
-      ${settingsSection("Homepage", "Main homepage content", `
-        ${field("home","title","Hero heading",s.home.title)}
-        ${textareaField("home","subtitle","Hero subtitle",s.home.subtitle)}
-        ${field("home","heroImage","Hero image URL",s.home.heroImage,"url")}
-        ${field("home","buttonText","Button text",s.home.buttonText)}
-        ${field("home","buttonLink","Button link",s.home.buttonLink)}
-      `)}
-
-      ${settingsSection("Men's Collection", "Dark black and burgundy direction", `
-        ${field("men","title","Heading",s.men.title)}
-        ${textareaField("men","subtitle","Subtitle",s.men.subtitle)}
-        ${field("men","heroImage","Hero image URL",s.men.heroImage,"url")}
-        ${colorField("men","background","Background",s.men.background)}
-        ${colorField("men","textColor","Text colour",s.men.textColor)}
-        ${colorField("men","accent","Accent / burgundy",s.men.accent)}
-      `)}
-
-      ${settingsSection("Women's Collection", "Dreamy pink and purple direction", `
-        ${field("women","title","Heading",s.women.title)}
-        ${textareaField("women","subtitle","Subtitle",s.women.subtitle)}
-        ${field("women","heroImage","Hero image URL",s.women.heroImage,"url")}
-        ${colorField("women","background","Background",s.women.background)}
-        ${colorField("women","textColor","Text colour",s.women.textColor)}
-        ${colorField("women","accent","Accent colour",s.women.accent)}
-      `)}
-
-      ${settingsSection("Store Theme", "Shared visual settings", `
-        ${colorField("themes","homeBackground","Homepage background",s.themes.homeBackground)}
-        ${colorField("themes","homeText","Homepage text colour",s.themes.homeText)}
-
-        <label>
-          FONT
-          <select data-section="themes" data-key="font">
-            ${["Cormorant Garamond","Inter","Georgia","Arial"].map(font =>
-              `<option ${s.themes.font === font ? "selected" : ""}>${font}</option>`
-            ).join("")}
-          </select>
-        </label>
-
-        <label>
-          BUTTON STYLE
-          <select data-section="themes" data-key="buttonStyle">
-            ${["minimal","solid","outlined"].map(style =>
-              `<option value="${style}" ${s.themes.buttonStyle === style ? "selected" : ""}>${style}</option>`
-            ).join("")}
-          </select>
-        </label>
-      `)}
-
-      ${settingsSection("Navigation", "Menu labels", `
-        ${field("navigation","homeLabel","Home label",s.navigation.homeLabel)}
-        ${field("navigation","menLabel","Men label",s.navigation.menLabel)}
-        ${field("navigation","womenLabel","Women label",s.navigation.womenLabel)}
-        ${field("navigation","discoverLabel","Discover label",s.navigation.discoverLabel)}
-      `)}
-
-      ${settingsSection("Announcement Bar", "Storewide announcement", `
-        ${field("announcement","text","Announcement text",s.announcement.text)}
-        ${checkboxField("announcement","enabled","Show announcement",s.announcement.enabled)}
-      `)}
-
-      <p id="notice" class="form-message" role="status"></p>
-      <button class="primary-btn" id="saveSettings">
-        SAVE ALL SETTINGS
-      </button>
-    </section>
-  `;
-
-  app.querySelector("#backDashboard").onclick = showDashboard;
-
-  app.querySelectorAll("[data-section][data-key]").forEach(input => {
-    const eventName =
-      input.type === "checkbox" || input.type === "color" ||
-      input.tagName === "SELECT" ? "change" : "input";
-
-    input.addEventListener(eventName, () => {
-      const value = input.type === "checkbox"
-        ? input.checked
-        : input.value;
-
-      updateSetting(input.dataset.section, input.dataset.key, value);
-    });
-  });
-
-  app.querySelector("#saveSettings").onclick = saveSettings;
-}
-
 async function showDashboard() {
-  activeTab = "dashboard";
+  currentView = "dashboard";
 
   app.innerHTML = `
     <section class="admin-page">
       <header class="admin-top">
         <div>
-          <p class="eyebrow">AURENAR</p>
-          <h1>Store Admin</h1>
-          <p class="admin-muted">Manage your store.</p>
+          <p class="eyebrow">AURENAR / CONTROL ROOM</p>
+          <h1>Admin Studio</h1>
+          <p class="admin-muted">Manage your collections and storefront.</p>
         </div>
         <button class="secondary-btn" id="logout">SIGN OUT</button>
       </header>
 
-      <section class="admin-content">
-        <div class="admin-heading">
-          <div>
-            <p class="eyebrow">WEBSITE CONTROL</p>
-            <h2>Store Dashboard</h2>
-          </div>
+      <div class="admin-grid">
+        <div class="admin-stat">
+          <span class="admin-muted">TOTAL PRODUCTS</span>
+          <strong id="totalCount">—</strong>
         </div>
+        <div class="admin-stat">
+          <span class="admin-muted">ACTIVE PRODUCTS</span>
+          <strong id="activeCount">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span class="admin-muted">ARCHIVED PRODUCTS</span>
+          <strong id="archivedCount">—</strong>
+        </div>
+      </div>
 
-        <div class="admin-form-wrap" style="margin-bottom:24px">
-          <h2>Website Content & Themes</h2>
-          <p class="admin-muted">
-            Homepage, Men's Collection, Women's Collection,
-            colours, navigation and announcement.
-          </p>
-          <button class="primary-btn" id="openSettings">
-            OPEN WEBSITE SETTINGS
-          </button>
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">COLLECTION MANAGEMENT</p>
+          <h2>Products</h2>
         </div>
+        <button class="primary-btn" id="addProduct">ADD PRODUCT</button>
+      </div>
 
-        <div class="admin-form-wrap" style="margin-bottom:24px">
-          <h2>Media Library</h2>
-          <p class="admin-muted">
-            Upload and preview images from your phone.
-          </p>
-          <button class="primary-btn" id="openMediaLibrary">
-            OPEN MEDIA LIBRARY
-          </button>
-        </div>
+      <div class="admin-heading">
+        <button class="secondary-btn" id="openSettings">WEBSITE SETTINGS</button>
+        <button class="secondary-btn" id="openMedia">MEDIA LIBRARY</button>
+      </div>
 
-        <div class="admin-heading">
-          <div>
-            <p class="eyebrow">COLLECTION MANAGEMENT</p>
-            <h2>Products</h2>
-          </div>
-          <button class="primary-btn" id="addProduct">ADD PRODUCT</button>
+      <div class="admin-heading">
+        <div>
+          <p class="admin-muted">All products, including archived products.</p>
         </div>
+        <select id="productFilter" aria-label="Filter products">
+          <option value="all">All products</option>
+          <option value="active">Active only</option>
+          <option value="archived">Archived only</option>
+        </select>
+      </div>
 
-        <p id="dashboardMessage" class="form-message" role="status"></p>
-        <div id="productList">
-          <p class="admin-muted">Loading products…</p>
-        </div>
-      </section>
+      <p id="dashboardMessage" class="form-message" role="status"></p>
+      <div id="productList"><p class="admin-muted">Loading products...</p></div>
     </section>
   `;
 
   document.getElementById("logout").onclick = logout;
   document.getElementById("addProduct").onclick = () => showProductForm();
   document.getElementById("openSettings").onclick = renderSettings;
-  document.getElementById("openMediaLibrary").onclick = showMediaLibrary;
+  document.getElementById("openMedia").onclick = showMediaLibrary;
+  document.getElementById("productFilter").onchange = renderProducts;
 
   await loadProducts();
-}
-
-function showMediaLibrary() {
-  activeTab = "media";
-
-  app.innerHTML = `
-    <section class="admin-page">
-      <header class="admin-top">
-        <div>
-          <p class="eyebrow">AURENAR</p>
-          <h1>Media Library</h1>
-          <p class="admin-muted">Manage your store images.</p>
-        </div>
-        <button class="secondary-btn" id="backDashboard">
-          DASHBOARD
-        </button>
-      </header>
-
-      <div id="mediaLibraryContainer"></div>
-    </section>
-  `;
-
-  document.getElementById("backDashboard").onclick = showDashboard;
-
-  initMediaLibrary(document.getElementById("mediaLibraryContainer"));
-}
-
-function initMediaLibrary(container) {
-  container.innerHTML = `
-    <section class="admin-form-wrap media-library">
-      <h2>Upload Images</h2>
-      <p class="admin-muted">
-        JPG, PNG and WebP supported. Maximum 8 MB per image.
-      </p>
-
-      <div class="admin-form">
-        <label>
-          IMAGE CATEGORY
-          <select id="mediaCategory">
-            ${MEDIA_CATEGORIES.map(category => `
-              <option value="${category.value}">
-                ${category.label}
-              </option>
-            `).join("")}
-          </select>
-        </label>
-
-        <label>
-          SELECT FROM PHONE GALLERY
-          <input id="mediaFiles" type="file"
-            accept="image/jpeg,image/png,image/webp" multiple>
-        </label>
-
-        <div id="mediaLocalPreview" class="media-grid"></div>
-
-        <button class="primary-btn" id="uploadMedia" type="button">
-          UPLOAD IMAGES
-        </button>
-
-        <p id="mediaStatus" class="form-message" role="status"></p>
-      </div>
-    </section>
-
-    <section class="admin-form-wrap" style="margin-top:24px">
-      <h2>Uploaded Images</h2>
-      <div id="mediaGrid" class="media-grid"></div>
-    </section>
-  `;
-
-  const category = container.querySelector("#mediaCategory");
-  const filesInput = container.querySelector("#mediaFiles");
-  const uploadButton = container.querySelector("#uploadMedia");
-  const status = container.querySelector("#mediaStatus");
-  const grid = container.querySelector("#mediaGrid");
-  const localPreview = container.querySelector("#mediaLocalPreview");
-
-  let previewURLs = [];
-
-  filesInput.addEventListener("change", () => {
-    previewURLs.forEach(url => URL.revokeObjectURL(url));
-    previewURLs = [];
-    localPreview.replaceChildren();
-
-    for (const file of Array.from(filesInput.files || [])) {
-      if (!file.type.startsWith("image/")) continue;
-
-      const url = URL.createObjectURL(file);
-      previewURLs.push(url);
-
-      const image = document.createElement("img");
-      image.src = url;
-      image.alt = file.name;
-      image.loading = "lazy";
-      image.style.width = "100%";
-
-      const name = document.createElement("p");
-      name.textContent = file.name;
-
-      const card = document.createElement("article");
-      card.className = "media-card";
-      card.append(image, name);
-      localPreview.append(card);
-    }
-  });
-
-  async function loadImages() {
-    grid.replaceChildren();
-    status.textContent = "Loading images…";
-
-    const { data, error } = await supabase.storage
-      .from(BUCKET)
-      .list(category.value, {
-        limit: 100,
-        sortBy: { column: "created_at", order: "desc" }
-      });
-
-    if (error) {
-      status.textContent = "Could not load images: " + error.message;
-      return;
-    }
-
-    const images = (data || []).filter(file =>
-      file.name && /\.(jpe?g|png|webp)$/i.test(file.name)
-    );
-
-    status.textContent = images.length
-      ? `${images.length} images found.`
-      : "No images in this category yet.";
-
-    for (const file of images) {
-      const path = `${category.value}/${file.name}`;
-
-      const { data: urlData } = supabase.storage
-        .from(BUCKET)
-        .getPublicUrl(path);
-
-      const card = document.createElement("article");
-      card.className = "media-card";
-
-      const image = document.createElement("img");
-      image.src = urlData.publicUrl;
-      image.alt = file.name;
-      image.loading = "lazy";
-      image.style.width = "100%";
-
-      const name = document.createElement("p");
-      name.textContent = file.name;
-
-      const copyButton = document.createElement("button");
-      copyButton.type = "button";
-      copyButton.className = "secondary-btn";
-      copyButton.textContent = "COPY IMAGE URL";
-
-      copyButton.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(urlData.publicUrl);
-          status.textContent = "Image URL copied.";
-        } catch {
-          window.prompt("Copy this image URL:", urlData.publicUrl);
-        }
-      };
-
-      card.append(image, name, copyButton);
-      grid.append(card);
-    }
-  }
-
-  uploadButton.addEventListener("click", async () => {
-    const files = Array.from(filesInput.files || []);
-
-    if (!files.length) {
-      status.textContent = "Choose at least one image first.";
-      return;
-    }
-
-    uploadButton.disabled = true;
-    let uploaded = 0;
-    let failed = [];
-
-    try {
-      for (const file of files) {
-        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-          failed.push(`${file.name}: unsupported format`);
-          continue;
-        }
-
-        if (file.size > 8 * 1024 * 1024) {
-          failed.push(`${file.name}: exceeds 8 MB`);
-          continue;
-        }
-
-        const safeName = file.name
-          .normalize("NFKD")
-          .replace(/[^a-zA-Z0-9._-]/g, "-")
-          .replace(/-+/g, "-");
-
-        const path =
-          `${category.value}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-
-        status.textContent = `Uploading ${file.name}…`;
-
-        const { error } = await supabase.storage
-          .from(BUCKET)
-          .upload(path, file, {
-            cacheControl: "3600",
-            contentType: file.type,
-            upsert: false
-          });
-
-        if (error) {
-          failed.push(`${file.name}: ${error.message}`);
-          continue;
-        }
-
-        uploaded++;
-      }
-
-      filesInput.value = "";
-      localPreview.replaceChildren();
-      previewURLs.forEach(url => URL.revokeObjectURL(url));
-      previewURLs = [];
-
-      await loadImages();
-
-      status.textContent =
-        `${uploaded} image(s) uploaded.` +
-        (failed.length ? ` Issues: ${failed.join(" | ")}` : "");
-    } catch (error) {
-      status.textContent = "Upload failed: " + error.message;
-    } finally {
-      uploadButton.disabled = false;
-    }
-  });
-
-  category.addEventListener("change", loadImages);
-  loadImages();
 }
 
 async function loadProducts() {
   const list = document.getElementById("productList");
   if (!list) return;
 
-  list.innerHTML = '<p class="admin-muted">Loading products…</p>';
+  list.innerHTML = '<p class="admin-muted">Loading products...</p>';
 
   const { data, error } = await supabase
     .from("products")
@@ -742,6 +280,15 @@ async function loadProducts() {
   }
 
   products = data || [];
+
+  const total = document.getElementById("totalCount");
+  const active = document.getElementById("activeCount");
+  const archived = document.getElementById("archivedCount");
+
+  if (total) total.textContent = products.length;
+  if (active) active.textContent = products.filter(p => p.is_active).length;
+  if (archived) archived.textContent = products.filter(p => !p.is_active).length;
+
   renderProducts();
 }
 
@@ -749,39 +296,53 @@ function renderProducts() {
   const list = document.getElementById("productList");
   if (!list) return;
 
-  if (!products.length) {
+  const filter = document.getElementById("productFilter")?.value || "all";
+
+  const visible = products.filter(product => {
+    if (filter === "active") return product.is_active;
+    if (filter === "archived") return !product.is_active;
+    return true;
+  });
+
+  if (!visible.length) {
     list.innerHTML = `
       <div class="admin-empty">
-        <p>No products found.</p>
+        <p>No products in this view.</p>
         <button class="primary-btn" id="emptyAdd">ADD PRODUCT</button>
       </div>
     `;
-
     document.getElementById("emptyAdd").onclick = () => showProductForm();
     return;
   }
 
   list.innerHTML = `
     <div class="admin-products">
-      ${products.map(p => `
-        <article class="admin-product">
-          <div class="admin-product-image">
-            ${p.image_url
-              ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
-              : "<span>AURENAR</span>"}
-          </div>
-          <div class="admin-product-info">
-            <h3>${esc(p.name)}</h3>
-            <p>${money(p.price)}</p>
-            <small>${esc(p.category || "men")} · ${p.is_active ? "Active" : "Hidden"}</small>
-            <p class="admin-muted">${esc(p.description || "")}</p>
-            <div class="admin-product-actions">
-              <button class="secondary-btn" data-edit="${esc(p.id)}">EDIT</button>
-              <button class="secondary-btn" data-delete="${esc(p.id)}">DELETE</button>
+      ${visible.map(product => {
+        const images = Array.isArray(product.images) ? product.images : [];
+        const image = product.image_url || images[0] || "";
+
+        return `
+          <article class="admin-product">
+            <div class="admin-product-image">
+              ${image
+                ? `<img src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">`
+                : "<span>AURENAR</span>"}
             </div>
-          </div>
-        </article>
-      `).join("")}
+            <div class="admin-product-info">
+              <h3>${esc(product.name)}</h3>
+              <p>${money(product.price)}</p>
+              <small>${esc(product.category || "men")} · ${esc(product.colour || "Colour not set")}</small>
+              <p><span class="status ${product.is_active ? "" : "archived"}">${product.is_active ? "Active" : "Archived"}</span></p>
+              <div class="admin-product-actions">
+                <button class="secondary-btn" data-edit="${esc(product.id)}">EDIT</button>
+                <button class="secondary-btn" data-archive="${esc(product.id)}">
+                  ${product.is_active ? "ARCHIVE" : "RESTORE"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")}
     </div>
   `;
 
@@ -792,23 +353,49 @@ function renderProducts() {
     };
   });
 
-  list.querySelectorAll("[data-delete]").forEach(button => {
-    button.onclick = () => deleteProduct(button.dataset.delete);
+  list.querySelectorAll("[data-archive]").forEach(button => {
+    button.onclick = () => toggleArchive(button.dataset.archive);
   });
 }
 
+async function toggleArchive(id) {
+  const product = products.find(p => String(p.id) === String(id));
+  if (!product) return;
+
+  const nextState = !product.is_active;
+  const action = nextState ? "restore" : "archive";
+
+  if (!confirm(`${action === "archive" ? "Hide" : "Restore"} "${product.name}" ${action === "archive" ? "from" : "to"} the storefront?`)) return;
+
+  const { error } = await supabase
+    .from("products")
+    .update({ is_active: nextState })
+    .eq("id", id);
+
+  if (error) {
+    alert("Could not update product: " + error.message);
+    return;
+  }
+
+  await loadProducts();
+}
+
 function showProductForm(product = null) {
+  currentView = "product";
   editingId = product?.id ?? null;
-  const sizes = Array.isArray(product?.sizes) ? product.sizes.join(", ") : "";
+
+  const sizes = Array.isArray(product?.sizes) ? product.sizes.join(", ") : "S, M, L, XL";
+  const images = Array.isArray(product?.images) ? product.images : [];
+  const initialImages = [...new Set([product?.image_url, ...images].filter(Boolean))];
 
   app.innerHTML = `
     <section class="admin-page">
       <header class="admin-top">
         <div>
-          <p class="eyebrow">AURENAR</p>
-          <h1>${product ? "Edit Product" : "Add Product"}</h1>
+          <p class="eyebrow">AURENAR / PRODUCT MANAGEMENT</p>
+          <h1>${product ? "Edit Product" : "New Product"}</h1>
         </div>
-        <button class="secondary-btn" id="back">BACK</button>
+        <button class="secondary-btn" id="back">DASHBOARD</button>
       </header>
 
       <section class="admin-form-wrap">
@@ -817,21 +404,40 @@ function showProductForm(product = null) {
             <input name="name" maxlength="150" required value="${esc(product?.name || "")}">
           </label>
 
-          <label>PRICE (INR)
-            <input name="price" type="number" min="0" step="0.01" required value="${product?.price ?? ""}">
+          <div class="settings-grid">
+            <label>PRICE (INR)
+              <input name="price" type="number" min="0" step="0.01" required value="${product?.price ?? ""}">
+            </label>
+            <label>COLLECTION
+              <select name="category">
+                ${["men", "women", "unisex"].map(value =>
+                  `<option value="${value}" ${(product?.category || "men").toLowerCase() === value ? "selected" : ""}>${value.toUpperCase()}</option>`
+                ).join("")}
+              </select>
+            </label>
+          </div>
+
+          <div class="settings-grid">
+            <label>COLOUR
+              <input name="colour" value="${esc(product?.colour || "")}" placeholder="Washed Black">
+            </label>
+            <label>MATERIAL
+              <input name="material" value="${esc(product?.material || "")}" placeholder="Cotton, denim, fleece...">
+            </label>
+          </div>
+
+          <label>PRODUCT SLUG
+            <input name="slug" value="${esc(product?.slug || "")}" placeholder="washed-black-oversized-tee">
           </label>
 
-          <label>CATEGORY
-            <select name="category">
-              ${["men","women","unisex"].map(c =>
-                `<option value="${c}" ${(product?.category || "men").toLowerCase() === c ? "selected" : ""}>${c}</option>`
-              ).join("")}
-            </select>
+          <label>PRODUCT IMAGE URLS
+            <textarea name="images" rows="5" placeholder="Paste one image URL per line">${esc(initialImages.join("\n"))}</textarea>
           </label>
 
-          <label>PRODUCT IMAGE URL
-            <input name="image_url" type="url" value="${esc(product?.image_url || "")}" placeholder="https://...">
+          <label>OR UPLOAD MULTIPLE IMAGES FROM YOUR PHONE
+            <input name="imageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
           </label>
+          <p class="admin-muted">Images will be uploaded to your existing Supabase bucket: ${BUCKET}/products. Maximum 8 MB per image.</p>
 
           <label>SIZES
             <input name="sizes" value="${esc(sizes)}" placeholder="S, M, L, XL">
@@ -843,11 +449,10 @@ function showProductForm(product = null) {
 
           <label class="checkbox-label">
             <input name="is_active" type="checkbox" ${product?.is_active !== false ? "checked" : ""}>
-            SHOW PRODUCT ON STORE
+            SHOW PRODUCT ON STOREFRONT
           </label>
 
           <p id="formMessage" class="form-message" role="status"></p>
-
           <button class="primary-btn" id="saveProduct" type="submit">
             ${product ? "SAVE CHANGES" : "CREATE PRODUCT"}
           </button>
@@ -860,6 +465,42 @@ function showProductForm(product = null) {
   document.getElementById("productForm").onsubmit = saveProduct;
 }
 
+async function uploadProductImages(files) {
+  const urls = [];
+
+  for (const file of files) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      throw new Error(`${file.name}: use JPG, PNG or WebP.`);
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      throw new Error(`${file.name}: image exceeds 8 MB.`);
+    }
+
+    const safeName = file.name
+      .normalize("NFKD")
+      .replace(/[^a-zA-Z0-9._-]/g, "-")
+      .replace(/-+/g, "-");
+
+    const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
+
+    const { error } = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, {
+        cacheControl: "3600",
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+
+    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+    urls.push(data.publicUrl);
+  }
+
+  return urls;
+}
+
 async function saveProduct(event) {
   event.preventDefault();
   if (busy) return;
@@ -867,56 +508,66 @@ async function saveProduct(event) {
   const form = event.currentTarget;
   const button = document.getElementById("saveProduct");
   const message = document.getElementById("formMessage");
-  const formData = new FormData(form);
+  const data = new FormData(form);
 
-  const name = String(formData.get("name") || "").trim();
-  const category = String(formData.get("category") || "men").trim();
-  const price = Number(formData.get("price"));
-  const imageURL = String(formData.get("image_url") || "").trim();
+  const name = String(data.get("name") || "").trim();
+  const price = Number(data.get("price"));
+  const category = String(data.get("category") || "men");
+  const slug = slugify(data.get("slug") || name);
 
   if (!name || !Number.isFinite(price) || price < 0) {
-    message.textContent = "Enter a valid name and price.";
+    message.textContent = "Enter a valid product name and price.";
     return;
   }
 
-  if (imageURL) {
+  const manualImages = String(data.get("images") || "")
+    .split(/\n/)
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  for (const image of manualImages) {
     try {
-      const url = new URL(imageURL);
+      const url = new URL(image);
       if (!["https:", "http:"].includes(url.protocol)) throw new Error();
     } catch {
-      message.textContent = "Enter a valid image URL.";
+      message.textContent = "One of your image URLs is invalid.";
       return;
     }
   }
 
-  const sizes = String(formData.get("sizes") || "")
-    .split(",").map(s => s.trim()).filter(Boolean);
-
-  const payload = {
-    name,
-    price,
-    category,
-    image_url: imageURL || null,
-    sizes: sizes.length ? sizes : ["S","M","L","XL"],
-    description: String(formData.get("description") || "").trim() || null,
-    is_active: formData.get("is_active") === "on"
-  };
-
   busy = true;
   button.disabled = true;
-  button.textContent = "SAVING…";
-  message.textContent = "Saving product…";
+  button.textContent = "SAVING PRODUCT...";
+  message.textContent = "Saving product and uploading images...";
 
   try {
+    const files = Array.from(data.getAll("imageFiles")).filter(file => file.size > 0);
+    const uploadedImages = await uploadProductImages(files);
+    const allImages = [...new Set([...manualImages, ...uploadedImages])];
+
+    const payload = {
+      name,
+      price,
+      category,
+      image_url: allImages[0] || null,
+      images: allImages,
+      colour: String(data.get("colour") || "").trim() || null,
+      material: String(data.get("material") || "").trim() || null,
+      slug: slug || null,
+      sizes: String(data.get("sizes") || "")
+        .split(",").map(value => value.trim()).filter(Boolean),
+      description: String(data.get("description") || "").trim() || null,
+      is_active: data.get("is_active") === "on"
+    };
+
+    if (!payload.sizes.length) payload.sizes = ["S", "M", "L", "XL"];
+
     const result = editingId !== null
       ? await supabase.from("products").update(payload).eq("id", editingId).select("id")
       : await supabase.from("products").insert(payload).select("id");
 
     if (result.error) throw result.error;
-
-    if (!result.data?.length) {
-      throw new Error("No product saved. Check products table RLS policies.");
-    }
+    if (!result.data?.length) throw new Error("No product saved. Check admin permissions.");
 
     editingId = null;
     await showDashboard();
@@ -929,29 +580,297 @@ async function saveProduct(event) {
   }
 }
 
-async function deleteProduct(id) {
-  const product = products.find(p => String(p.id) === String(id));
-  if (!product) return;
+function showMediaLibrary() {
+  currentView = "media";
 
-  if (!confirm(`Delete "${product.name}" permanently?`)) return;
+  app.innerHTML = `
+    <section class="admin-page">
+      <header class="admin-top">
+        <div>
+          <p class="eyebrow">AURENAR / ASSETS</p>
+          <h1>Media Library</h1>
+          <p class="admin-muted">Upload and manage campaign and product images.</p>
+        </div>
+        <button class="secondary-btn" id="back">DASHBOARD</button>
+      </header>
 
-  const { data, error } = await supabase
-    .from("products")
-    .delete()
-    .eq("id", id)
-    .select("id");
+      <section class="admin-form-wrap">
+        <form id="mediaForm" class="admin-form">
+          <label>IMAGE CATEGORY
+            <select id="mediaCategory">
+              ${MEDIA_CATEGORIES.map(item => `<option value="${item.value}">${item.label}</option>`).join("")}
+            </select>
+          </label>
+          <label>CHOOSE IMAGES
+            <input id="mediaFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+          <button class="primary-btn" id="uploadMedia" type="submit">UPLOAD IMAGES</button>
+          <p id="mediaStatus" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-form-wrap">
+        <h2>Uploaded Images</h2>
+        <div id="mediaGrid" class="media-grid"></div>
+      </section>
+    </section>
+  `;
+
+  document.getElementById("back").onclick = showDashboard;
+  document.getElementById("mediaCategory").onchange = loadMedia;
+  document.getElementById("mediaForm").onsubmit = uploadMedia;
+  loadMedia();
+}
+
+async function loadMedia() {
+  const category = document.getElementById("mediaCategory").value;
+  const grid = document.getElementById("mediaGrid");
+  const status = document.getElementById("mediaStatus");
+
+  grid.innerHTML = "";
+  status.textContent = "Loading images...";
+
+  const { data, error } = await supabase.storage
+    .from(BUCKET)
+    .list(category, {
+      limit: 100,
+      sortBy: { column: "created_at", order: "desc" }
+    });
 
   if (error) {
-    alert("Product could not be deleted: " + error.message);
+    status.textContent = "Could not load images: " + error.message;
     return;
   }
 
-  if (!data?.length) {
-    alert("Nothing deleted. Check admin role and product RLS policies.");
+  const files = (data || []).filter(file =>
+    file.name && /\.(jpe?g|png|webp)$/i.test(file.name)
+  );
+
+  status.textContent = `${files.length} image(s) found.`;
+
+  for (const file of files) {
+    const path = `${category}/${file.name}`;
+    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(path);
+
+    const card = document.createElement("article");
+    card.className = "media-card";
+
+    const image = document.createElement("img");
+    image.src = urlData.publicUrl;
+    image.alt = file.name;
+    image.loading = "lazy";
+
+    const name = document.createElement("p");
+    name.textContent = file.name;
+
+    const copy = document.createElement("button");
+    copy.className = "secondary-btn";
+    copy.type = "button";
+    copy.textContent = "COPY URL";
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(urlData.publicUrl);
+        status.textContent = "Image URL copied.";
+      } catch {
+        window.prompt("Copy image URL:", urlData.publicUrl);
+      }
+    };
+
+    card.append(image, name, copy);
+    grid.append(card);
+  }
+}
+
+async function uploadMedia(event) {
+  event.preventDefault();
+
+  const files = Array.from(document.getElementById("mediaFiles").files || []);
+  const category = document.getElementById("mediaCategory").value;
+  const button = document.getElementById("uploadMedia");
+  const status = document.getElementById("mediaStatus");
+
+  if (!files.length) {
+    status.textContent = "Choose at least one image.";
     return;
   }
 
-  await loadProducts();
+  button.disabled = true;
+  let uploaded = 0;
+  const failures = [];
+
+  try {
+    for (const file of files) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        failures.push(`${file.name}: unsupported format`);
+        continue;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        failures.push(`${file.name}: exceeds 8 MB`);
+        continue;
+      }
+
+      const safeName = file.name
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g, "-")
+        .replace(/-+/g, "-");
+
+      const path = `${category}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, file, {
+          cacheControl: "3600",
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (error) failures.push(`${file.name}: ${error.message}`);
+      else uploaded++;
+    }
+
+    document.getElementById("mediaFiles").value = "";
+    await loadMedia();
+
+    status.textContent =
+      `${uploaded} image(s) uploaded.` +
+      (failures.length ? " Issues: " + failures.join(" | ") : "");
+  } catch (error) {
+    status.textContent = "Upload failed: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function renderSettings() {
+  currentView = "settings";
+
+  const s = storeSettings;
+
+  app.innerHTML = `
+    <section class="admin-page">
+      <header class="admin-top">
+        <div>
+          <p class="eyebrow">AURENAR / STOREFRONT</p>
+          <h1>Website Settings</h1>
+        </div>
+        <button class="secondary-btn" id="back">DASHBOARD</button>
+      </header>
+
+      <section class="admin-form-wrap">
+        <h2>Homepage</h2>
+        <div class="admin-form">
+          ${settingInput("home","title","Hero heading",s.home.title)}
+          ${settingArea("home","subtitle","Hero subtitle",s.home.subtitle)}
+          ${settingInput("home","heroImage","Hero image URL",s.home.heroImage)}
+          ${settingInput("home","buttonText","Button text",s.home.buttonText)}
+          ${settingInput("home","buttonLink","Button link",s.home.buttonLink)}
+        </div>
+      </section>
+
+      <section class="admin-form-wrap">
+        <h2>Men's Collection</h2>
+        <div class="admin-form">
+          ${settingInput("men","title","Heading",s.men.title)}
+          ${settingArea("men","subtitle","Subtitle",s.men.subtitle)}
+          ${settingInput("men","heroImage","Hero image URL",s.men.heroImage)}
+          ${settingInput("men","background","Background colour",s.men.background)}
+          ${settingInput("men","textColor","Text colour",s.men.textColor)}
+          ${settingInput("men","accent","Accent colour",s.men.accent)}
+        </div>
+      </section>
+
+      <section class="admin-form-wrap">
+        <h2>Women's Collection</h2>
+        <div class="admin-form">
+          ${settingInput("women","title","Heading",s.women.title)}
+          ${settingArea("women","subtitle","Subtitle",s.women.subtitle)}
+          ${settingInput("women","heroImage","Hero image URL",s.women.heroImage)}
+          ${settingInput("women","background","Background colour",s.women.background)}
+          ${settingInput("women","textColor","Text colour",s.women.textColor)}
+          ${settingInput("women","accent","Accent colour",s.women.accent)}
+        </div>
+      </section>
+
+      <section class="admin-form-wrap">
+        <h2>Announcement Bar</h2>
+        <div class="admin-form">
+          ${settingInput("announcement","text","Announcement text",s.announcement.text)}
+          <label class="checkbox-label">
+            <input type="checkbox" data-section="announcement" data-key="enabled" ${s.announcement.enabled ? "checked" : ""}>
+            SHOW ANNOUNCEMENT
+          </label>
+        </div>
+      </section>
+
+      <p id="settingsMessage" class="form-message" role="status"></p>
+      <button class="primary-btn" id="saveSettings">SAVE ALL SETTINGS</button>
+    </section>
+  `;
+
+  document.getElementById("back").onclick = showDashboard;
+
+  app.querySelectorAll("[data-section][data-key]").forEach(input => {
+    const eventName = input.type === "checkbox" ? "change" : "input";
+
+    input.addEventListener(eventName, () => {
+      const section = input.dataset.section;
+      const key = input.dataset.key;
+      storeSettings[section][key] =
+        input.type === "checkbox" ? input.checked : input.value;
+    });
+  });
+
+  document.getElementById("saveSettings").onclick = saveSettings;
+}
+
+function settingInput(section, key, label, value) {
+  return `
+    <label>${esc(label.toUpperCase())}
+      <input data-section="${section}" data-key="${key}" value="${esc(value || "")}">
+    </label>
+  `;
+}
+
+function settingArea(section, key, label, value) {
+  return `
+    <label>${esc(label.toUpperCase())}
+      <textarea rows="3" data-section="${section}" data-key="${key}">${esc(value || "")}</textarea>
+    </label>
+  `;
+}
+
+async function saveSettings() {
+  const button = document.getElementById("saveSettings");
+  const message = document.getElementById("settingsMessage");
+
+  if (busy) return;
+
+  busy = true;
+  button.disabled = true;
+  button.textContent = "SAVING...";
+
+  try {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .upsert({
+        id: "storefront",
+        settings: storeSettings,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" })
+      .select("id");
+
+    if (error) throw error;
+    if (!data?.length) throw new Error("Settings were not saved.");
+
+    message.textContent = "Settings saved successfully.";
+  } catch (error) {
+    message.textContent = "Save failed: " + error.message;
+  } finally {
+    busy = false;
+    button.disabled = false;
+    button.textContent = "SAVE ALL SETTINGS";
+  }
 }
 
 async function logout() {
