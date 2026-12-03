@@ -5,239 +5,761 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="Discover AURENAR experimental streetwear.">
 <title>AURENAR — Product</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#303030;--muted:#aaa;--white:#f5f3ef}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.site-header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;position:sticky;top:0;background:#080808;z-index:20}
-.wordmark{font-family:"Cormorant Garamond",serif;font-size:31px;letter-spacing:5px}
-.header-actions{display:flex;align-items:center;gap:17px}
-.icon-action{background:none;border:0;color:white;padding:5px;font-size:21px}
-.icon-action svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
-.bag-action{position:relative}
-#bagCount{position:absolute;top:-5px;right:-7px;font-size:10px;background:white;color:#111;border-radius:50%;min-width:16px;height:16px;display:grid;place-items:center}
-.desktop-nav{display:none}
-main{max-width:1200px;margin:auto}
-.product-layout{display:block}
-.gallery{position:relative}
-.gallery-stage{position:relative;background:#151515;overflow:hidden;touch-action:pan-y}
-.gallery-stage img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#0008;color:white;width:35px;height:45px;font-size:24px}
-#prevImage{left:8px}
-#nextImage{right:8px}
-.gallery-count{position:absolute;right:12px;bottom:12px;background:#0009;padding:6px 10px;font-size:11px}
-.gallery-thumbs{display:flex;gap:7px;overflow-x:auto;padding:10px 14px}
-.gallery-thumb{width:55px;height:70px;flex:0 0 auto;border:1px solid #555;background:#171717;padding:0}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover}
-.product-info{padding:22px 18px 35px}
-.product-name{font-size:22px;font-weight:500;margin:0 0 8px}
-.product-price{font-size:16px;margin:0 0 14px}
-.product-colour{font-size:12px;color:#bbb;margin-bottom:24px}
-.section-label{font-size:12px;font-weight:600;letter-spacing:.4px;margin:20px 0 12px}
-.size-options{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.size-option{min-height:43px;background:transparent;border:1px solid #555;color:white;font-size:12px}
-.size-option.selected{background:#f4f2ed;color:#111;border-color:#f4f2ed}
-.size-option:disabled{opacity:.3;text-decoration:line-through}
-.size-guide-row{display:flex;justify-content:space-between;align-items:center;margin:15px 0 18px;font-size:12px}
-.text-button{background:none;border:0;color:white;text-decoration:underline;text-underline-offset:4px;font-size:12px}
-.size-suggestion{background:#252525;padding:12px 14px;font-size:11px;color:#ddd;margin:15px 0}
-.purchase-row{display:flex;gap:12px}
-.add-button{height:54px;flex:1;background:#f5f3ef;color:#111;border:0;font-size:12px;font-weight:700;letter-spacing:1px}
-.heart-button{width:54px;height:54px;border:1px solid #777;background:transparent;color:white;font-size:24px}
-.product-message{font-size:12px;color:#ccc;min-height:18px;margin-top:12px}
-.store-link{display:block;text-align:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px;text-decoration:underline;text-underline-offset:4px}
-.product-accordions{border-top:1px solid var(--line);margin-top:24px}
-.product-accordions details{border-bottom:1px solid var(--line)}
-.product-accordions summary{padding:19px 0;list-style:none;display:flex;justify-content:space-between;font-size:13px;cursor:pointer}
-.product-accordions summary:after{content:"+";font-size:18px}
-.product-accordions details[open] summary:after{content:"−"}
-.accordion-content{font-size:12px;color:#bbb;line-height:1.8;padding:0 0 18px}
-.related-section{padding:35px 16px 50px}
-.related-heading{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:400;margin:0 0 20px}
-.related-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
-.related-products img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#181818}
-.related-products a{font-size:12px}
-.related-products p{margin:8px 0 5px}
-.related-products small{color:#bbb}
-.site-footer{border-top:1px solid var(--line);padding:28px 18px 45px;color:#aaa;font-size:11px;line-height:2}
-.footer-logo{font-family:"Cormorant Garamond",serif;color:white;font-size:27px;letter-spacing:4px}
-.drawer{position:fixed;z-index:60;top:0;right:0;width:min(420px,100%);height:100dvh;background:#111;color:white;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;padding:20px}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
-.drawer-head h2{font-size:17px;font-weight:500}
-.drawer-close{border:0;background:none;color:white;font-size:25px}
-.drawer-body{overflow:auto;flex:1;padding:16px 0}
-.drawer-foot{border-top:1px solid var(--line);padding-top:16px}
-.drawer-foot button,.primary-button{width:100%;height:50px;background:#f5f3ef;color:#111;border:0;font-size:12px;font-weight:700}
-.drawer input{width:100%;padding:14px;margin:8px 0;background:#1b1b1b;color:white;border:1px solid #444}
-.drawer button.secondary{background:transparent;color:white;border:1px solid #777}
-.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none}
-.overlay.show{display:block}
-.mobile-nav{display:none;position:fixed;z-index:45;inset:64px 0 0;background:#080808;padding:25px}
-.mobile-nav.open{display:block}
-.mobile-nav a{display:block;padding:18px 0;border-bottom:1px solid #333;font-size:14px}
-.toast{position:fixed;z-index:90;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f5f3ef;color:#111;padding:13px 20px;font-size:12px;transition:.25s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.size-modal{position:fixed;z-index:80;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px}
-.size-modal.open{display:flex}
-.size-modal-content{background:#171717;border:1px solid #444;padding:24px;width:min(400px,100%)}
-.size-modal-content h3{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:400}
-.size-modal-content p{font-size:12px;line-height:1.8;color:#bbb}
-.size-modal-content button{background:none;border:1px solid #777;color:white;padding:10px 20px}
-@media(min-width:760px){
-.site-header{height:76px;padding:0 5%}
-.desktop-nav{display:flex;gap:25px;font-size:11px;letter-spacing:1px}
-.product-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr);gap:5%}
-.gallery-stage img{aspect-ratio:4/5}
-.product-info{padding:45px 35px 35px 0;position:sticky;top:100px;align-self:start}
-.product-name{font-size:28px}
-.related-products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --panel: #111;
+  --line: #303030;
+  --muted: #aaa;
+  --white: #f5f3ef;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  height: 64px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #242424;
+  position: sticky;
+  top: 0;
+  background: #080808;
+  z-index: 20;
+}
+
+.wordmark {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 31px;
+  letter-spacing: 5px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icon-action {
+  background: none;
+  border: 0;
+  color: white;
+  padding: 5px;
+  font-size: 21px;
+}
+
+.bag-action { position: relative; }
+
+#bagCount {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  font-size: 10px;
+  background: white;
+  color: #111;
+  border-radius: 50%;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.desktop-nav { display: none; }
+
+main {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.product-layout { display: block; }
+
+.gallery { position: relative; }
+
+.gallery-stage {
+  position: relative;
+  background: #151515;
+  overflow: hidden;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.gallery-stage img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: #0009;
+  color: white;
+  width: 38px;
+  height: 48px;
+  font-size: 27px;
+  z-index: 2;
+}
+
+.gallery-arrow[hidden] { display: none; }
+
+#prevImage { left: 9px; }
+#nextImage { right: 9px; }
+
+.gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: #000a;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.gallery-count[hidden] { display: none; }
+
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 11px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #666 transparent;
+}
+
+.gallery-thumb {
+  width: 59px;
+  height: 75px;
+  flex: 0 0 auto;
+  border: 1px solid #555;
+  background: #171717;
+  padding: 0;
+  opacity: .65;
+}
+
+.gallery-thumb.selected {
+  border: 2px solid #f5f3ef;
+  opacity: 1;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info { padding: 22px 18px 35px; }
+
+.product-name {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.product-price {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.product-colour {
+  font-size: 12px;
+  color: #bbb;
+  margin-bottom: 24px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  margin: 20px 0 12px;
+}
+
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+
+.size-option {
+  min-height: 43px;
+  background: transparent;
+  border: 1px solid #555;
+  color: white;
+  font-size: 12px;
+}
+
+.size-option.selected {
+  background: #f4f2ed;
+  color: #111;
+  border-color: #f4f2ed;
+}
+
+.size-option:disabled {
+  opacity: .3;
+  text-decoration: line-through;
+}
+
+.size-guide-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0 18px;
+  font-size: 12px;
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 12px;
+}
+
+.size-suggestion {
+  background: #252525;
+  padding: 12px 14px;
+  font-size: 11px;
+  color: #ddd;
+  margin: 15px 0;
+}
+
+.purchase-row { display: flex; gap: 12px; }
+
+.add-button {
+  height: 54px;
+  flex: 1;
+  background: #f5f3ef;
+  color: #111;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.heart-button {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #777;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+}
+
+.product-message {
+  font-size: 12px;
+  color: #ccc;
+  min-height: 18px;
+  margin-top: 12px;
+}
+
+.store-link {
+  display: block;
+  text-align: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.product-accordions {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+
+.product-accordions details {
+  border-bottom: 1px solid var(--line);
+}
+
+.product-accordions summary {
+  padding: 19px 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.product-accordions summary:after {
+  content: "+";
+  font-size: 18px;
+}
+
+.product-accordions details[open] summary:after {
+  content: "−";
+}
+
+.accordion-content {
+  font-size: 12px;
+  color: #bbb;
+  line-height: 1.8;
+  padding: 0 0 18px;
+}
+
+.related-section { padding: 35px 16px 50px; }
+
+.related-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.related-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 10px;
+}
+
+.related-products img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #181818;
+}
+
+.related-products a { font-size: 12px; }
+.related-products p { margin: 8px 0 5px; }
+.related-products small { color: #bbb; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 18px 45px;
+  color: #aaa;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.footer-logo {
+  font-family: "Cormorant Garamond", serif;
+  color: white;
+  font-size: 27px;
+  letter-spacing: 4px;
+}
+
+.drawer {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100vh;
+  height: 100dvh;
+  background: #111;
+  color: white;
+  transform: translateX(105%);
+  transition: transform .3s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.drawer.open { transform: translateX(0); }
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.drawer-head h2 {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.drawer-close {
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 25px;
+}
+
+.drawer-body {
+  overflow: auto;
+  flex: 1;
+  padding: 16px 0;
+}
+
+.drawer-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.drawer-foot button,
+.primary-button {
+  width: 100%;
+  height: 50px;
+  background: #f5f3ef;
+  color: #111;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.drawer input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #1b1b1b;
+  color: white;
+  border: 1px solid #444;
+}
+
+.drawer button.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 50;
+  display: none;
+}
+
+.overlay.show { display: block; }
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  z-index: 45;
+  inset: 64px 0 0;
+  background: #080808;
+  padding: 25px;
+}
+
+.mobile-nav.open { display: block; }
+
+.mobile-nav a {
+  display: block;
+  padding: 18px 0;
+  border-bottom: 1px solid #333;
+  font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 90;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: #f5f3ef;
+  color: #111;
+  padding: 13px 20px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.size-modal {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  background: #000b;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.size-modal.open { display: flex; }
+
+.size-modal-content {
+  background: #171717;
+  border: 1px solid #444;
+  padding: 24px;
+  width: min(400px, 100%);
+}
+
+.size-modal-content h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.size-modal-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #bbb;
+}
+
+.size-modal-content button {
+  background: none;
+  border: 1px solid #777;
+  color: white;
+  padding: 10px 20px;
+}
+
+@media (min-width: 760px) {
+  .site-header {
+    height: 76px;
+    padding: 0 5%;
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 25px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr);
+    gap: 5%;
+  }
+
+  .gallery-stage img { aspect-ratio: 4 / 5; }
+
+  .product-info {
+    padding: 45px 35px 35px 0;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+
+  .product-name { font-size: 28px; }
+
+  .related-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header class="site-header">
-<button class="icon-action" id="menuBtn" aria-label="Menu">☰</button>
-<a class="wordmark" href="/">AURENAR</a>
-<nav class="desktop-nav">
-<a href="/">HOME</a><a href="/men.html">MEN</a><a href="/women.html">WOMEN</a>
-</nav>
-<div class="header-actions">
-<button class="icon-action" id="searchBtn" aria-label="Search">⌕</button>
-<button class="icon-action" id="accountBtn" aria-label="Account">♙</button>
-<button class="icon-action" id="wishlistBtn" aria-label="Wishlist">♡</button>
-<button class="icon-action bag-action" id="bagBtn" aria-label="Bag">♧<span id="bagCount">0</span></button>
-</div>
+  <button class="icon-action" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="wordmark" href="/">AURENAR</a>
+
+  <nav class="desktop-nav">
+    <a href="/">HOME</a>
+    <a href="/men.html">MEN</a>
+    <a href="/women.html">WOMEN</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-action" id="searchBtn" aria-label="Search">⌕</button>
+    <button class="icon-action" id="accountBtn" aria-label="Account">♙</button>
+    <button class="icon-action" id="wishlistBtn" aria-label="Wishlist">♡</button>
+    <button class="icon-action bag-action" id="bagBtn" aria-label="Bag">
+      ♧<span id="bagCount">0</span>
+    </button>
+  </div>
 </header>
 
 <nav class="mobile-nav" id="mobileNav">
-<a href="/">Home</a><a href="/men.html">Men</a><a href="/women.html">Women</a>
-<a href="/search.html">Discover</a>
+  <a href="/">Home</a>
+  <a href="/men.html">Men</a>
+  <a href="/women.html">Women</a>
+  <a href="/search.html">Discover</a>
 </nav>
 
 <main>
-<section class="product-layout">
-<div class="gallery">
-<div class="gallery-stage" id="galleryStage">
-<img id="mainImage" src="" alt="AURENAR product image">
-<button class="gallery-arrow" id="prevImage" aria-label="Previous image">‹</button>
-<button class="gallery-arrow" id="nextImage" aria-label="Next image">›</button>
-<span class="gallery-count" id="galleryCount">1 / 1</span>
-</div>
-<div class="gallery-thumbs" id="galleryThumbs"></div>
-</div>
+  <section class="product-layout">
 
-<div class="product-info">
-<div id="productDetail">
-<h1 class="product-name" id="productName">Loading product…</h1>
-<p class="product-price" id="productPrice"></p>
-<p class="product-colour" id="productColour"></p>
-<p class="section-label">SELECT SIZE</p>
-<div class="size-options" id="sizeOptions"></div>
-<div class="size-guide-row">
-<span>Find your fit</span>
-<button class="text-button" id="sizeGuideBtn">SIZE GUIDE</button>
-</div>
-<div class="size-suggestion">Not sure about your size? Check the size guide before ordering.</div>
-<div class="purchase-row">
-<button class="add-button" id="addToBagBtn">ADD TO BAG</button>
-<button class="heart-button" id="productHeart" aria-label="Add to wishlist">♡</button>
-</div>
-<p class="product-message" id="productMessage"></p>
-<a class="store-link" href="/search.html">FIND MORE FROM AURENAR</a>
-<div class="product-accordions">
-<details open>
-<summary>DESCRIPTION</summary>
-<div class="accordion-content" id="productDescription">Discover the details of this piece.</div>
-</details>
-<details>
-<summary>DETAILS & MATERIAL</summary>
-<div class="accordion-content" id="productDetailsText">Designed with attention to fit, fabric and finish.</div>
-</details>
-<details>
-<summary>DELIVERY AND PAYMENT</summary>
-<div class="accordion-content">Shipping charges are shown in your bag. Payment options will be displayed when a secure payment gateway is connected. No payment is currently collected on this page.</div>
-</details>
-<details>
-<summary>RETURNS</summary>
-<div class="accordion-content">Please contact AURENAR support for return and exchange assistance.</div>
-</details>
-</div>
-</div>
-</div>
-</section>
+    <div class="gallery">
+      <div class="gallery-stage" id="galleryStage" tabindex="0" aria-label="Product image gallery">
+        <img id="mainImage" src="" alt="AURENAR product image">
 
-<section class="related-section" id="relatedSection">
-<h2 class="related-heading">You may also like</h2>
-<div class="related-products" id="relatedProducts"></div>
-</section>
+        <button class="gallery-arrow" id="prevImage" type="button" aria-label="Previous image">‹</button>
+        <button class="gallery-arrow" id="nextImage" type="button" aria-label="Next image">›</button>
+
+        <span class="gallery-count" id="galleryCount">1 / 1</span>
+      </div>
+
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+
+    <div class="product-info">
+      <div id="productDetail">
+        <h1 class="product-name" id="productName">Loading product…</h1>
+        <p class="product-price" id="productPrice"></p>
+        <p class="product-colour" id="productColour"></p>
+
+        <p class="section-label">SELECT SIZE</p>
+        <div class="size-options" id="sizeOptions"></div>
+
+        <div class="size-guide-row">
+          <span>Find your fit</span>
+          <button class="text-button" id="sizeGuideBtn" type="button">SIZE GUIDE</button>
+        </div>
+
+        <div class="size-suggestion">
+          Not sure about your size? Check the size guide before ordering.
+        </div>
+
+        <div class="purchase-row">
+          <button class="add-button" id="addToBagBtn" type="button">ADD TO BAG</button>
+          <button class="heart-button" id="productHeart" type="button" aria-label="Add to wishlist">♡</button>
+        </div>
+
+        <p class="product-message" id="productMessage"></p>
+
+        <a class="store-link" href="/search.html">FIND MORE FROM AURENAR</a>
+
+        <div class="product-accordions">
+          <details open>
+            <summary>DESCRIPTION</summary>
+            <div class="accordion-content" id="productDescription">
+              Discover the details of this piece.
+            </div>
+          </details>
+
+          <details>
+            <summary>DETAILS & MATERIAL</summary>
+            <div class="accordion-content" id="productDetailsText">
+              Designed with attention to fit, fabric and finish.
+            </div>
+          </details>
+
+          <details>
+            <summary>DELIVERY AND PAYMENT</summary>
+            <div class="accordion-content">
+              Shipping charges are shown in your bag. Payment options will be displayed when a secure payment gateway is connected. No payment is currently collected on this page.
+            </div>
+          </details>
+
+          <details>
+            <summary>RETURNS</summary>
+            <div class="accordion-content">
+              Please contact AURENAR support for return and exchange assistance.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="related-section" id="relatedSection">
+    <h2 class="related-heading">You may also like</h2>
+    <div class="related-products" id="relatedProducts"></div>
+  </section>
 </main>
 
 <footer class="site-footer">
-<div class="footer-logo">AURENAR</div>
-<p>QUIETLY DISTINCT.</p>
-<p><a href="/">Home</a>　<a href="/men.html">Men</a>　<a href="/women.html">Women</a>　<a href="/search.html">Discover</a></p>
-<p>© <span id="year"></span> AURENAR. All rights reserved.</p>
+  <div class="footer-logo">AURENAR</div>
+  <p>QUIETLY DISTINCT.</p>
+  <p>
+    <a href="/">Home</a>　
+    <a href="/men.html">Men</a>　
+    <a href="/women.html">Women</a>　
+    <a href="/search.html">Discover</a>
+  </p>
+  <p>© <span id="year"></span> AURENAR. All rights reserved.</p>
 </footer>
 
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="bagDrawer">
-<div class="drawer-head"><h2>Your bag</h2><button class="drawer-close" data-close="bagDrawer">×</button></div>
-<div class="drawer-body" id="bagBody"></div>
-<div class="drawer-foot" id="bagFoot"></div>
+  <div class="drawer-head">
+    <h2>Your bag</h2>
+    <button class="drawer-close" data-close="bagDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-body" id="bagBody"></div>
+  <div class="drawer-foot" id="bagFoot"></div>
 </aside>
 
 <aside class="drawer" id="accountDrawer">
-<div class="drawer-head"><h2>Account</h2><button class="drawer-close" data-close="accountDrawer">×</button></div>
-<div class="drawer-body" id="accountBody">
-<p>Sign in to your AURENAR account.</p>
-<input id="accountEmail" type="email" placeholder="Email address">
-<input id="accountPassword" type="password" placeholder="Password">
-<button class="primary-button" id="loginBtn">SIGN IN</button>
-<button class="primary-button secondary" id="signupBtn" style="margin-top:10px">CREATE ACCOUNT</button>
-<p id="accountMessage"></p>
-</div>
+  <div class="drawer-head">
+    <h2>Account</h2>
+    <button class="drawer-close" data-close="accountDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-body" id="accountBody">
+    <p>Sign in to your AURENAR account.</p>
+    <input id="accountEmail" type="email" placeholder="Email address" autocomplete="email">
+    <input id="accountPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="primary-button" id="loginBtn" type="button">SIGN IN</button>
+    <button class="primary-button secondary" id="signupBtn" type="button" style="margin-top:10px">CREATE ACCOUNT</button>
+    <p id="accountMessage"></p>
+  </div>
 </aside>
 
 <aside class="drawer" id="searchDrawer">
-<div class="drawer-head"><h2>Search</h2><button class="drawer-close" data-close="searchDrawer">×</button></div>
-<div class="drawer-body">
-<input id="searchInput" type="search" placeholder="Search products">
-<div id="searchResults"></div>
-</div>
+  <div class="drawer-head">
+    <h2>Search</h2>
+    <button class="drawer-close" data-close="searchDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-body">
+    <input id="searchInput" type="search" placeholder="Search products">
+    <div id="searchResults"></div>
+  </div>
 </aside>
 
 <aside class="drawer" id="checkoutDrawer">
-<div class="drawer-head"><h2>Checkout</h2><button class="drawer-close" data-close="checkoutDrawer">×</button></div>
-<div class="drawer-body">
-<div id="checkoutSummary"></div>
-<p style="font-size:12px;color:#aaa;line-height:1.7">Secure online payment is not connected yet. No payment will be taken.</p>
-</div>
-<div class="drawer-foot">
-<button type="button" disabled style="opacity:.5">PAYMENT COMING SOON</button>
-</div>
+  <div class="drawer-head">
+    <h2>Checkout</h2>
+    <button class="drawer-close" data-close="checkoutDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-body">
+    <div id="checkoutSummary"></div>
+    <p style="font-size:12px;color:#aaa;line-height:1.7">
+      Secure online payment is not connected yet. No payment will be taken.
+    </p>
+  </div>
+  <div class="drawer-foot">
+    <button type="button" disabled style="opacity:.5">PAYMENT COMING SOON</button>
+  </div>
 </aside>
 
 <div class="size-modal" id="sizeModal">
-<div class="size-modal-content">
-<h3>Size guide</h3>
-<p>Choose your usual size. For the best fit, compare your body measurements with the garment measurements before ordering.</p>
-<p>For assistance with sizing, contact AURENAR before placing your order.</p>
-<button id="closeSizeGuide">CLOSE</button>
-</div>
+  <div class="size-modal-content">
+    <h3>Size guide</h3>
+    <p>
+      Choose your usual size. For the best fit, compare your body measurements with the garment measurements before ordering.
+    </p>
+    <p>
+      For assistance with sizing, contact AURENAR before placing your order.
+    </p>
+    <button id="closeSizeGuide" type="button">CLOSE</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 <script type="module" src="/product.js"></script>
+
 </body>
 </html>
