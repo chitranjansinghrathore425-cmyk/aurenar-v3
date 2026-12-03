@@ -1,472 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4ef">
-<title>Discover | AURENAR</title>
-
+<meta name="theme-color" content="#101010">
+<title>Discover — AURENAR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f7f4ef;
-  --surface: #fffdf9;
-  --text: #22201f;
-  --muted: #77716d;
-  --line: rgba(50, 40, 35, .16);
-  --accent: #80644d;
-  --glow: transparent;
+  --bg:#101010;
+  --panel:#191919;
+  --text:#f1efeb;
+  --muted:#99948e;
+  --line:#303030;
+  --accent:#873b42;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, sans-serif;
-  transition: background .35s, color .35s;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
+.announcement{text-align:center;padding:9px 12px;background:#242020;color:#d8c9c5;font-size:9px;letter-spacing:2px}
+header{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-main{height:72px;padding:0 5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.menu-button{border:0;background:none;text-align:left;font-size:10px;letter-spacing:1.5px}
+.brand{font-family:"Playfair Display",serif;font-size:29px;letter-spacing:5px;font-weight:500}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:21px}
+.actions a{font-size:10px;letter-spacing:1px}
+.desktop-nav{height:43px;display:flex;justify-content:center;align-items:center;gap:42px;border-top:1px solid var(--line)}
+.desktop-nav a{font-size:9px;letter-spacing:2px;color:#bdb7b0}
+.desktop-nav a.active{color:#fff;border-bottom:1px solid #a65b62;padding:14px 0}
+.mobile-menu{display:none;padding:12px 5% 20px;background:var(--panel);border-top:1px solid var(--line)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-family:"Playfair Display",serif;font-size:23px}
+main{min-height:70vh}
+.intro{text-align:center;padding:66px 20px 34px}
+.eyebrow{color:#b77c80;font-size:9px;letter-spacing:3px;margin:0 0 15px}
+h1{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(43px,7vw,76px);margin:0;line-height:1}
+.intro-copy{max-width:450px;margin:17px auto 0;color:var(--muted);font-size:12px;line-height:1.8}
+.search-wrap{max-width:690px;padding:0 22px 35px;margin:auto}
+.search-box{display:flex;align-items:center;gap:13px;border-bottom:1px solid #777;padding:12px 0}
+.search-box span{font-size:22px;color:#aaa}
+.search-box input{width:100%;background:none;border:0;outline:none;color:var(--text);font-size:13px;padding:9px 0}
+.search-box input::placeholder{color:#777}
+.clear-search{border:0;background:none;color:#aaa;font-size:11px;letter-spacing:1px}
+.filters{padding:0 5% 23px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);padding:10px 16px;font-size:9px;letter-spacing:1.3px}
+.tab.active,.tab:hover{background:#eee9e2;color:#171515;border-color:#eee9e2}
+select{background:#191919;color:#eee;border:1px solid var(--line);padding:10px;font-size:10px;outline:none}
+.result-line{margin:0 5% 17px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.6px;text-transform:uppercase}
+.products{padding:0 5% 80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 16px}
+.product-card{min-width:0}
+.product-image{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1c1b1a}
+.product-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s}
+.product-card:hover img{transform:scale(1.04)}
+.product-info{padding:13px 1px}
+.product-name{font-size:11px;font-weight:500;line-height:1.5;margin:0}
+.product-category{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:6px 0}
+.product-price{font-size:11px;margin:8px 0 0}
+.empty-state{grid-column:1/-1;text-align:center;padding:70px 15px}
+.empty-state h2{font-family:"Playfair Display",serif;font-weight:400;font-size:35px;margin:0}
+.empty-state p{font-size:12px;color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:38px 5%;text-align:center}
+.footer-brand{font-family:"Playfair Display",serif;font-size:27px;letter-spacing:5px}
+.footer-copy{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:10px}
+@media(max-width:760px){
+ .header-main{height:64px;padding:0 15px}
+ .brand{font-size:24px;letter-spacing:3px}
+ .actions{gap:12px}
+ .actions a{font-size:9px}
+ .desktop-nav{gap:26px;height:39px}
+ .desktop-nav a{font-size:9px}
+ .intro{padding-top:49px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 11px;padding-left:15px;padding-right:15px}
+ .filters{padding-left:15px;padding-right:15px}
+ .result-line{margin-left:15px;margin-right:15px}
 }
-
-body.men-theme {
-  --bg: #100c0e;
-  --surface: #1b1216;
-  --text: #f7f0ee;
-  --muted: #c0a7ad;
-  --line: rgba(231, 190, 201, .19);
-  --accent: #a32643;
-  --glow: rgba(129, 15, 43, .17);
-}
-
-body.women-theme {
-  --bg: #160e20;
-  --surface: #24152e;
-  --text: #fff3ff;
-  --muted: #d0b5dc;
-  --line: rgba(235, 188, 255, .2);
-  --accent: #d67de9;
-  --glow: rgba(194, 92, 238, .17);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 15% 0%, var(--glow), transparent 45%),
-    radial-gradient(ellipse at 90% 35%, var(--glow), transparent 38%);
-}
-
-a { color: inherit; text-decoration: none; }
-
-button, input, select { font: inherit; }
-
-button { color: inherit; }
-
-.announcement {
-  padding: 9px 12px;
-  text-align: center;
-  font-size: 9px;
-  letter-spacing: 2px;
-  line-height: 1.5;
-  background: var(--text);
-  color: var(--bg);
-}
-
-body.men-theme .announcement {
-  background: #500d20;
-  color: #fff0f2;
-}
-
-body.women-theme .announcement {
-  background: linear-gradient(90deg, #59216e, #9c4d9e, #59216e);
-  color: #fff5ff;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-main {
-  min-height: 74px;
-  padding: 0 5%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 15px;
-}
-
-.menu-button {
-  justify-self: start;
-  border: 0;
-  background: transparent;
-  padding: 10px 0;
-  cursor: pointer;
-  font-size: 10px;
-  letter-spacing: 1.6px;
-}
-
-.brand {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(27px, 4vw, 37px);
-  font-weight: 600;
-  letter-spacing: 5px;
-  white-space: nowrap;
-}
-
-.header-actions {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2.2vw, 23px);
-}
-
-.icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 25px;
-  height: 30px;
-  opacity: .92;
-}
-
-.icon-link svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.35;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.count {
-  position: absolute;
-  top: -1px;
-  right: -7px;
-  font-size: 9px;
-  min-width: 14px;
-  text-align: center;
-}
-
-.desktop-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 38px;
-  min-height: 42px;
-  border-top: 1px solid var(--line);
-}
-
-.desktop-nav a {
-  font-size: 10px;
-  letter-spacing: 2px;
-  padding: 13px 0;
-}
-
-.desktop-nav a.active {
-  border-bottom: 1px solid var(--accent);
-  color: var(--accent);
-}
-
-.mobile-menu {
-  display: none;
-  padding: 12px 5% 22px;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.mobile-menu.open { display: block; }
-
-.mobile-menu a {
-  display: block;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 24px;
-}
-
-main { min-height: 65vh; }
-
-.intro {
-  padding: 65px 20px 34px;
-  text-align: center;
-}
-
-.eyebrow {
-  margin: 0 0 14px;
-  color: var(--accent);
-  font-size: 9px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 0;
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(42px, 7vw, 72px);
-  font-weight: 400;
-  line-height: .98;
-}
-
-.intro-copy {
-  margin: 17px auto 0;
-  max-width: 440px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.search-wrap {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 0 22px 35px;
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-}
-
-.search-box svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.search-box input {
-  width: 100%;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  outline: none;
-  font-size: 13px;
-  padding: 8px 0;
-}
-
-.search-box input::placeholder { color: var(--muted); }
-
-.filters {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 5% 25px;
-  flex-wrap: wrap;
-}
-
-.category-tabs {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.tab {
-  border: 1px solid var(--line);
-  background: transparent;
-  padding: 10px 15px;
-  font-size: 9px;
-  letter-spacing: 1.1px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.tab.active, .tab:hover {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
-}
-
-select {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line);
-  padding: 10px;
-  font-size: 10px;
-  max-width: 100%;
-}
-
-.result-line {
-  margin: 0 5% 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.products {
-  padding: 0 5% 70px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 15px;
-}
-
-.product-card { min-width: 0; }
-
-.product-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-  background: var(--surface);
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform .6s;
-}
-
-.product-card:hover .product-image img { transform: scale(1.035); }
-
-.product-info { padding: 12px 1px; }
-
-.product-name {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .2px;
-  line-height: 1.6;
-}
-
-.product-category {
-  margin: 5px 0;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-}
-
-.product-price {
-  margin: 7px 0 0;
-  font-size: 11px;
-}
-
-.empty-state {
-  grid-column: 1 / -1;
-  padding: 65px 15px 80px;
-  text-align: center;
-}
-
-.empty-state h2 {
-  margin: 0;
-  font: 400 34px "Cormorant Garamond", serif;
-}
-
-.empty-state p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-footer {
-  padding: 35px 5%;
-  border-top: 1px solid var(--line);
-  text-align: center;
-}
-
-.footer-brand {
-  font: 500 27px "Cormorant Garamond", serif;
-  letter-spacing: 4px;
-}
-
-.footer-copy {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.3px;
-}
-
-@media (min-width: 1200px) {
-  .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 35px 22px; }
-}
-
-@media (max-width: 760px) {
-  .header-main { min-height: 65px; padding: 0 16px; gap: 8px; }
-  .brand { font-size: 26px; letter-spacing: 3px; }
-  .header-actions { gap: 11px; }
-  .icon-link { width: 22px; }
-  .icon-link svg { width: 19px; height: 19px; }
-  .desktop-nav { gap: 25px; min-height: 38px; }
-  .desktop-nav a { font-size: 9px; }
-  .intro { padding-top: 49px; }
-  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 11px; }
-  .filters { padding-left: 16px; padding-right: 16px; }
-  .result-line { margin-left: 16px; margin-right: 16px; }
-}
-
-@media (max-width: 380px) {
-  .header-main { padding: 0 11px; }
-  .brand { font-size: 22px; letter-spacing: 2px; }
-  .header-actions { gap: 7px; }
-  .menu-button { font-size: 9px; letter-spacing: 1px; }
-  .desktop-nav { gap: 19px; }
+@media(max-width:380px){
+ .header-main{padding:0 10px}
+ .brand{font-size:21px;letter-spacing:2px}
+ .actions{gap:8px}
+ .actions a{font-size:8px}
+ .desktop-nav{gap:18px}
 }
 </style>
 </head>
-
 <body>
-<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER ₹2,500</div>
+<div class="announcement">AURENAR — AN EXPRESSION OF INDIVIDUALITY</div>
 
 <header>
   <div class="header-main">
-    <button class="menu-button" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰ MENU</button>
-
-    <a class="brand" href="./index.html" aria-label="AURENAR home">AURENAR</a>
-
-    <div class="header-actions">
-      <a class="icon-link" href="./search.html" aria-label="Search">
-        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      </a>
-      <a class="icon-link" href="./account.html" aria-label="My account">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 21v-2.1a7.2 7.2 0 0 1 14.4 0V21"/></svg>
-      </a>
-      <a class="icon-link" href="./wishlist.html" aria-label="Wishlist">
-        <svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-      </a>
-      <a class="icon-link" href="./cart.html" aria-label="Shopping bag">
-        <svg viewBox="0 0 24 24"><path d="M4.5 8h15l1 13h-17l1-13Z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>
-        <span class="count" id="cartCount">0</span>
-      </a>
+    <button class="menu-button" id="menuToggle" aria-expanded="false">☰ MENU</button>
+    <a class="brand" href="./index.html">AURENAR</a>
+    <div class="actions">
+      <a href="./account.html">ACCOUNT</a>
+      <a href="./wishlist.html">SAVED</a>
+      <a href="./cart.html">BAG <span id="cartCount">0</span></a>
     </div>
   </div>
-
-  <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="./men.html" id="menNav">MEN</a>
-    <a href="./women.html" id="womenNav">WOMEN</a>
+  <nav class="desktop-nav">
+    <a href="./men.html">MEN</a>
+    <a href="./women.html">WOMEN</a>
     <a href="./search.html" class="active">DISCOVER</a>
   </nav>
-
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <nav class="mobile-menu" id="mobileMenu">
     <a href="./index.html">Home</a>
     <a href="./men.html">Men</a>
     <a href="./women.html">Women</a>
     <a href="./search.html">Discover</a>
-    <a href="./account.html">My account</a>
+    <a href="./account.html">Account</a>
     <a href="./wishlist.html">Wishlist</a>
     <a href="./cart.html">Shopping bag</a>
   </nav>
@@ -476,23 +123,24 @@ footer {
   <section class="intro">
     <p class="eyebrow" id="eyebrow">THE AURENAR COLLECTION</p>
     <h1 id="pageTitle">Discover</h1>
-    <p class="intro-copy" id="introCopy">Considered pieces. Timeless character. Find something that feels like you.</p>
+    <p class="intro-copy" id="introCopy">Distinct pieces. Individual expression. Explore the world of AURENAR.</p>
   </section>
 
   <div class="search-wrap">
     <label class="search-box">
-      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      <input id="searchInput" type="search" placeholder="Search pieces, colours, categories..." autocomplete="off">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search products, colours, materials..." autocomplete="off">
+      <button class="clear-search" id="clearSearch" type="button">CLEAR</button>
     </label>
   </div>
 
   <section class="filters">
-    <div class="category-tabs" id="categoryTabs">
+    <div class="tabs">
       <button class="tab active" data-category="all">ALL PIECES</button>
       <button class="tab" data-category="men">MEN</button>
       <button class="tab" data-category="women">WOMEN</button>
+      <button class="tab" data-category="unisex">UNISEX</button>
     </div>
-
     <select id="sortSelect" aria-label="Sort products">
       <option value="featured">Featured</option>
       <option value="price-low">Price: low to high</option>
@@ -502,114 +150,92 @@ footer {
   </section>
 
   <div class="result-line">
-    <span id="resultTitle">The collection</span>
-    <span id="resultCount"></span>
+    <span id="resultTitle">THE COLLECTION</span>
+    <span id="resultCount">Loading...</span>
   </div>
 
-  <section class="products" id="products">
-    <div class="empty-state">
-      <h2>One moment</h2>
-      <p>Preparing the collection...</p>
-    </div>
+  <section class="products" id="products" aria-live="polite">
+    <div class="empty-state"><h2>One moment</h2><p>Preparing the collection...</p></div>
   </section>
 </main>
 
 <footer>
   <div class="footer-brand">AURENAR</div>
-  <div class="footer-copy">QUIETLY DISTINCT · MADE TO BE REMEMBERED</div>
+  <div class="footer-copy">INDIVIDUALITY WITHOUT COMPROMISE</div>
 </footer>
 
-<script>
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const initialGender = (params.get("gender") || "").toLowerCase();
-const validGender = ["men", "women"].includes(initialGender) ? initialGender : "";
+const requestedGender = (params.get("gender") || "").toLowerCase();
+const validGender = ["men", "women", "unisex"].includes(requestedGender) ? requestedGender : "";
 
-if (validGender) document.body.classList.add(validGender + "-theme");
-
-const title = document.getElementById("pageTitle");
-const eyebrow = document.getElementById("eyebrow");
-const introCopy = document.getElementById("introCopy");
-const resultTitle = document.getElementById("resultTitle");
-
-if (validGender === "men") {
-  title.textContent = "The Men’s Edit";
-  eyebrow.textContent = "AURENAR · MEN";
-  introCopy.textContent = "Quiet confidence. Strong silhouettes. Pieces with a point of view.";
-  resultTitle.textContent = "The men’s collection";
-} else if (validGender === "women") {
-  title.textContent = "The Women’s Edit";
-  eyebrow.textContent = "AURENAR · WOMEN";
-  introCopy.textContent = "A softer kind of statement. Discover pieces with their own presence.";
-  resultTitle.textContent = "The women’s collection";
-}
-
-document.getElementById("menuToggle").addEventListener("click", () => {
-  const menu = document.getElementById("mobileMenu");
-  const button = document.getElementById("menuToggle");
-  const open = menu.classList.toggle("open");
-  button.setAttribute("aria-expanded", String(open));
-  button.textContent = open ? "× CLOSE" : "☰ MENU";
-});
-
-const searchInput = document.getElementById("searchInput");
-const sortSelect = document.getElementById("sortSelect");
-const productsContainer = document.getElementById("products");
-const resultCount = document.getElementById("resultCount");
 let products = [];
 let activeCategory = validGender || "all";
 
-document.querySelectorAll(".tab").forEach(button => {
-  button.classList.toggle("active", button.dataset.category === activeCategory);
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
-    document.querySelectorAll(".tab").forEach(tab =>
-      tab.classList.toggle("active", tab === button)
-    );
-    applyFilters();
-  });
-});
-
-searchInput.addEventListener("input", applyFilters);
-sortSelect.addEventListener("change", applyFilters);
+if (validGender === "men") {
+  $("eyebrow").textContent = "AURENAR · MEN";
+  $("pageTitle").textContent = "The Men’s Edit";
+  $("introCopy").textContent = "Distinct silhouettes. Dark expression. A collection with its own character.";
+  $("resultTitle").textContent = "THE MEN’S COLLECTION";
+} else if (validGender === "women") {
+  $("eyebrow").textContent = "AURENAR · WOMEN";
+  $("pageTitle").textContent = "The Women’s Edit";
+  $("introCopy").textContent = "Untamed instinct. Confident expression. Discover the AURENAR women’s collection.";
+  $("resultTitle").textContent = "THE WOMEN’S COLLECTION";
+}
 
 function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-function productGender(product) {
-  const category = String(product.category || "").toLowerCase();
-  if (category.includes("women") || category.includes("woman")) return "women";
-  if (category.includes("men") || category.includes("man")) return "men";
-  return "";
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function getGender(category) {
+  const value = String(category || "").toLowerCase().trim();
+  if (value === "women" || value.includes("woman")) return "women";
+  if (value === "men" || value.includes("man")) return "men";
+  if (value === "unisex") return "unisex";
+  return value;
+}
+
+function getImage(product) {
+  let images = product.images;
+  if (typeof images === "string") {
+    try { images = JSON.parse(images); }
+    catch { images = [images]; }
+  }
+  if (Array.isArray(images) && images.length) return images[0];
+  return product.image_url || "";
 }
 
 function renderProducts(items) {
+  const container = $("products");
+
   if (!items.length) {
-    productsContainer.innerHTML = `
+    container.innerHTML = `
       <div class="empty-state">
-        <h2>Nothing here just yet</h2>
-        <p>Try another search or category.<br>New pieces will appear here when added to the collection.</p>
+        <h2>No pieces found</h2>
+        <p>Try a different search or category.<br>New pieces will appear here when added to the collection.</p>
       </div>`;
-    resultCount.textContent = "0 pieces";
+    $("resultCount").textContent = "0 PIECES";
     return;
   }
 
-  resultCount.textContent = items.length + (items.length === 1 ? " piece" : " pieces");
+  $("resultCount").textContent =
+    `${items.length} ${items.length === 1 ? "PIECE" : "PIECES"}`;
 
-  productsContainer.innerHTML = items.map(product => {
-    const gender = productGender(product) || activeCategory || validGender;
-    const image = safeText(product.image_url || "");
-    const name = safeText(product.name || "AURENAR piece");
+  container.innerHTML = items.map(product => {
+    const image = safeText(getImage(product));
+    const name = safeText(product.name || "AURENAR Piece");
     const category = safeText(product.category || "Collection");
-    const price = Number(product.price);
-    const priceText = Number.isFinite(price)
-      ? "₹" + price.toLocaleString("en-IN")
-      : "";
-
-    const link = "./product.html?id=" + encodeURIComponent(product.id) +
-      (gender ? "&gender=" + encodeURIComponent(gender) : "");
+    const link = `./product.html?id=${encodeURIComponent(product.id)}`;
 
     return `
       <article class="product-card">
@@ -620,7 +246,7 @@ function renderProducts(items) {
           <div class="product-info">
             <p class="product-name">${name}</p>
             <p class="product-category">${category}</p>
-            <p class="product-price">${priceText}</p>
+            <p class="product-price">${money(product.price)}</p>
           </div>
         </a>
       </article>`;
@@ -628,40 +254,82 @@ function renderProducts(items) {
 }
 
 function applyFilters() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = $("searchInput").value.trim().toLowerCase();
+
   let filtered = products.filter(product => {
-    const gender = productGender(product);
-    const categoryMatch = activeCategory === "all" ||
-      gender === activeCategory ||
-      String(product.category || "").toLowerCase() === activeCategory;
+    const gender = getGender(product.category);
+    const categoryMatch =
+      activeCategory === "all" ||
+      gender === activeCategory;
 
     const searchable = [
-      product.name, product.category, product.description
+      product.name,
+      product.category,
+      product.description,
+      product.colour,
+      product.material,
+      product.slug
     ].join(" ").toLowerCase();
 
     return categoryMatch && searchable.includes(query);
   });
 
-  const sort = sortSelect.value;
-  if (sort === "price-low") filtered.sort((a, b) => Number(a.price) - Number(b.price));
-  if (sort === "price-high") filtered.sort((a, b) => Number(b.price) - Number(a.price));
-  if (sort === "name") filtered.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const sort = $("sortSelect").value;
+  if (sort === "price-low") filtered.sort((a,b) => Number(a.price) - Number(b.price));
+  if (sort === "price-high") filtered.sort((a,b) => Number(b.price) - Number(a.price));
+  if (sort === "name") filtered.sort((a,b) => String(a.name).localeCompare(String(b.name)));
 
   renderProducts(filtered);
 }
 
+document.querySelectorAll(".tab").forEach(button => {
+  button.classList.toggle("active", button.dataset.category === activeCategory);
+
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    document.querySelectorAll(".tab").forEach(tab =>
+      tab.classList.toggle("active", tab === button)
+    );
+    applyFilters();
+  });
+});
+
+$("searchInput").addEventListener("input", applyFilters);
+$("sortSelect").addEventListener("change", applyFilters);
+$("clearSearch").addEventListener("click", () => {
+  $("searchInput").value = "";
+  applyFilters();
+  $("searchInput").focus();
+});
+
+$("menuToggle").addEventListener("click", () => {
+  const menu = $("mobileMenu");
+  const button = $("menuToggle");
+  const open = menu.classList.toggle("open");
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = open ? "× CLOSE" : "☰ MENU";
+});
+
+function updateCartCount() {
+  try {
+    const cart = JSON.parse(localStorage.getItem("aurenar_cart") || "[]");
+    const count = Array.isArray(cart)
+      ? cart.reduce((sum, item) => sum + Number(item.qty || item.quantity || 1), 0)
+      : 0;
+    $("cartCount").textContent = count;
+  } catch {
+    $("cartCount").textContent = "0";
+  }
+}
+
+window.addEventListener("storage", updateCartCount);
+updateCartCount();
+
 async function loadProducts() {
   try {
-    const module = await import("./supabase.js");
-    const client = module.default || module.supabase || module.client;
-
-    if (!client || typeof client.from !== "function") {
-      throw new Error("Supabase client export was not found.");
-    }
-
-    const { data, error } = await client
+    const { data, error } = await supabase
       .from("products")
-      .select("id,name,price,image_url,category,description,is_active")
+      .select("id,name,price,image_url,images,category,description,colour,material,slug,is_active,created_at")
       .eq("is_active", true)
       .order("created_at", { ascending: false });
 
@@ -670,13 +338,13 @@ async function loadProducts() {
     products = data || [];
     applyFilters();
   } catch (error) {
-    console.error("AURENAR product loading error:", error);
-    productsContainer.innerHTML = `
+    console.error("AURENAR search loading error:", error);
+    $("products").innerHTML = `
       <div class="empty-state">
-        <h2>The collection is taking a moment</h2>
-        <p>Products could not be loaded right now.<br>Please check the product database connection and permissions.</p>
+        <h2>Collection unavailable</h2>
+        <p>We couldn't load the products right now. Please try again later.</p>
       </div>`;
-    resultCount.textContent = "";
+    $("resultCount").textContent = "";
   }
 }
 
