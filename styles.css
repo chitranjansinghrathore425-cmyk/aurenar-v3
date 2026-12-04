@@ -1,8 +1,7 @@
 
 /* =========================================================
    AURENAR — SHARED STOREFRONT STYLESHEET
-   Direction: Dark editorial / premium experimental streetwear
-   Responsive: Mobile, tablet and desktop
+   Premium editorial / responsive storefront
    ========================================================= */
 
 :root {
@@ -33,6 +32,8 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
   -webkit-text-size-adjust: 100%;
@@ -40,6 +41,7 @@ html {
 
 body {
   min-width: 320px;
+  max-width: 100%;
   margin: 0;
   background: var(--background);
   color: var(--text);
@@ -63,6 +65,7 @@ input,
 select,
 textarea {
   font-size: inherit;
+  max-width: 100%;
 }
 
 button,
@@ -77,16 +80,6 @@ a {
 
 button {
   color: inherit;
-}
-
-button,
-input,
-select,
-textarea {
-  max-width: 100%;
-}
-
-button {
   cursor: pointer;
 }
 
@@ -453,12 +446,6 @@ img {
 .search-row input,
 .newsletter-form input {
   flex: 1;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #777378;
-  opacity: 1;
 }
 
 .search-row button,
@@ -1425,6 +1412,7 @@ select option {
   .header-actions {
     grid-column: 3;
     gap: 2px;
+    min-width: 0;
   }
 
   .header-actions .icon-button,
@@ -1717,6 +1705,309 @@ select option {
 
   .two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- WOMEN'S PAGE ---------- */
+
+.women-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  background-color: #24160f;
+  background-image: url("/leopard-background.webp");
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+}
+
+.women-page .site-header {
+  width: 100%;
+  max-width: 100%;
+  background: rgba(15, 12, 12, .94);
+}
+
+.women-page .header-inner {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.women-page .women-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.women-page .women-hero {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 65px 7%;
+  overflow: hidden;
+  background-color: #1a1414;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.12)),
+    url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.women-page .women-hero > * {
+  min-width: 0;
+}
+
+.women-page .women-hero h1 {
+  max-width: 700px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-size: clamp(60px, 9vw, 120px);
+  font-weight: 400;
+  line-height: .9;
+  overflow-wrap: anywhere;
+}
+
+.women-page .women-hero p {
+  max-width: 420px;
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.women-page .women-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 65px 5%;
+}
+
+.women-page .women-panel {
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 55px);
+  overflow: hidden;
+  background: rgba(12, 10, 10, .88);
+  border: 1px solid rgba(255,255,255,.17);
+}
+
+.women-page .women-panel h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 400;
+}
+
+.women-page .women-panel > p {
+  color: #c8bdb9;
+  font-size: 11px;
+}
+
+.women-page .women-products {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.women-page .women-products > *,
+.women-page .product-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.women-page .women-editorial {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  padding: 55px 7%;
+  overflow: hidden;
+  background-color: #1a1516;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.12)),
+    url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.women-page .women-editorial > * {
+  min-width: 0;
+}
+
+.women-page .women-editorial h2 {
+  max-width: 600px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-size: clamp(48px, 7vw, 85px);
+  font-weight: 400;
+  line-height: .98;
+}
+
+.women-page .site-footer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ---------- Women's page mobile width lock ---------- */
+
+@media (max-width: 760px) {
+  html,
+  body.women-page {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body.women-page {
+    position: relative;
+    background-size: 100% auto;
+    background-attachment: scroll;
+  }
+
+  .women-page .site-header,
+  .women-page .header-inner,
+  .women-page .women-main,
+  .women-page .women-hero,
+  .women-page .women-section,
+  .women-page .women-panel,
+  .women-page .women-editorial,
+  .women-page .site-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .women-page .header-inner {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 0 12px;
+  }
+
+  .women-page .women-hero {
+    min-height: 65vh;
+    padding: 40px 18px;
+    background-position: center;
+  }
+
+  .women-page .women-hero h1 {
+    font-size: clamp(52px, 14vw, 82px);
+  }
+
+  .women-page .women-section {
+    padding: 35px 12px;
+  }
+
+  .women-page .women-panel {
+    width: 100% !important;
+    padding: 22px 14px;
+  }
+
+  .women-page .women-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 20px 10px;
+  }
+
+  .women-page .women-products > *,
+  .women-page .product-card,
+  .women-page .product-card a {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .women-page .women-editorial {
+    min-height: 320px;
+    padding: 40px 18px;
+    background-position: center;
+  }
+
+  .women-page .women-editorial h2 {
+    font-size: clamp(44px, 12vw, 68px);
+  }
+
+  .women-page .site-footer {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+/* ---------- Extra small women's screens ---------- */
+
+@media (max-width: 380px) {
+  .women-page .women-panel {
+    padding: 18px 10px;
+  }
+
+  .women-page .women-products {
+    gap: 18px 8px;
+  }
+
+  .women-page .women-hero {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .women-page .women-editorial {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+/* ---------- Global mobile overflow protection ---------- */
+
+@media (max-width: 720px) {
+  html,
+  body {
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .site-header,
+  main,
+  .site-footer,
+  .newsletter,
+  .hero,
+  .collection-section,
+  .editorial {
+    max-width: 100%;
+  }
+
+  .product-grid > *,
+  .collection-grid > *,
+  .editorial > *,
+  .two-col > * {
+    min-width: 0;
+  }
+
+  .product-name,
+  .product-category,
+  .product-price {
+    overflow-wrap: anywhere;
   }
 }
 
