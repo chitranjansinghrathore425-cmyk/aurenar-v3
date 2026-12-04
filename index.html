@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="/styles.css">
 
 <style>
@@ -21,77 +20,72 @@
   --text:#f2f0ec;
   --muted:#99948e;
   --line:rgba(255,255,255,.13);
-  --silver:#c7c7c7;
   --red:#a20d16;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
 img{max-width:100%;display:block}
+
+/* HEADER */
 .site-header{
   position:sticky;top:0;z-index:150;
-  background:rgba(10,10,10,.96);
+  background:rgba(10,10,10,.97);
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(14px);
 }
 .header-inner{
-  min-height:82px;
-  max-width:1500px;
-  padding:12px 4%;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
+  min-height:88px;max-width:1500px;
+  padding:12px 4%;margin:auto;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:22px;
 }
 .header-left,.header-right,.desktop-nav{
   display:flex;align-items:center;gap:22px;
 }
 .brand{
   display:flex;align-items:center;gap:12px;
-  flex-shrink:0;
+  flex-shrink:0;min-width:0;
 }
 .brand-emblem{
-  width:48px;height:48px;
-  object-fit:contain;
-  filter:grayscale(1);
+  width:58px;height:54px;
+  object-fit:cover;object-position:center 17%;
+  filter:grayscale(1) brightness(1.2);
+  mix-blend-mode:screen;
+  flex-shrink:0;
 }
-.brand-copy{display:flex;flex-direction:column;gap:2px}
+.brand-copy{display:flex;flex-direction:column;gap:3px}
 .brand-name{
   font-family:"Cormorant Garamond",serif;
-  font-size:30px;letter-spacing:5px;
-  line-height:1;
+  font-size:35px;letter-spacing:5px;line-height:.95;
+  white-space:nowrap;
 }
 .brand-copy small{
-  font-size:8px;letter-spacing:2.2px;
-  color:#a8a8a8;
+  font-size:8px;letter-spacing:2.2px;color:#aaa;
+  white-space:nowrap;
 }
 .desktop-nav a,.header-action{
   font-size:10px;letter-spacing:1.5px;
   text-transform:uppercase;color:#ddd;
 }
 .header-action{
-  background:none;border:0;color:#eee;
-  padding:8px 0;
+  background:none;border:0;color:#eee;padding:8px 0;
 }
 .header-action:hover,.desktop-nav a:hover{color:#aaa}
 .menu-btn{display:none}
+
+/* HERO */
 .hero{
-  min-height:680px;
-  display:flex;align-items:flex-end;
-  position:relative;
-  padding:8% 7%;
+  min-height:680px;display:flex;align-items:flex-end;
+  position:relative;padding:8% 7%;
   background:
-   linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),
+   linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.08)),
    linear-gradient(90deg,rgba(0,0,0,.48),transparent),
    url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85") center 35%/cover;
 }
@@ -111,12 +105,14 @@ img{max-width:100%;display:block}
   font-size:12px;line-height:1.9;
 }
 .outline-link{
-  display:inline-flex;margin-top:24px;
-  padding:14px 25px;border:1px solid rgba(255,255,255,.6);
+  display:inline-flex;margin-top:24px;padding:14px 25px;
+  border:1px solid rgba(255,255,255,.6);
   font-size:10px;letter-spacing:2px;text-transform:uppercase;
   transition:.25s;
 }
 .outline-link:hover{background:#eee;color:#111}
+
+/* CONTENT SECTIONS */
 .section{padding:90px 6%;max-width:1600px;margin:auto}
 .section-heading{
   display:flex;justify-content:space-between;
@@ -147,7 +143,8 @@ img{max-width:100%;display:block}
   position:absolute;left:30px;bottom:30px;z-index:1;
 }
 .collection-copy h3{
-  font:400 54px "Cormorant Garamond",serif;margin:0 0 12px;
+  font:400 54px "Cormorant Garamond",serif;
+  margin:0 0 12px;
 }
 .collection-copy span{
   font-size:10px;letter-spacing:2px;text-transform:uppercase;
@@ -160,7 +157,9 @@ img{max-width:100%;display:block}
 .editorial h2{
   font:400 clamp(42px,6vw,76px)/.98 "Cormorant Garamond",serif;
 }
-.editorial p{font-size:12px;line-height:2;color:var(--muted);max-width:420px}
+.editorial p{
+  font-size:12px;line-height:2;color:var(--muted);max-width:420px;
+}
 #products{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
 }
@@ -168,10 +167,11 @@ img{max-width:100%;display:block}
 .product-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .product-card h3{font-size:12px;font-weight:400}
 .product-card p{font-size:12px;color:#aaa}
+
+/* ORDER TRACKING */
 .tracking-section{
   background:#111;border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:90px 6%;
+  border-bottom:1px solid var(--line);padding:90px 6%;
 }
 .tracking-inner{max-width:700px;margin:auto;text-align:center}
 .tracking-inner h2{
@@ -184,8 +184,8 @@ img{max-width:100%;display:block}
 }
 .tracking-form input{
   flex:1;min-width:0;background:#080808;
-  border:1px solid #444;color:white;
-  padding:15px;font-size:12px;outline:none;
+  border:1px solid #444;color:white;padding:15px;
+  font-size:12px;outline:none;
 }
 .tracking-form button{
   background:#eee;color:#111;border:0;
@@ -193,24 +193,35 @@ img{max-width:100%;display:block}
 }
 .tracking-result{
   display:none;margin:25px auto 0;padding:22px;
-  border:1px solid var(--line);text-align:left;
+  border:1px solid var(--line);text-align:center;
 }
 .tracking-result.visible{display:block}
 .tracking-loader{
   display:none;align-items:center;justify-content:center;
-  flex-direction:column;gap:12px;min-height:115px;
+  flex-direction:column;gap:8px;min-height:160px;
 }
 .tracking-loader.visible{display:flex}
+.tracking-loader img{
+  width:75px;height:112px;object-fit:contain;
+  mix-blend-mode:screen;opacity:.85;
+  animation:loaderFloat 2.5s ease-in-out infinite;
+}
 .tracking-loader p{font-size:10px;letter-spacing:2px}
 .tracking-error{color:#d7a4a4;font-size:11px}
 .tracking-note{font-size:10px!important;color:#777!important}
+
+/* FOOTER */
 .site-footer{
   padding:50px 6%;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
 }
 .footer-links{display:flex;gap:20px;flex-wrap:wrap}
 .footer-links a{font-size:10px;color:#aaa}
-.footer-brand{font:28px "Cormorant Garamond",serif;letter-spacing:4px}
+.footer-brand{
+  font:32px "Cormorant Garamond",serif;letter-spacing:5px;
+}
+
+/* DRAWERS */
 .overlay{
   display:none;position:fixed;inset:0;
   background:rgba(0,0,0,.7);z-index:170;
@@ -224,8 +235,8 @@ img{max-width:100%;display:block}
 }
 .drawer.open{transform:translateX(0)}
 .drawer-head{
-  display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);
   padding-bottom:18px;margin-bottom:20px;
 }
 .drawer-head h3{
@@ -242,8 +253,7 @@ img{max-width:100%;display:block}
 }
 .mobile-nav{
   display:none;padding:20px 5%;
-  border-top:1px solid var(--line);
-  background:#101010;
+  border-top:1px solid var(--line);background:#101010;
 }
 .mobile-nav a{
   display:block;padding:13px 0;
@@ -252,62 +262,106 @@ img{max-width:100%;display:block}
 .mobile-nav:not([hidden]){display:block}
 .toast{
   position:fixed;bottom:25px;left:50%;
-  transform:translateX(-50%);
-  background:#eee;color:#111;padding:12px 20px;
-  font-size:11px;z-index:250;display:none;
+  transform:translateX(-50%);background:#eee;color:#111;
+  padding:12px 20px;font-size:11px;z-index:250;display:none;
 }
 .toast.show{display:block}
 
-/* Floating Grim Reaper */
+/* FLOATING GRIM REAPER PNG */
 .reaper-float{
-  position:fixed;left:72%;top:55%;
-  width:54px;height:76px;z-index:90;
+  position:fixed;left:73%;top:55%;
+  width:66px;height:100px;z-index:90;
   border:0;padding:0;background:transparent;
-  cursor:pointer;filter:drop-shadow(0 5px 9px rgba(0,0,0,.8));
-  animation:reaperHover 3.5s ease-in-out infinite;
-  transition:left 2.8s ease-in-out,top 2.8s ease-in-out;
-  touch-action:manipulation;
+  cursor:grab;touch-action:none;
+  opacity:.88;mix-blend-mode:screen;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.7));
+  transition:left 2.8s ease-in-out,top 2.8s ease-in-out,
+             filter .3s,opacity .3s;
+  animation:reaperFloat 3.8s ease-in-out infinite;
+  user-select:none;-webkit-user-select:none;
 }
-.reaper-float svg{width:100%;height:100%;overflow:visible}
-.reaper-side,.reaper-front{transition:opacity .25s}
-.reaper-front{opacity:0}
-.reaper-float.facing .reaper-side{opacity:0}
-.reaper-float.facing .reaper-front{opacity:1}
-.reaper-float.facing{
-  filter:drop-shadow(0 0 8px rgba(150,0,10,.4));
+.reaper-float img{
+  width:100%;height:100%;object-fit:contain;
+  pointer-events:none;
 }
-.reaper-float.facing .eye-glow{
-  filter:drop-shadow(0 0 5px #ff0018);
+.reaper-float.awakened{
+  filter:drop-shadow(0 0 9px rgba(180,0,18,.75))
+         drop-shadow(0 5px 12px rgba(0,0,0,.7));
 }
-@keyframes reaperHover{
+.reaper-float.paused{
+  animation:none!important;transition:none;
+  cursor:grab;
+}
+.reaper-float.dragging{cursor:grabbing;transition:none}
+@keyframes reaperFloat{
   0%,100%{transform:translateY(0) rotate(-2deg)}
-  50%{transform:translateY(-9px) rotate(2deg)}
+  50%{transform:translateY(-8px) rotate(2deg)}
 }
+@keyframes loaderFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* BLOOD / AURENAR VAPOUR EFFECT */
+.reaper-effect{
+  position:fixed;z-index:89;pointer-events:none;
+  display:none;left:0;top:0;width:170px;height:120px;
+}
+.reaper-effect.active{display:block}
+.blood-drop{
+  position:absolute;left:50%;top:4px;
+  width:5px;height:12px;background:#9b0712;
+  border-radius:60% 60% 65% 65%;
+  box-shadow:0 0 9px rgba(170,0,20,.7);
+  animation:bloodFall 1.25s ease-in forwards;
+}
+.blood-drop:nth-child(2){left:58%;top:0;animation-delay:.16s}
+.blood-drop:nth-child(3){left:42%;top:8px;animation-delay:.3s}
+.vapour-word{
+  position:absolute;left:50%;top:52px;
+  transform:translateX(-50%);
+  font:600 17px "Cormorant Garamond",serif;
+  letter-spacing:5px;color:#b20b18;
+  white-space:nowrap;text-shadow:0 0 12px rgba(160,0,15,.65);
+  animation:vapour 2.2s ease-out forwards;
+}
+@keyframes bloodFall{
+  0%{opacity:0;transform:translateY(0) scale(.7)}
+  15%{opacity:1}
+  85%{opacity:.8}
+  100%{opacity:0;transform:translateY(62px) scale(.85)}
+}
+@keyframes vapour{
+  0%{opacity:0;filter:blur(7px);letter-spacing:9px;transform:translate(-50%,12px)}
+  25%{opacity:.9;filter:blur(0);letter-spacing:5px}
+  100%{opacity:0;filter:blur(9px);letter-spacing:12px;transform:translate(-50%,-20px)}
+}
+
+/* MOBILE */
 @media(max-width:850px){
   .desktop-nav{display:none}
   .menu-btn{display:block}
-  .header-inner{min-height:70px;gap:10px}
+  .header-inner{min-height:76px;gap:10px}
   .header-left,.header-right{gap:12px}
-  .brand-emblem{width:38px;height:38px}
-  .brand-name{font-size:25px;letter-spacing:3px}
+  .brand-emblem{width:52px;height:48px}
+  .brand-name{font-size:30px;letter-spacing:3px}
   .brand-copy small{font-size:7px;letter-spacing:1.4px}
   .header-action{font-size:9px}
   .hero{min-height:590px}
   .section{padding:65px 5%}
   #products{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .collection{min-height:380px}
-  .collection img{min-height:380px}
+  .collection,.collection img{min-height:380px}
   .editorial{gap:25px}
-  .reaper-float{width:43px;height:61px}
+  .reaper-float{width:58px;height:88px}
 }
 @media(max-width:560px){
-  .header-inner{padding:10px 4%;gap:7px}
+  .header-inner{padding:10px 4%;gap:6px}
   .header-left,.header-right{gap:9px}
-  .brand{gap:7px}
-  .brand-emblem{width:32px;height:32px}
-  .brand-name{font-size:21px;letter-spacing:2px}
-  .brand-copy small{font-size:6px;letter-spacing:1px}
-  .header-action{font-size:8px;letter-spacing:.6px}
+  .brand{gap:5px}
+  .brand-emblem{width:43px;height:42px}
+  .brand-name{font-size:24px;letter-spacing:2px}
+  .brand-copy small{font-size:6px;letter-spacing:.9px}
+  .header-action{font-size:8px;letter-spacing:.5px}
   .hero{min-height:570px;padding:12% 6%}
   .hero h1{font-size:76px}
   .collection-grid{grid-template-columns:1fr}
@@ -319,7 +373,7 @@ img{max-width:100%;display:block}
   .tracking-form button{padding:15px}
   .site-footer{display:block}
   .footer-links{margin-top:20px}
-  .reaper-float{width:38px;height:54px}
+  .reaper-float{width:50px;height:76px}
 }
 </style>
 </head>
@@ -333,7 +387,7 @@ img{max-width:100%;display:block}
     </div>
 
     <a href="/" class="brand" aria-label="AURENAR home">
-      <img src="/aurenar-logo-exact.png" class="brand-emblem" alt="AURENAR compass emblem">
+      <img src="/aurenar-logo-exact.png" class="brand-emblem" alt="AURENAR emblem">
       <span class="brand-copy">
         <span class="brand-name">AURENAR</span>
         <small>BEYOND THE ORDINARY</small>
@@ -430,21 +484,13 @@ img{max-width:100%;display:block}
 
       <div class="tracking-result" id="trackingResult" aria-live="polite">
         <div class="tracking-loader" id="trackingLoader">
-          <!-- Matching Grim Reaper loading animation -->
-          <svg width="48" height="66" viewBox="0 0 100 130" aria-label="Loading">
-            <path d="M46 24 Q38 9 53 4 Q73 0 79 20 Q81 30 70 39 L68 49 L42 48 Z" fill="#080808" stroke="#777" stroke-width="2"/>
-            <path d="M53 25 L67 23 L72 30 L62 35 Z" fill="#b5b5b5"/>
-            <path d="M48 48 Q20 65 24 120 L83 120 Q80 73 68 48 Q59 55 48 48Z" fill="#101010" stroke="#777" stroke-width="2"/>
-            <path d="M72 44 L92 9" stroke="#aaa" stroke-width="3"/>
-            <path d="M92 9 Q105 0 96 27 Q91 38 82 34 Q91 24 92 9Z" fill="#bbb" stroke="#777" stroke-width="1"/>
-            <path d="M43 28 L54 29" stroke="#e00017" stroke-width="3" stroke-linecap="round"/>
-          </svg>
+          <img src="/aurenar-reaper.png" alt="AURENAR Grim Reaper loading">
           <p>CHECKING YOUR ORDER</p>
         </div>
         <div id="trackingMessage"></div>
       </div>
 
-      <p class="tracking-note">Your order status will appear here when order tracking is connected to the store's order records.</p>
+      <p class="tracking-note">Order lookup will become active once connected to the store's order records.</p>
     </div>
   </section>
 </main>
@@ -463,7 +509,6 @@ img{max-width:100%;display:block}
   </div>
 </footer>
 
-<!-- Search drawer -->
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="searchDrawer">
@@ -477,7 +522,6 @@ img{max-width:100%;display:block}
   </div>
 </aside>
 
-<!-- Bag drawer -->
 <aside class="drawer" id="bagDrawer">
   <div class="drawer-head">
     <h3>Your Bag</h3>
@@ -487,7 +531,6 @@ img{max-width:100%;display:block}
   <div class="drawer-content" id="bagFoot"></div>
 </aside>
 
-<!-- Wishlist drawer -->
 <aside class="drawer" id="wishlistDrawer">
   <div class="drawer-head">
     <h3>Wishlist</h3>
@@ -496,7 +539,6 @@ img{max-width:100%;display:block}
   <div class="drawer-content" id="wishlistBody">Your saved items will appear here.</div>
 </aside>
 
-<!-- Account drawer -->
 <aside class="drawer" id="accountDrawer">
   <div class="drawer-head">
     <h3>Account</h3>
@@ -505,7 +547,6 @@ img{max-width:100%;display:block}
   <div class="drawer-content" id="accountBody"></div>
 </aside>
 
-<!-- Checkout drawer -->
 <aside class="drawer" id="checkoutDrawer">
   <div class="drawer-head">
     <h3>Checkout</h3>
@@ -520,75 +561,23 @@ img{max-width:100%;display:block}
 
 <div class="toast" id="toast"></div>
 
-<!-- Floating Reaper: homepage only -->
-<button class="reaper-float" id="reaperFloat" type="button" aria-label="Turn the Grim Reaper toward you">
-  <svg viewBox="0 0 100 130" role="img" aria-label="Hooded Grim Reaper holding a scythe">
-    <defs>
-      <linearGradient id="cloakShade" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#777"/>
-        <stop offset=".25" stop-color="#292929"/>
-        <stop offset=".75" stop-color="#080808"/>
-        <stop offset="1" stop-color="#444"/>
-      </linearGradient>
-      <linearGradient id="bladeShade" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff"/>
-        <stop offset=".45" stop-color="#858585"/>
-        <stop offset="1" stop-color="#333"/>
-      </linearGradient>
-      <filter id="redGlow">
-        <feGaussianBlur stdDeviation="2.2" result="blur"/>
-        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-
-    <!-- Scythe shaft and curved blade -->
-    <path d="M78 118 L87 15" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>
-    <path d="M86 20 Q72 -2 46 5 Q66 12 76 29 Q84 36 92 30 Q89 25 86 20Z"
-      fill="url(#bladeShade)" stroke="#aaa" stroke-width="1.2"/>
-    <path d="M85 22 Q73 10 58 9" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
-
-    <!-- Cloak -->
-    <path d="M39 42 Q18 52 17 90 L8 122 Q46 115 77 124 L72 91 Q80 60 60 43Z"
-      fill="url(#cloakShade)" stroke="#555" stroke-width="1.6"/>
-    <path d="M40 49 Q27 78 30 113" fill="none" stroke="#888" stroke-width="1" opacity=".5"/>
-    <path d="M57 50 Q67 79 61 117" fill="none" stroke="#555" stroke-width="1.3"/>
-    <path d="M18 91 Q39 100 70 92" fill="none" stroke="#222" stroke-width="2"/>
-
-    <!-- Hood -->
-    <path d="M31 41 Q25 9 49 5 Q76 3 75 35 L65 54 Q48 62 33 49Z"
-      fill="#080808" stroke="#666" stroke-width="2"/>
-    <path d="M37 35 Q42 14 60 13 Q73 17 68 39 Q60 51 43 47Z"
-      fill="#020202"/>
-
-    <!-- Default side profile -->
-    <g class="reaper-side">
-      <path d="M48 27 Q57 22 67 31 L63 37 L55 38 L50 44 L44 40Z" fill="#aaa"/>
-      <path d="M55 32 L64 33" stroke="#a50012" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M43 44 L53 47 L61 42" fill="none" stroke="#444" stroke-width="2"/>
-    </g>
-
-    <!-- Face-on state -->
-    <g class="reaper-front">
-      <path d="M39 25 Q49 14 64 25 L65 40 Q59 49 50 49 Q40 46 38 39Z" fill="#b4b4b4"/>
-      <path class="eye-glow" d="M41 32 L49 33 M54 33 L62 32"
-        stroke="#ff0018" stroke-width="3" stroke-linecap="round" filter="url(#redGlow)"/>
-      <path d="M50 34 L47 42 L53 42" fill="none" stroke="#333" stroke-width="1.5"/>
-      <path d="M43 46 L58 46" stroke="#333" stroke-width="1.5"/>
-    </g>
-
-    <!-- Hand gripping the scythe -->
-    <path d="M69 70 Q79 65 82 74 Q83 81 75 83 L68 79Z"
-      fill="#888" stroke="#444" stroke-width="1.3"/>
-    <path d="M69 74 L79 77" stroke="#222" stroke-width="2"/>
-    <path d="M32 66 Q38 60 45 65 L49 74 L38 78Z"
-      fill="#181818" stroke="#555" stroke-width="1"/>
-  </svg>
+<!-- Homepage-only floating Reaper PNG -->
+<button class="reaper-float" id="reaperFloat" type="button"
+        aria-label="AURENAR Grim Reaper. Tap to awaken. Hold and drag to position.">
+  <img src="/aurenar-reaper.png" alt="">
 </button>
+
+<div class="reaper-effect" id="reaperEffect" aria-hidden="true">
+  <span class="blood-drop"></span>
+  <span class="blood-drop"></span>
+  <span class="blood-drop"></span>
+  <span class="vapour-word">AURENAR</span>
+</div>
 
 <script type="module" src="/store.js"></script>
 
 <script>
-/* Mobile navigation */
+/* MOBILE NAVIGATION */
 const menuBtn=document.getElementById("menuBtn");
 const mobileNav=document.getElementById("mobileNav");
 
@@ -596,12 +585,17 @@ menuBtn?.addEventListener("click",()=>{
   mobileNav.hidden=!mobileNav.hidden;
 });
 
-/* Drawer controls */
+/* DRAWERS */
 const overlay=document.getElementById("overlay");
-const drawerIds=["searchDrawer","bagDrawer","wishlistDrawer","accountDrawer","checkoutDrawer"];
+const drawerIds=[
+  "searchDrawer","bagDrawer","wishlistDrawer",
+  "accountDrawer","checkoutDrawer"
+];
 
 function closeDrawers(){
-  drawerIds.forEach(id=>document.getElementById(id)?.classList.remove("open"));
+  drawerIds.forEach(id=>{
+    document.getElementById(id)?.classList.remove("open");
+  });
   overlay?.classList.remove("active");
 }
 function openDrawer(id){
@@ -609,6 +603,7 @@ function openDrawer(id){
   document.getElementById(id)?.classList.add("open");
   overlay?.classList.add("active");
 }
+
 overlay?.addEventListener("click",closeDrawers);
 document.querySelectorAll("[data-close-drawers]").forEach(btn=>{
   btn.addEventListener("click",closeDrawers);
@@ -617,42 +612,162 @@ document.getElementById("searchBtn")?.addEventListener("click",()=>openDrawer("s
 document.getElementById("bagBtn")?.addEventListener("click",()=>openDrawer("bagDrawer"));
 document.getElementById("wishlistBtn")?.addEventListener("click",()=>openDrawer("wishlistDrawer"));
 
-/* Reaper movement and face interaction */
+/* REAPER: FLOAT, TAP, HOLD AND DRAG */
 const reaper=document.getElementById("reaperFloat");
-let reaperMoveTimer=null;
+const reaperEffect=document.getElementById("reaperEffect");
+
+let reaperTimer=null;
+let holdTimer=null;
+let holdTriggered=false;
+let pointerStart=null;
+let dragOffset={x:0,y:0};
+let isDragging=false;
+let reaperPaused=false;
+
+function keepReaperOnScreen(x,y){
+  const maxX=window.innerWidth-reaper.offsetWidth-8;
+  const maxY=window.innerHeight-reaper.offsetHeight-8;
+  return {
+    x:Math.max(8,Math.min(x,maxX)),
+    y:Math.max(90,Math.min(y,maxY))
+  };
+}
 
 function moveReaper(){
-  if(!reaper || reaper.classList.contains("facing")) return;
-  const margin=85;
-  const maxX=Math.max(margin,window.innerWidth-margin);
-  const maxY=Math.max(120,window.innerHeight-margin);
-  const x=margin+Math.random()*(maxX-margin);
-  const y=100+Math.random()*(maxY-100);
-  reaper.style.left=x+"px";
-  reaper.style.top=y+"px";
+  if(!reaper || reaperPaused || isDragging) return;
+
+  const x=30+Math.random()*Math.max(30,window.innerWidth-reaper.offsetWidth-60);
+  const y=110+Math.random()*Math.max(30,window.innerHeight-reaper.offsetHeight-130);
+  const point=keepReaperOnScreen(x,y);
+
+  reaper.style.left=point.x+"px";
+  reaper.style.top=point.y+"px";
 }
+
 function scheduleReaper(){
-  clearTimeout(reaperMoveTimer);
-  reaperMoveTimer=setTimeout(()=>{
+  clearTimeout(reaperTimer);
+  if(reaperPaused)return;
+
+  reaperTimer=setTimeout(()=>{
     moveReaper();
     scheduleReaper();
-  },4500+Math.random()*3500);
+  },4200+Math.random()*3000);
 }
-reaper?.addEventListener("click",()=>{
-  reaper.classList.toggle("facing");
-  if(reaper.classList.contains("facing")){
-    clearTimeout(reaperMoveTimer);
-  }else{
+
+function showReaperEffect(){
+  if(!reaperEffect)return;
+
+  const rect=reaper.getBoundingClientRect();
+  reaperEffect.style.left=(rect.left-50)+"px";
+  reaperEffect.style.top=(rect.top+rect.height*.45)+"px";
+
+  reaperEffect.classList.remove("active");
+  void reaperEffect.offsetWidth;
+  reaperEffect.classList.add("active");
+
+  setTimeout(()=>reaperEffect.classList.remove("active"),2400);
+}
+
+/* A short tap awakens the Reaper.
+   If parked, a tap releases it back into its floating movement. */
+function tapReaper(){
+  if(reaperPaused){
+    reaperPaused=false;
+    reaper.classList.remove("paused");
+    reaper.classList.remove("awakened");
     scheduleReaper();
+    return;
+  }
+
+  reaper.classList.toggle("awakened");
+  showReaperEffect();
+}
+
+/* Long press starts drag mode and pauses autonomous movement. */
+reaper?.addEventListener("pointerdown",event=>{
+  if(event.button!==undefined && event.button!==0)return;
+
+  pointerStart={x:event.clientX,y:event.clientY};
+  holdTriggered=false;
+  isDragging=false;
+
+  const rect=reaper.getBoundingClientRect();
+  dragOffset.x=event.clientX-rect.left;
+  dragOffset.y=event.clientY-rect.top;
+
+  clearTimeout(holdTimer);
+
+  holdTimer=setTimeout(()=>{
+    holdTriggered=true;
+    isDragging=true;
+    reaperPaused=true;
+    clearTimeout(reaperTimer);
+    reaper.classList.add("paused","dragging");
+    reaper.setPointerCapture?.(event.pointerId);
+  },420);
+});
+
+reaper?.addEventListener("pointermove",event=>{
+  if(!pointerStart)return;
+
+  const distance=Math.hypot(
+    event.clientX-pointerStart.x,
+    event.clientY-pointerStart.y
+  );
+
+  if(!holdTriggered && distance>12){
+    clearTimeout(holdTimer);
+    return;
+  }
+
+  if(!isDragging)return;
+
+  const point=keepReaperOnScreen(
+    event.clientX-dragOffset.x,
+    event.clientY-dragOffset.y
+  );
+
+  reaper.style.left=point.x+"px";
+  reaper.style.top=point.y+"px";
+});
+
+function finishReaperPointer(event){
+  clearTimeout(holdTimer);
+
+  if(!pointerStart)return;
+
+  if(holdTriggered){
+    reaper.classList.remove("dragging");
+    reaper.classList.add("paused");
+  }else if(!isDragging){
+    tapReaper();
+  }
+
+  pointerStart=null;
+  isDragging=false;
+  holdTriggered=false;
+}
+
+reaper?.addEventListener("pointerup",finishReaperPointer);
+reaper?.addEventListener("pointercancel",finishReaperPointer);
+reaper?.addEventListener("contextmenu",event=>event.preventDefault());
+
+window.addEventListener("resize",()=>{
+  if(!reaperPaused){
+    const rect=reaper.getBoundingClientRect();
+    const point=keepReaperOnScreen(rect.left,rect.top);
+    reaper.style.left=point.x+"px";
+    reaper.style.top=point.y+"px";
   }
 });
-window.addEventListener("resize",moveReaper);
+
 setTimeout(()=>{
   moveReaper();
   scheduleReaper();
 },1800);
 
-/* Order tracking interface */
+/* ORDER TRACKING DISPLAY
+   This is a visual placeholder until order records are connected. */
 const trackingForm=document.getElementById("trackingForm");
 const trackingResult=document.getElementById("trackingResult");
 const trackingLoader=document.getElementById("trackingLoader");
@@ -660,25 +775,25 @@ const trackingMessage=document.getElementById("trackingMessage");
 
 trackingForm?.addEventListener("submit",async event=>{
   event.preventDefault();
+
   const orderId=document.getElementById("trackingOrderId").value.trim();
   if(!orderId)return;
 
   trackingResult.classList.add("visible");
   trackingLoader.classList.add("visible");
-  trackingMessage.innerHTML="";
+  trackingMessage.textContent="";
 
-  await new Promise(resolve=>setTimeout(resolve,1300));
+  await new Promise(resolve=>setTimeout(resolve,1500));
 
   trackingLoader.classList.remove("visible");
-  trackingMessage.innerHTML=
-    '<p class="tracking-error">Order lookup is not connected yet. Please contact <a href="mailto:aurenar.co@gmail.com">aurenar.co@gmail.com</a> with your order ID: <strong>'+escapeTrackingText(orderId)+'</strong>.</p>';
-});
 
-function escapeTrackingText(value){
-  return value.replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
+  const message=document.createElement("p");
+  message.className="tracking-error";
+  message.textContent=
+    "Order lookup is not connected yet. Please contact aurenar.co@gmail.com with your order ID: "+orderId;
+
+  trackingMessage.replaceChildren(message);
+});
 </script>
 
 </body>
