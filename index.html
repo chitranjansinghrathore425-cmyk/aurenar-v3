@@ -28,14 +28,19 @@
 html{
   scroll-behavior:smooth;
   scroll-padding-top:100px;
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
 }
 
 body{
   margin:0;
+  width:100%;
+  max-width:100%;
   background:var(--bg);
   color:var(--text);
   font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 
 a{color:inherit;text-decoration:none}
@@ -58,6 +63,7 @@ img{max-width:100%;display:block}
 .header-inner{
   min-height:82px;
   max-width:1500px;
+  width:100%;
   padding:10px 4%;
   margin:auto;
   display:flex;
@@ -70,6 +76,7 @@ img{max-width:100%;display:block}
   display:flex;
   align-items:center;
   gap:20px;
+  min-width:0;
 }
 
 .brand{
@@ -119,6 +126,7 @@ img{max-width:100%;display:block}
   border:0;
   color:#eee;
   padding:8px 0;
+  white-space:nowrap;
 }
 
 .header-action:hover,.desktop-nav a:hover{color:#aaa}
@@ -153,7 +161,7 @@ img{max-width:100%;display:block}
   letter-spacing:2px;
 }
 
-/* HOMEPAGE HERO — WOMEN EDITORIAL */
+/* HOMEPAGE HERO — DESERT IMAGE */
 
 .hero{
   min-height:clamp(620px,78vw,790px);
@@ -163,7 +171,7 @@ img{max-width:100%;display:block}
   isolation:isolate;
   overflow:hidden;
   padding:8% 7%;
-  background:#101010 url("/aurenar-women-editorial.webp") center 43%/cover no-repeat;
+  background:#101010 url("/aurenar-desert-editorial.webp") center 43%/cover no-repeat;
 }
 
 .hero::before{
@@ -239,6 +247,7 @@ img{max-width:100%;display:block}
 .section{
   padding:90px 6%;
   max-width:1600px;
+  width:100%;
   margin:auto;
 }
 
@@ -266,13 +275,15 @@ img{max-width:100%;display:block}
 
 .collection-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:18px;
+  width:100%;
 }
 
 .collection{
   position:relative;
   min-height:560px;
+  min-width:0;
   overflow:hidden;
   background:#191919;
 }
@@ -301,13 +312,13 @@ img{max-width:100%;display:block}
   filter:brightness(.84) saturate(.82) contrast(1.06);
 }
 
-/* Men desert editorial */
+/* MEN */
 
 .collection:first-child img{
   object-position:center 38%;
 }
 
-/* Women editorial */
+/* WOMEN */
 
 .collection:nth-child(2) img{
   object-position:center 30%;
@@ -331,26 +342,19 @@ img{max-width:100%;display:block}
   text-transform:uppercase;
 }
 
-/* EDITORIAL */
+/* EDITORIAL — TEXT ONLY, NO EXTRA IMAGE */
 
 .editorial{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-
-.editorial img{
-  width:100%;
-  max-height:720px;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  object-position:center 34%;
-  filter:brightness(.72) saturate(.68) contrast(1.08);
+  display:block;
+  max-width:950px;
+  text-align:center;
+  padding-top:100px;
+  padding-bottom:100px;
 }
 
 .editorial h2{
   font:400 clamp(42px,6vw,76px)/.98 "Cormorant Garamond",serif;
+  margin:22px 0;
 }
 
 .editorial p{
@@ -358,6 +362,7 @@ img{max-width:100%;display:block}
   line-height:2;
   color:var(--muted);
   max-width:420px;
+  margin:0 auto;
 }
 
 /* PRODUCTS */
@@ -366,6 +371,7 @@ img{max-width:100%;display:block}
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:18px;
+  min-width:0;
 }
 
 #productStatus{
@@ -373,6 +379,8 @@ img{max-width:100%;display:block}
   font-size:12px;
   margin:15px 0;
 }
+
+.product-card{min-width:0}
 
 .product-card img{
   width:100%;
@@ -846,7 +854,6 @@ img{max-width:100%;display:block}
   .section{padding:65px 5%}
   #products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .collection,.collection img{min-height:440px}
-  .editorial{gap:25px}
   .reaper-float{width:58px;height:88px}
 }
 
@@ -864,16 +871,24 @@ img{max-width:100%;display:block}
       linear-gradient(0deg,rgba(0,0,0,.88),transparent 75%);
   }
   .hero h1{font-size:76px}
-  .collection-grid{grid-template-columns:1fr}
+  .collection-grid{grid-template-columns:minmax(0,1fr)}
   .collection,.collection img{min-height:470px}
-  .editorial{grid-template-columns:1fr}
-  .editorial img{max-height:560px}
+  .editorial{padding-top:65px;padding-bottom:65px}
   .section-heading{display:block}
   .tracking-form{flex-direction:column}
   .tracking-form button{padding:15px}
   .site-footer{display:block}
   .footer-links{margin-top:20px}
   .reaper-float{width:50px;height:76px}
+}
+
+@media(max-width:390px){
+  .header-inner{padding-left:3%;padding-right:3%;gap:4px}
+  .header-left,.header-right{gap:6px}
+  .brand{gap:4px}
+  .brand-emblem{width:36px;height:36px}
+  .brand-name{font-size:20px;letter-spacing:1.5px}
+  .header-action{font-size:7px;letter-spacing:0}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -933,13 +948,13 @@ img{max-width:100%;display:block}
 
 <main>
 
-  <!-- MAIN HERO: WOMEN EDITORIAL -->
+  <!-- MAIN HERO: DESERT EDITORIAL -->
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">A contemporary clothing label</div>
       <h1>Quietly<br>Distinct.</h1>
       <p>Contemporary clothing shaped by considered proportions, texture and form.</p>
-      <a class="outline-link" href="/women.html">Explore Collection</a>
+      <a class="outline-link" href="/men.html">Explore Collection</a>
     </div>
   </section>
 
@@ -953,7 +968,7 @@ img{max-width:100%;display:block}
     <div class="collection-grid">
 
       <a class="collection" href="/men.html">
-        <img src="/aurenar-desert-editorial.webp" alt="AURENAR men's desert fashion editorial">
+        <img src="/aurenar-home-hero.webp" alt="AURENAR men's fashion editorial">
         <div class="collection-copy">
           <h3>Men</h3>
           <span>Explore menswear →</span>
@@ -971,16 +986,11 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
-  <!-- WOMEN-LED EDITORIAL -->
+  <!-- EDITORIAL TEXT — NO ADDITIONAL IMAGE -->
   <section class="section editorial">
-    <img src="/aurenar-women-editorial.webp" alt="AURENAR women's fashion editorial">
-
-    <div>
-      <div class="eyebrow">AURENAR / EDITORIAL</div>
-      <h2>Form.<br>Fabric.<br>Function.</h2>
-      <p>Explore clothing through considered details, modern silhouettes and carefully selected materials.</p>
-      <a class="outline-link" href="/women.html">Discover More</a>
-    </div>
+    <div class="eyebrow">AURENAR / EDITORIAL</div>
+    <h2>Form.<br>Fabric.<br>Function.</h2>
+    <p>Explore clothing through considered details, modern silhouettes and carefully selected materials.</p>
   </section>
 
   <!-- NEW ARRIVALS -->
@@ -1101,13 +1111,13 @@ img{max-width:100%;display:block}
   <span class="vapour-word">AURENAR</span>
 </div>
 
-<!-- STORE CONTROLLER: SINGLE SOURCE FOR MENU AND DRAWERS -->
+<!-- STORE CONTROLLER: MENU AND DRAWERS ARE HANDLED BY store.js -->
 <script type="module" src="/store.js"></script>
 
 <script>
 /* =========================================================
    AURENAR HOMEPAGE INTERACTIONS
-   Store drawers and menu are handled only by store.js.
+   Menu and drawers are controlled only by store.js.
 ========================================================= */
 
 /* REAPER: FLOAT, TAP, HOLD AND DRAG */
