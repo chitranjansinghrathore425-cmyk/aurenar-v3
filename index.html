@@ -49,119 +49,7 @@ button{cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
 
-/* HEADER */
-
-.site-header{
-  position:sticky;
-  top:0;
-  z-index:150;
-  background:rgba(7,7,7,.97);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(14px);
-}
-
-.header-inner{
-  min-height:82px;
-  max-width:1500px;
-  width:100%;
-  padding:10px 4%;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:22px;
-}
-
-.header-left,.header-right,.desktop-nav{
-  display:flex;
-  align-items:center;
-  gap:20px;
-  min-width:0;
-}
-
-.brand{
-  display:flex;
-  flex-direction:row;
-  align-items:center;
-  justify-content:center;
-  gap:11px;
-  flex-shrink:0;
-  min-width:0;
-  white-space:nowrap;
-  position:relative;
-  isolation:isolate;
-}
-
-.brand-emblem{
-  display:block;
-  width:62px;
-  height:62px;
-  object-fit:contain;
-  object-position:center;
-  background:transparent;
-  filter:none!important;
-  mix-blend-mode:normal!important;
-  flex-shrink:0;
-}
-
-.brand-name{
-  display:block;
-  font-family:"Cormorant Garamond",serif;
-  font-size:35px;
-  font-weight:500;
-  letter-spacing:5px;
-  line-height:1;
-  white-space:nowrap;
-}
-
-.desktop-nav a,.header-action{
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:#ddd;
-}
-
-.header-action{
-  background:none;
-  border:0;
-  color:#eee;
-  padding:8px 0;
-  white-space:nowrap;
-}
-
-.header-action:hover,.desktop-nav a:hover{color:#aaa}
-.menu-btn{display:none}
-
-#bagCount{
-  display:inline-grid;
-  place-items:center;
-  min-width:17px;
-  height:17px;
-  padding:0 4px;
-  border-radius:50%;
-  background:var(--red);
-  color:white;
-  font-size:9px;
-}
-
-.mobile-nav{
-  display:none;
-  padding:16px 5%;
-  border-top:1px solid var(--line);
-  background:#101010;
-}
-
-.mobile-nav:not([hidden]){display:block}
-
-.mobile-nav a{
-  display:block;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-  font-size:11px;
-  letter-spacing:2px;
-}
-
-/* HOMEPAGE HERO — DESERT IMAGE */
+/* HOMEPAGE HERO */
 
 .hero{
   min-height:clamp(620px,78vw,790px);
@@ -312,17 +200,8 @@ img{max-width:100%;display:block}
   filter:brightness(.84) saturate(.82) contrast(1.06);
 }
 
-/* MEN */
-
-.collection:first-child img{
-  object-position:center 38%;
-}
-
-/* WOMEN */
-
-.collection:nth-child(2) img{
-  object-position:center 30%;
-}
+.collection:first-child img{object-position:center 38%}
+.collection:nth-child(2) img{object-position:center 30%}
 
 .collection-copy{
   position:absolute;
@@ -342,7 +221,7 @@ img{max-width:100%;display:block}
   text-transform:uppercase;
 }
 
-/* EDITORIAL — TEXT ONLY, NO EXTRA IMAGE */
+/* EDITORIAL */
 
 .editorial{
   display:block;
@@ -522,54 +401,7 @@ img{max-width:100%;display:block}
   letter-spacing:5px;
 }
 
-/* DRAWERS */
-
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  z-index:170;
-}
-
-.overlay.active,.overlay.show{display:block}
-
-.drawer{
-  position:fixed;
-  right:0;
-  top:0;
-  bottom:0;
-  width:min(440px,92vw);
-  background:#111;
-  z-index:180;
-  padding:28px;
-  overflow-y:auto;
-  transform:translateX(105%);
-  transition:.35s;
-}
-
-.drawer.open{transform:translateX(0)}
-
-.drawer-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  padding-bottom:18px;
-  margin-bottom:20px;
-}
-
-.drawer-head h3{
-  font:30px "Cormorant Garamond",serif;
-  margin:0;
-}
-
-.drawer-close{
-  background:none;
-  color:white;
-  border:0;
-  font-size:23px;
-}
+/* HOMEPAGE DRAWER CONTENT */
 
 .drawer-content{
   font-size:12px;
@@ -591,23 +423,6 @@ img{max-width:100%;display:block}
   padding:13px 18px;
   border:0;
 }
-
-/* TOAST */
-
-.toast{
-  position:fixed;
-  bottom:25px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#eee;
-  color:#111;
-  padding:12px 20px;
-  font-size:11px;
-  z-index:250;
-  display:none;
-}
-
-.toast.show{display:block}
 
 /* FLOATING GRIM REAPER */
 
@@ -908,7 +723,7 @@ img{max-width:100%;display:block}
   <div class="header-inner">
 
     <div class="header-left">
-      <button class="header-action menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">MENU</button>
+      <button class="header-action menu-btn menu-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
 
     <a href="/" class="brand" id="brandLockup" aria-label="AURENAR home">
@@ -923,7 +738,7 @@ img{max-width:100%;display:block}
       <a href="#tracking">Track Order</a>
     </nav>
 
-    <div class="header-right">
+    <div class="header-right header-actions">
       <button class="header-action" id="searchBtn" type="button">Search</button>
       <button class="header-action" id="accountBtn" type="button">Account</button>
       <button class="header-action" id="wishlistBtn" type="button">Wishlist</button>
@@ -948,7 +763,6 @@ img{max-width:100%;display:block}
 
 <main>
 
-  <!-- MAIN HERO: DESERT EDITORIAL -->
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">A contemporary clothing label</div>
@@ -958,7 +772,6 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
-  <!-- MEN AND WOMEN COLLECTIONS -->
   <section class="section">
     <div class="section-heading">
       <h2>Collections</h2>
@@ -986,14 +799,12 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
-  <!-- EDITORIAL TEXT — NO ADDITIONAL IMAGE -->
   <section class="section editorial">
     <div class="eyebrow">AURENAR / EDITORIAL</div>
     <h2>Form.<br>Fabric.<br>Function.</h2>
     <p>Explore clothing through considered details, modern silhouettes and carefully selected materials.</p>
   </section>
 
-  <!-- NEW ARRIVALS -->
   <section class="section" id="new-arrivals">
     <div class="section-heading">
       <h2>New Arrivals</h2>
@@ -1001,10 +812,9 @@ img{max-width:100%;display:block}
     </div>
 
     <div id="productStatus">Loading products...</div>
-    <div id="products"></div>
+    <div id="products" class="product-grid" data-product-grid></div>
   </section>
 
-  <!-- ORDER TRACKING -->
   <section class="tracking-section" id="tracking">
     <div class="tracking-inner">
       <div class="eyebrow">AURENAR / ORDER SERVICES</div>
@@ -1045,7 +855,8 @@ img{max-width:100%;display:block}
   </div>
 </footer>
 
-<!-- DRAWERS -->
+<!-- SHARED DRAWERS -->
+
 <div class="overlay" id="overlay" hidden></div>
 
 <aside class="drawer" id="searchDrawer" aria-hidden="true" hidden>
@@ -1053,8 +864,8 @@ img{max-width:100%;display:block}
     <h3>Search</h3>
     <button class="drawer-close" type="button" data-close-drawers aria-label="Close search">×</button>
   </div>
-  <div class="drawer-content">
-    <input id="searchInput" type="search" placeholder="Search products...">
+  <div class="drawer-body drawer-content">
+    <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
     <div id="searchResults"></div>
   </div>
 </aside>
@@ -1064,8 +875,8 @@ img{max-width:100%;display:block}
     <h3>Your Bag</h3>
     <button class="drawer-close" type="button" data-close-drawers aria-label="Close bag">×</button>
   </div>
-  <div class="drawer-content" id="bagBody"></div>
-  <div class="drawer-content" id="bagFoot"></div>
+  <div class="drawer-body drawer-content" id="bagBody"></div>
+  <div class="drawer-foot drawer-content" id="bagFoot"></div>
 </aside>
 
 <aside class="drawer" id="wishlistDrawer" aria-hidden="true" hidden>
@@ -1073,7 +884,9 @@ img{max-width:100%;display:block}
     <h3>Wishlist</h3>
     <button class="drawer-close" type="button" data-close-drawers aria-label="Close wishlist">×</button>
   </div>
-  <div class="drawer-content" id="wishlistBody">Your saved items will appear here.</div>
+  <div class="drawer-body drawer-content" id="wishlistBody">
+    Your saved items will appear here.
+  </div>
 </aside>
 
 <aside class="drawer" id="accountDrawer" aria-hidden="true" hidden>
@@ -1081,7 +894,7 @@ img{max-width:100%;display:block}
     <h3>Account</h3>
     <button class="drawer-close" type="button" data-close-drawers aria-label="Close account">×</button>
   </div>
-  <div class="drawer-content" id="accountBody"></div>
+  <div class="drawer-body drawer-content" id="accountBody"></div>
 </aside>
 
 <aside class="drawer" id="checkoutDrawer" aria-hidden="true" hidden>
@@ -1089,17 +902,18 @@ img{max-width:100%;display:block}
     <h3>Checkout</h3>
     <button class="drawer-close" type="button" data-close-drawers aria-label="Close checkout">×</button>
   </div>
-  <div class="drawer-content">
-    <form id="checkoutForm">
+  <div class="drawer-body drawer-content">
+    <div id="checkoutForm">
       <div id="checkoutSummary"></div>
       <p>Checkout and payment setup will be available after payment integration.</p>
-    </form>
+    </div>
   </div>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<!-- HOMEPAGE FLOATING GRIM REAPER -->
+<!-- FLOATING GRIM REAPER -->
+
 <button class="reaper-float" id="reaperFloat" type="button" aria-label="AURENAR Grim Reaper. Tap to awaken. Hold and drag to position.">
   <img src="/file_000000007cc4821083f891ffde8f971c.png" alt="Grim Reaper with scythe">
 </button>
@@ -1111,15 +925,9 @@ img{max-width:100%;display:block}
   <span class="vapour-word">AURENAR</span>
 </div>
 
-<!-- STORE CONTROLLER: MENU AND DRAWERS ARE HANDLED BY store.js -->
 <script type="module" src="/store.js"></script>
 
 <script>
-/* =========================================================
-   AURENAR HOMEPAGE INTERACTIONS
-   Menu and drawers are controlled only by store.js.
-========================================================= */
-
 /* REAPER: FLOAT, TAP, HOLD AND DRAG */
 
 const reaper = document.getElementById("reaperFloat");
@@ -1371,7 +1179,7 @@ function scheduleAttack(){
 
 scheduleAttack();
 
-/* TRACKING DISPLAY — PLACEHOLDER */
+/* TRACKING DISPLAY — NOT CONNECTED TO ORDER DATABASE YET */
 
 const trackingForm = document.getElementById("trackingForm");
 const trackingResult = document.getElementById("trackingResult");
