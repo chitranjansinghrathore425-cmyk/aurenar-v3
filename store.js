@@ -56,24 +56,33 @@ function showToast(message) {
   }
 
   toast.textContent = message;
-  toast.classList.add("show");
   toast.hidden = false;
+  toast.classList.add("show");
 
   clearTimeout(showToast.timer);
+
   showToast.timer = setTimeout(() => {
     toast.classList.remove("show");
   }, 2600);
 }
 
-/* -------------------- DRAWERS -------------------- */
+/* -------------------- MENU & DRAWERS -------------------- */
+
+function getMobileMenu() {
+  return $("#mobileNav") || $(".mobile-nav") || $(".mobile-menu");
+}
+
+function getMenuButton() {
+  return $("#menuBtn") || $(".menu-btn") || $(".menu-toggle");
+}
 
 function allDrawers() {
   return $$(".drawer");
 }
 
 function closeMobileMenu() {
-  const menu = $("#mobileNav");
-  const button = $("#menuBtn");
+  const menu = getMobileMenu();
+  const button = getMenuButton();
 
   if (menu) {
     menu.classList.remove("open");
@@ -87,61 +96,18 @@ function closeMobileMenu() {
     button.textContent = "☰";
     button.classList.remove("active");
   }
-}
 
-function closeDrawers() {
-  allDrawers().forEach(drawer => {
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-  });
-
-  const overlay = $("#overlay");
-  if (overlay) {
-    overlay.classList.remove("show", "active");
-    overlay.hidden = true;
-  }
-
-  document.body.classList.remove("drawer-open");
-  document.body.style.overflow = "";
-}
-
-function openDrawer(id) {
-  closeMobileMenu();
-
-  allDrawers().forEach(drawer => {
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-  });
-
-  const drawer = document.getElementById(id);
-  if (!drawer) {
-    showToast("This section is not available on this page.");
-    return;
-  }
-
-  drawer.hidden = false;
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden", "false");
-
-  const overlay = $("#overlay");
-  if (overlay) {
-    overlay.hidden = false;
-    overlay.classList.add("show", "active");
-  }
-
-  document.body.classList.add("drawer-open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeEverything() {
-  closeDrawers();
-  closeMobileMenu();
+  document.body.classList.remove("menu-open");
 }
 
 function toggleMobileMenu() {
-  const menu = $("#mobileNav");
-  const button = $("#menuBtn");
-  if (!menu) return;
+  const menu = getMobileMenu();
+  const button = getMenuButton();
+
+  if (!menu) {
+    showToast("Navigation menu is unavailable.");
+    return;
+  }
 
   const isOpen = menu.classList.contains("open");
 
@@ -162,6 +128,60 @@ function toggleMobileMenu() {
     button.setAttribute("aria-expanded", "true");
     button.setAttribute("aria-label", "Close menu");
   }
+
+  document.body.classList.add("menu-open");
+}
+
+function closeDrawers() {
+  allDrawers().forEach(drawer => {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  });
+
+  const overlay = $("#overlay");
+
+  if (overlay) {
+    overlay.classList.remove("open", "show", "active");
+    overlay.hidden = true;
+  }
+
+  document.body.classList.remove("drawer-open");
+  document.body.style.overflow = "";
+}
+
+function openDrawer(id) {
+  closeMobileMenu();
+
+  allDrawers().forEach(drawer => {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  });
+
+  const drawer = document.getElementById(id);
+
+  if (!drawer) {
+    showToast("This section is not available on this page.");
+    return;
+  }
+
+  drawer.hidden = false;
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+
+  const overlay = $("#overlay");
+
+  if (overlay) {
+    overlay.hidden = false;
+    overlay.classList.add("open");
+  }
+
+  document.body.classList.add("drawer-open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeEverything() {
+  closeDrawers();
+  closeMobileMenu();
 }
 
 /* -------------------- PRODUCT HELPERS -------------------- */
@@ -182,6 +202,54 @@ function normalizeProduct(product) {
 
 function getProduct(id) {
   return products.find(product => String(product.id) === String(id));
+}
+
+/*
+  Prevents "men" from matching "women".
+  Supports categories such as:
+  men, menswear, men's clothing, women, womenswear.
+*/
+
+function categoryMatches(productCategory, wantedCategory) {
+  const category = String(productCategory || "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[_-]/g, " ")
+    .trim();
+
+  const wanted = String(wantedCategory || "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .trim();
+
+  if (!wanted || wanted === "all") return true;
+
+  if (wanted === "men" || wanted === "mens") {
+    if (
+      category.includes("women") ||
+      category.includes("womens")
+    ) return false;
+
+    return (
+      category === "men" ||
+      category === "mens" ||
+      category.includes("menswear") ||
+      category.includes("mens clothing") ||
+      category.includes("men clothing")
+    );
+  }
+
+  if (wanted === "women" || wanted === "womens") {
+    return (
+      category === "women" ||
+      category === "womens" ||
+      category.includes("womenswear") ||
+      category.includes("womens clothing") ||
+      category.includes("women clothing")
+    );
+  }
+
+  return category.includes(wanted);
 }
 
 function getCardProduct(element) {
@@ -219,7 +287,9 @@ function getCardProduct(element) {
     $("img", card)?.src ||
     "";
 
-  const price = Number(String(priceText).replace(/[^\d.]/g, "")) || 0;
+  const price = Number(
+    String(priceText).replace(/[^\d.]/g, "")
+  ) || 0;
 
   if (!name) return null;
 
@@ -256,13 +326,17 @@ function saveCart() {
 }
 
 function cartCount() {
-  return cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+  return cart.reduce(
+    (sum, item) => sum + (Number(item.qty) || 1),
+    0
+  );
 }
 
 function cartSubtotal() {
   return cart.reduce((sum, item) => {
     const product = getProduct(item.id);
     const price = Number(item.price ?? product?.price) || 0;
+
     return sum + price * (Number(item.qty) || 1);
   }, 0);
 }
@@ -341,9 +415,12 @@ function renderCart() {
     body.innerHTML = `
       <div class="empty-state">
         <p>Your bag is currently empty.</p>
-        <button type="button" data-continue-shopping>Continue shopping</button>
+        <button type="button" data-continue-shopping>
+          Continue shopping
+        </button>
       </div>
     `;
+
     if (footer) footer.innerHTML = "";
     return;
   }
@@ -355,17 +432,45 @@ function renderCart() {
 
     return `
       <article class="bag-item">
-        ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(item.name)}" loading="lazy">` : ""}
+        ${image ? `
+          <img
+            src="${escapeHTML(image)}"
+            alt="${escapeHTML(item.name)}"
+            loading="lazy"
+          >
+        ` : ""}
+
         <div class="bag-item-info">
           <h3>${escapeHTML(item.name || product?.name || "AURENAR Product")}</h3>
+
           ${item.size ? `<p>Size: ${escapeHTML(item.size)}</p>` : ""}
+
           <p>${money(price)}</p>
+
           <div class="bag-quantity">
-            <button type="button" data-cart-minus="${escapeHTML(item.id)}" data-cart-size="${escapeHTML(item.size || "")}" aria-label="Decrease quantity">−</button>
+            <button
+              type="button"
+              data-cart-minus="${escapeHTML(item.id)}"
+              data-cart-size="${escapeHTML(item.size || "")}"
+              aria-label="Decrease quantity"
+            >−</button>
+
             <span>${Number(item.qty) || 1}</span>
-            <button type="button" data-cart-plus="${escapeHTML(item.id)}" data-cart-size="${escapeHTML(item.size || "")}" aria-label="Increase quantity">+</button>
+
+            <button
+              type="button"
+              data-cart-plus="${escapeHTML(item.id)}"
+              data-cart-size="${escapeHTML(item.size || "")}"
+              aria-label="Increase quantity"
+            >+</button>
           </div>
-          <button type="button" data-cart-remove="${escapeHTML(item.id)}" data-cart-size="${escapeHTML(item.size || "")}" class="remove-item">Remove</button>
+
+          <button
+            type="button"
+            data-cart-remove="${escapeHTML(item.id)}"
+            data-cart-size="${escapeHTML(item.size || "")}"
+            class="remove-item"
+          >Remove</button>
         </div>
       </article>
     `;
@@ -378,14 +483,35 @@ function renderCart() {
   if (footer) {
     footer.innerHTML = `
       <div class="bag-totals">
-        <p><span>Subtotal</span><strong>${money(subtotal)}</strong></p>
-        <p><span>Shipping</span><strong>${shipping === 0 ? "Complimentary" : money(shipping)}</strong></p>
-        <p class="bag-total"><span>Total</span><strong>${money(total)}</strong></p>
-        <small>${shipping === 0
-          ? "Complimentary shipping applied."
-          : `Complimentary shipping on orders above ${money(FREE_SHIPPING_LIMIT)}.`}</small>
+        <p>
+          <span>Subtotal</span>
+          <strong>${money(subtotal)}</strong>
+        </p>
+
+        <p>
+          <span>Shipping</span>
+          <strong>${shipping === 0 ? "Complimentary" : money(shipping)}</strong>
+        </p>
+
+        <p class="bag-total">
+          <span>Total</span>
+          <strong>${money(total)}</strong>
+        </p>
+
+        <small>
+          ${shipping === 0
+            ? "Complimentary shipping applied."
+            : `Complimentary shipping on orders above ${money(FREE_SHIPPING_LIMIT)}.`}
+        </small>
       </div>
-      <button type="button" data-open-checkout class="checkout-button">Proceed to checkout</button>
+
+      <button
+        type="button"
+        data-open-checkout
+        class="checkout-button"
+      >
+        Proceed to checkout
+      </button>
     `;
   }
 }
@@ -408,7 +534,10 @@ function toggleWishlist(product) {
   }
 
   if (isWishlisted(product.id)) {
-    wishlist = wishlist.filter(item => String(item.id) !== String(product.id));
+    wishlist = wishlist.filter(
+      item => String(item.id) !== String(product.id)
+    );
+
     showToast("Removed from wishlist.");
   } else {
     wishlist.push({
@@ -417,6 +546,7 @@ function toggleWishlist(product) {
       price: Number(product.price) || 0,
       image_url: product.image_url || ""
     });
+
     showToast("Added to wishlist.");
   }
 
@@ -430,19 +560,25 @@ function updateWishlistButtons() {
       "[data-product-id], .product-card, .product-item, .product"
     );
 
-    const id = button.dataset.productId ||
+    const id =
+      button.dataset.productId ||
       card?.dataset.productId ||
       card?.dataset.id;
 
     if (!id) return;
 
     const active = isWishlisted(id);
+
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
-    button.setAttribute("aria-label", active ? "Remove from wishlist" : "Add to wishlist");
+    button.setAttribute(
+      "aria-label",
+      active ? "Remove from wishlist" : "Add to wishlist"
+    );
   });
 
   const count = $("#wishlistCount");
+
   if (count) {
     count.textContent = wishlist.length;
     count.hidden = wishlist.length === 0;
@@ -453,21 +589,39 @@ function renderWishlist() {
   updateWishlistButtons();
 
   const container = $("#wishlistBody") || $("#wishlistItems");
+
   if (!container) return;
 
   if (!wishlist.length) {
-    container.innerHTML = `<p class="empty-state">Your wishlist is empty.</p>`;
+    container.innerHTML = `
+      <p class="empty-state">Your wishlist is empty.</p>
+    `;
     return;
   }
 
   container.innerHTML = wishlist.map(item => `
     <article class="wishlist-item">
-      ${item.image_url ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(item.name)}" loading="lazy">` : ""}
+      ${item.image_url ? `
+        <img
+          src="${escapeHTML(item.image_url)}"
+          alt="${escapeHTML(item.name)}"
+          loading="lazy"
+        >
+      ` : ""}
+
       <div>
         <h3>${escapeHTML(item.name)}</h3>
         <p>${money(item.price)}</p>
-        <button type="button" data-wish-add="${escapeHTML(item.id)}">Add to bag</button>
-        <button type="button" data-wish-remove="${escapeHTML(item.id)}">Remove</button>
+
+        <button
+          type="button"
+          data-wish-add="${escapeHTML(item.id)}"
+        >Add to bag</button>
+
+        <button
+          type="button"
+          data-wish-remove="${escapeHTML(item.id)}"
+        >Remove</button>
       </div>
     </article>
   `).join("");
@@ -477,11 +631,15 @@ function renderWishlist() {
 
 function openSearch() {
   openDrawer("searchDrawer");
-  setTimeout(() => $("#searchInput")?.focus(), 100);
+
+  setTimeout(() => {
+    $("#searchInput")?.focus();
+  }, 100);
 }
 
 function renderSearchResults(query) {
   const container = $("#searchResults");
+
   if (!container) return;
 
   const term = query.trim().toLowerCase();
@@ -498,13 +656,25 @@ function renderSearchResults(query) {
   );
 
   if (!matches.length) {
-    container.innerHTML = `<p class="empty-state">No products found.</p>`;
+    container.innerHTML = `
+      <p class="empty-state">No products found.</p>
+    `;
     return;
   }
 
   container.innerHTML = matches.slice(0, 20).map(product => `
-    <a class="search-result" href="/product.html?id=${encodeURIComponent(product.id)}">
-      ${product.image_url ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}" loading="lazy">` : ""}
+    <a
+      class="search-result"
+      href="/product.html?id=${encodeURIComponent(product.id)}"
+    >
+      ${product.image_url ? `
+        <img
+          src="${escapeHTML(product.image_url)}"
+          alt="${escapeHTML(product.name)}"
+          loading="lazy"
+        >
+      ` : ""}
+
       <span>${escapeHTML(product.name)}</span>
       <strong>${money(product.price)}</strong>
     </a>
@@ -524,47 +694,96 @@ async function loadProducts() {
     if (error) throw error;
 
     products = (data || []).map(normalizeProduct);
+
     renderProductGrids();
     renderCart();
     renderWishlist();
+
   } catch (error) {
     console.error("AURENAR product loading:", error);
     showToast("Products could not be refreshed.");
   }
 }
 
+function renderOneProductGrid(grid, selectedFilter = "") {
+  const pageCategory = grid.dataset.category ||
+    document.body.dataset.category ||
+    "";
+
+  const filter = selectedFilter || pageCategory;
+
+  let list = products;
+
+  if (pageCategory && pageCategory !== "all") {
+    list = list.filter(product =>
+      categoryMatches(product.category, pageCategory)
+    );
+  }
+
+  if (filter && filter !== "all") {
+    list = list.filter(product =>
+      categoryMatches(product.category, filter)
+    );
+  }
+
+  if (!list.length) {
+    grid.innerHTML = `
+      <p class="empty-state">
+        No products available in this collection yet.
+      </p>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = list.map(product => `
+    <article
+      class="product-card"
+      data-product-id="${escapeHTML(product.id)}"
+    >
+      <a
+        href="/product.html?id=${encodeURIComponent(product.id)}"
+        class="product-image"
+      >
+        ${product.image_url
+          ? `
+            <img
+              src="${escapeHTML(product.image_url)}"
+              alt="${escapeHTML(product.name)}"
+              loading="lazy"
+            >
+          `
+          : `<div class="product-image-placeholder"></div>`
+        }
+      </a>
+
+      <button
+        type="button"
+        class="wishlist-button"
+        data-wishlist-toggle
+        aria-label="Add to wishlist"
+      >♡</button>
+
+      <div class="product-details">
+        <a href="/product.html?id=${encodeURIComponent(product.id)}">
+          <h3>${escapeHTML(product.name)}</h3>
+        </a>
+
+        <p>${money(product.price)}</p>
+
+        <button type="button" data-add-to-cart>
+          Add to bag
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
 function renderProductGrids() {
   const grids = $$("[data-product-grid], #products");
-  if (!grids.length) return;
 
   grids.forEach(grid => {
-    const filter = grid.dataset.category ||
-      document.body.dataset.category ||
-      "";
-
-    let list = products;
-
-    if (filter && filter !== "all") {
-      list = list.filter(product => product.category.includes(filter.toLowerCase()));
-    }
-
-    grid.innerHTML = list.map(product => `
-      <article class="product-card" data-product-id="${escapeHTML(product.id)}">
-        <a href="/product.html?id=${encodeURIComponent(product.id)}" class="product-image">
-          ${product.image_url
-            ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-            : `<div class="product-image-placeholder"></div>`}
-        </a>
-        <button type="button" class="wishlist-button" data-wishlist-toggle aria-label="Add to wishlist">♡</button>
-        <div class="product-details">
-          <a href="/product.html?id=${encodeURIComponent(product.id)}">
-            <h3>${escapeHTML(product.name)}</h3>
-          </a>
-          <p>${money(product.price)}</p>
-          <button type="button" data-add-to-cart>Add to bag</button>
-        </div>
-      </article>
-    `).join("");
+    renderOneProductGrid(grid);
   });
 
   updateWishlistButtons();
@@ -576,33 +795,18 @@ function applyFilter(category) {
   const normalized = String(category || "all").toLowerCase();
 
   $$(".filter-button, .filter").forEach(button => {
-    const value = button.dataset.filter || button.dataset.category;
+    const value = button.dataset.filter ||
+      button.dataset.category ||
+      "";
+
     button.classList.toggle("active", value === normalized);
   });
 
   const grid = $("#products");
+
   if (!grid) return;
 
-  const filtered = normalized === "all"
-    ? products
-    : products.filter(product => product.category.includes(normalized));
-
-  grid.innerHTML = filtered.map(product => `
-    <article class="product-card" data-product-id="${escapeHTML(product.id)}">
-      <a href="/product.html?id=${encodeURIComponent(product.id)}" class="product-image">
-        ${product.image_url
-          ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-          : ""}
-      </a>
-      <button type="button" data-wishlist-toggle class="wishlist-button" aria-label="Add to wishlist">♡</button>
-      <div class="product-details">
-        <a href="/product.html?id=${encodeURIComponent(product.id)}"><h3>${escapeHTML(product.name)}</h3></a>
-        <p>${money(product.price)}</p>
-        <button type="button" data-add-to-cart>Add to bag</button>
-      </div>
-    </article>
-  `).join("");
-
+  renderOneProductGrid(grid, normalized);
   updateWishlistButtons();
 }
 
@@ -615,16 +819,22 @@ function setAccountMode(mode) {
 
 function renderAccount() {
   const container = $("#accountBody");
+
   if (!container) return;
 
   if (currentUser) {
     container.innerHTML = `
       <div class="account-panel">
         <p>Signed in as</p>
+
         <strong>${escapeHTML(currentUser.email || "")}</strong>
-        <button type="button" data-account-logout>Sign out</button>
+
+        <button type="button" data-account-logout>
+          Sign out
+        </button>
       </div>
     `;
+
     return;
   }
 
@@ -632,16 +842,62 @@ function renderAccount() {
 
   container.innerHTML = `
     <div class="account-panel">
+
       <div class="account-tabs">
-        <button type="button" data-account-mode="login" class="${!signup ? "active" : ""}">Sign in</button>
-        <button type="button" data-account-mode="signup" class="${signup ? "active" : ""}">Create account</button>
+        <button
+          type="button"
+          data-account-mode="login"
+          class="${!signup ? "active" : ""}"
+        >Sign in</button>
+
+        <button
+          type="button"
+          data-account-mode="signup"
+          class="${signup ? "active" : ""}"
+        >Create account</button>
       </div>
+
       <form id="customerAuthForm">
-        ${signup ? `<label>Full name<input name="fullName" type="text" autocomplete="name" required></label>` : ""}
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Password<input name="password" type="password" minlength="6" autocomplete="${signup ? "new-password" : "current-password"}" required></label>
-        <button type="submit">${signup ? "Create account" : "Sign in"}</button>
+
+        ${signup ? `
+          <label>
+            Full name
+            <input
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              required
+            >
+          </label>
+        ` : ""}
+
+        <label>
+          Email
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            minlength="6"
+            autocomplete="${signup ? "new-password" : "current-password"}"
+            required
+          >
+        </label>
+
+        <button type="submit">
+          ${signup ? "Create account" : "Sign in"}
+        </button>
+
         <p id="accountMessage" role="status"></p>
+
       </form>
     </div>
   `;
@@ -650,9 +906,12 @@ function renderAccount() {
 async function refreshSession() {
   try {
     const { data, error } = await supabase.auth.getSession();
+
     if (error) throw error;
+
     currentUser = data.session?.user || null;
     renderAccount();
+
   } catch (error) {
     console.error("AURENAR session:", error);
   }
@@ -660,12 +919,14 @@ async function refreshSession() {
 
 async function submitAccountForm(form) {
   const formData = new FormData(form);
+
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
   const fullName = String(formData.get("fullName") || "").trim();
-  const message = $("#accountMessage");
 
+  const message = $("#accountMessage");
   const submit = $('button[type="submit"]', form);
+
   if (submit) submit.disabled = true;
 
   try {
@@ -674,7 +935,9 @@ async function submitAccountForm(form) {
         email,
         password,
         options: {
-          data: { full_name: fullName }
+          data: {
+            full_name: fullName
+          }
         }
       });
 
@@ -685,8 +948,10 @@ async function submitAccountForm(form) {
         renderAccount();
         showToast("Account created successfully.");
       } else if (message) {
-        message.textContent = "Account created. Check your email to confirm your account.";
+        message.textContent =
+          "Account created. Check your email to confirm your account.";
       }
+
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -699,24 +964,32 @@ async function submitAccountForm(form) {
       renderAccount();
       showToast("You are signed in.");
     }
+
   } catch (error) {
-    if (message) message.textContent = error.message || "Please try again.";
-    else showToast(error.message || "Account action failed.");
+    if (message) {
+      message.textContent = error.message || "Please try again.";
+    } else {
+      showToast(error.message || "Account action failed.");
+    }
+
   } finally {
     if (submit) submit.disabled = false;
   }
 }
 
 async function logout() {
-  const { error } = await supabase.auth.signOut();
-  if (error) {
-    showToast(error.message || "Could not sign out.");
-    return;
-  }
+  try {
+    const { error } = await supabase.auth.signOut();
 
-  currentUser = null;
-  renderAccount();
-  showToast("Signed out.");
+    if (error) throw error;
+
+    currentUser = null;
+    renderAccount();
+    showToast("Signed out.");
+
+  } catch (error) {
+    showToast(error.message || "Could not sign out.");
+  }
 }
 
 /* -------------------- CHECKOUT -------------------- */
@@ -730,14 +1003,28 @@ function openCheckout() {
   openDrawer("checkoutDrawer");
 
   const summary = $("#checkoutSummary");
+
   if (summary) {
     const subtotal = cartSubtotal();
-    const shipping = subtotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_FEE;
+    const shipping = subtotal >= FREE_SHIPPING_LIMIT
+      ? 0
+      : SHIPPING_FEE;
 
     summary.innerHTML = `
-      <p>Subtotal <strong>${money(subtotal)}</strong></p>
-      <p>Shipping <strong>${shipping ? money(shipping) : "Complimentary"}</strong></p>
-      <p>Total <strong>${money(subtotal + shipping)}</strong></p>
+      <p>
+        Subtotal
+        <strong>${money(subtotal)}</strong>
+      </p>
+
+      <p>
+        Shipping
+        <strong>${shipping ? money(shipping) : "Complimentary"}</strong>
+      </p>
+
+      <p>
+        Total
+        <strong>${money(subtotal + shipping)}</strong>
+      </p>
     `;
   }
 }
@@ -750,7 +1037,9 @@ function handleCheckoutSubmit(event) {
     return;
   }
 
-  showToast("Checkout is not activated yet. Payment setup is still required.");
+  showToast(
+    "Checkout is not activated yet. Payment setup is still required."
+  );
 }
 
 /* -------------------- UTILITIES -------------------- */
@@ -770,7 +1059,7 @@ function escapeHTML(value) {
 document.addEventListener("click", event => {
   const target = event.target;
 
-  if (target.closest("#menuBtn")) {
+  if (target.closest("#menuBtn, .menu-btn, .menu-toggle")) {
     event.preventDefault();
     toggleMobileMenu();
     return;
@@ -798,8 +1087,15 @@ document.addEventListener("click", event => {
   if (target.closest("#wishlistBtn, [data-open-wishlist]")) {
     event.preventDefault();
     renderWishlist();
-    if ($("#wishlistDrawer")) openDrawer("wishlistDrawer");
-    else showToast(`${wishlist.length} item(s) saved in your wishlist.`);
+
+    if ($("#wishlistDrawer")) {
+      openDrawer("wishlistDrawer");
+    } else {
+      showToast(
+        `${wishlist.length} item(s) saved in your wishlist.`
+      );
+    }
+
     return;
   }
 
@@ -826,84 +1122,131 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const addButton = target.closest("[data-add-to-cart], [data-buy-now]");
+  const addButton = target.closest(
+    "[data-add-to-cart], [data-buy-now]"
+  );
+
   if (addButton) {
     event.preventDefault();
 
     const product = getCardProduct(addButton);
+
     if (!product) {
       showToast("Product details are unavailable.");
       return;
     }
 
     const size = selectedSize(addButton);
+
     addToCart(product, size);
 
     if (addButton.matches("[data-buy-now]")) {
       openDrawer("bagDrawer");
     }
+
     return;
   }
 
-  const wishButton = target.closest("[data-wishlist], [data-wishlist-toggle]");
+  const wishButton = target.closest(
+    "[data-wishlist], [data-wishlist-toggle]"
+  );
+
   if (wishButton) {
     event.preventDefault();
+
     const product = getCardProduct(wishButton);
-    if (product) toggleWishlist(product);
+
+    if (product) {
+      toggleWishlist(product);
+    }
+
     return;
   }
 
   const minus = target.closest("[data-cart-minus]");
+
   if (minus) {
-    changeQuantity(minus.dataset.cartMinus, minus.dataset.cartSize, -1);
+    changeQuantity(
+      minus.dataset.cartMinus,
+      minus.dataset.cartSize,
+      -1
+    );
+
     return;
   }
 
   const plus = target.closest("[data-cart-plus]");
+
   if (plus) {
-    changeQuantity(plus.dataset.cartPlus, plus.dataset.cartSize, 1);
+    changeQuantity(
+      plus.dataset.cartPlus,
+      plus.dataset.cartSize,
+      1
+    );
+
     return;
   }
 
   const remove = target.closest("[data-cart-remove]");
+
   if (remove) {
-    removeFromCart(remove.dataset.cartRemove, remove.dataset.cartSize);
+    removeFromCart(
+      remove.dataset.cartRemove,
+      remove.dataset.cartSize
+    );
+
     return;
   }
 
   const wishRemove = target.closest("[data-wish-remove]");
+
   if (wishRemove) {
-    wishlist = wishlist.filter(item => String(item.id) !== String(wishRemove.dataset.wishRemove));
+    wishlist = wishlist.filter(
+      item => String(item.id) !== String(wishRemove.dataset.wishRemove)
+    );
+
     saveWishlist();
     return;
   }
 
   const wishAdd = target.closest("[data-wish-add]");
+
   if (wishAdd) {
     const product = getProduct(wishAdd.dataset.wishAdd) ||
-      wishlist.find(item => String(item.id) === String(wishAdd.dataset.wishAdd));
+      wishlist.find(
+        item => String(item.id) === String(wishAdd.dataset.wishAdd)
+      );
 
     if (product) {
       addToCart(product);
       openDrawer("bagDrawer");
     }
+
     return;
   }
 
   const checkoutButton = target.closest("[data-open-checkout]");
+
   if (checkoutButton) {
     openCheckout();
     return;
   }
 
-  const filterButton = target.closest("[data-filter], [data-category-filter]");
+  const filterButton = target.closest(
+    "[data-filter], [data-category-filter]"
+  );
+
   if (filterButton) {
-    const category = filterButton.dataset.filter || filterButton.dataset.categoryFilter;
+    const category =
+      filterButton.dataset.filter ||
+      filterButton.dataset.categoryFilter;
+
     applyFilter(category);
     return;
   }
 
   const accountMode = target.closest("[data-account-mode]");
+
   if (accountMode) {
     setAccountMode(accountMode.dataset.accountMode);
     return;
@@ -914,7 +1257,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  if (target.closest("#mobileNav a")) {
+  if (target.closest("#mobileNav a, .mobile-nav a, .mobile-menu a")) {
     closeMobileMenu();
   }
 });
@@ -923,6 +1266,7 @@ document.addEventListener("submit", event => {
   if (event.target.id === "customerAuthForm") {
     event.preventDefault();
     submitAccountForm(event.target);
+    return;
   }
 
   if (event.target.id === "checkoutForm") {
@@ -933,13 +1277,19 @@ document.addEventListener("submit", event => {
 document.addEventListener("input", event => {
   if (event.target.id === "searchInput") {
     clearTimeout(searchTimer);
+
     const query = event.target.value;
-    searchTimer = setTimeout(() => renderSearchResults(query), 180);
+
+    searchTimer = setTimeout(() => {
+      renderSearchResults(query);
+    }, 180);
   }
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeEverything();
+  if (event.key === "Escape") {
+    closeEverything();
+  }
 });
 
 /* -------------------- INITIALIZE -------------------- */
@@ -964,7 +1314,10 @@ async function initializeStore() {
   }
 
   const status = $("#productStatus");
-  if (status && products.length) status.textContent = "";
+
+  if (status && products.length) {
+    status.textContent = "";
+  }
 }
 
 if (document.readyState === "loading") {
