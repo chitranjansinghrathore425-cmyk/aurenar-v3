@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="/styles.css">
 
 <style>
@@ -48,6 +49,162 @@ button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
+
+/* =================================
+   SHARED HEADER — SAME AS MEN PAGE
+================================= */
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:150;
+  width:100%;
+  background:rgba(7,7,7,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+
+.site-header .header-inner{
+  min-height:82px;
+  max-width:1500px;
+  width:100%;
+  padding:10px 4%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+
+.site-header .menu-toggle{
+  display:none;
+  flex-shrink:0;
+  appearance:none;
+  background:transparent!important;
+  border:0!important;
+  color:#eee!important;
+  padding:8px!important;
+  font-size:20px!important;
+  line-height:1;
+}
+
+.site-header .brand{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center;
+  gap:11px;
+  flex-shrink:0;
+  min-width:0;
+  white-space:nowrap;
+  position:relative;
+  isolation:isolate;
+}
+
+.site-header .brand-emblem{
+  display:block;
+  width:62px;
+  height:62px;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  flex-shrink:0;
+}
+
+.site-header .brand-name{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:35px;
+  font-weight:500;
+  letter-spacing:5px;
+  line-height:1;
+  white-space:nowrap;
+  color:#f2f0ec;
+}
+
+.site-header .desktop-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  min-width:0;
+}
+
+.site-header .desktop-nav a,
+.site-header .header-action{
+  color:#ddd!important;
+  font-family:Inter,Arial,sans-serif;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.site-header .header-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:17px;
+  min-width:0;
+}
+
+.site-header .header-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  appearance:none;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline-offset:4px;
+  padding:8px 0!important;
+  line-height:1.3;
+}
+
+.site-header .header-action:hover,
+.site-header .desktop-nav a:hover{
+  color:#aaa!important;
+}
+
+.site-header #bagCount{
+  display:inline-grid;
+  place-items:center;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:50%;
+  background:var(--red)!important;
+  color:white!important;
+  font-size:9px;
+  letter-spacing:0;
+}
+
+.site-header .mobile-nav{
+  display:none;
+  padding:16px 5%;
+  border-top:1px solid var(--line);
+  background:#101010;
+}
+
+.site-header .mobile-nav:not([hidden]){
+  display:block;
+}
+
+.site-header .mobile-nav a{
+  display:block;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  color:#eee;
+  font-size:11px;
+  letter-spacing:2px;
+}
 
 /* HOMEPAGE HERO */
 
@@ -401,8 +558,64 @@ img{max-width:100%;display:block}
   letter-spacing:5px;
 }
 
-/* HOMEPAGE DRAWER CONTENT */
+/* DRAWERS */
 
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:170;
+}
+
+.overlay.active,
+.overlay.show{
+  display:block;
+}
+
+.drawer{
+  position:fixed;
+  right:0;
+  top:0;
+  bottom:0;
+  width:min(440px,92vw);
+  background:#111;
+  z-index:180;
+  padding:28px;
+  overflow-y:auto;
+  transform:translateX(105%);
+  transition:transform .35s ease;
+}
+
+.drawer.open{
+  transform:translateX(0);
+}
+
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;
+  margin-bottom:20px;
+}
+
+.drawer-head h3{
+  font:30px "Cormorant Garamond",serif;
+  margin:0;
+}
+
+.drawer-close{
+  appearance:none;
+  background:transparent!important;
+  color:white!important;
+  border:0!important;
+  font-size:23px;
+  padding:4px 8px;
+}
+
+.drawer-body,
+.drawer-foot,
 .drawer-content{
   font-size:12px;
   color:#bbb;
@@ -423,6 +636,23 @@ img{max-width:100%;display:block}
   padding:13px 18px;
   border:0;
 }
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#eee;
+  color:#111;
+  padding:12px 20px;
+  font-size:11px;
+  z-index:250;
+  display:none;
+}
+
+.toast.show{display:block}
 
 /* FLOATING GRIM REAPER */
 
@@ -561,8 +791,6 @@ img{max-width:100%;display:block}
 /* LOGO ATTACK */
 
 .brand-emblem,.brand-name{
-  position:relative;
-  z-index:1;
   transform-origin:center;
   will-change:transform,clip-path;
 }
@@ -657,14 +885,70 @@ img{max-width:100%;display:block}
 
 /* RESPONSIVE */
 
+@media(max-width:1000px){
+  .site-header .header-inner{
+    gap:14px;
+  }
+
+  .site-header .desktop-nav{
+    gap:14px;
+  }
+
+  .site-header .header-actions{
+    gap:12px;
+  }
+
+  .site-header .desktop-nav a,
+  .site-header .header-action{
+    font-size:9px;
+    letter-spacing:1px;
+  }
+}
+
 @media(max-width:850px){
-  .desktop-nav{display:none}
-  .menu-btn{display:block}
-  .header-inner{min-height:76px;gap:10px}
-  .header-left,.header-right{gap:12px}
-  .brand-emblem{width:52px;height:52px}
-  .brand-name{font-size:30px;letter-spacing:3px}
-  .header-action{font-size:9px}
+  .site-header .header-inner{
+    min-height:76px;
+    padding:10px 3%;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:10px;
+  }
+
+  .site-header .menu-toggle{
+    display:block;
+    justify-self:start;
+  }
+
+  .site-header .brand{
+    justify-self:center;
+    gap:6px;
+  }
+
+  .site-header .brand-emblem{
+    width:46px;
+    height:46px;
+  }
+
+  .site-header .brand-name{
+    font-size:26px;
+    letter-spacing:2px;
+  }
+
+  .site-header .desktop-nav{
+    display:none;
+  }
+
+  .site-header .header-actions{
+    justify-self:end;
+    gap:10px;
+  }
+
+  .site-header .header-action{
+    font-size:8px;
+    letter-spacing:.4px;
+  }
+
   .hero{min-height:650px;background-position:center 42%}
   .section{padding:65px 5%}
   #products{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -673,18 +957,58 @@ img{max-width:100%;display:block}
 }
 
 @media(max-width:560px){
-  .header-inner{padding:10px 4%;gap:6px}
-  .header-left,.header-right{gap:9px}
-  .brand{gap:7px}
-  .brand-emblem{width:43px;height:43px}
-  .brand-name{font-size:24px;letter-spacing:2px}
-  .header-action{font-size:8px;letter-spacing:.5px}
-  .hero{min-height:620px;padding:12% 6%;background-position:54% center}
+  .site-header .header-inner{
+    padding:10px 2%;
+    gap:5px;
+  }
+
+  .site-header .menu-toggle{
+    font-size:18px!important;
+    padding:6px 4px!important;
+  }
+
+  .site-header .brand{
+    gap:4px;
+  }
+
+  .site-header .brand-emblem{
+    width:36px;
+    height:36px;
+  }
+
+  .site-header .brand-name{
+    font-size:21px;
+    letter-spacing:1px;
+  }
+
+  .site-header .header-actions{
+    gap:7px;
+  }
+
+  .site-header .header-action{
+    font-size:7px;
+    letter-spacing:0;
+    padding:7px 0!important;
+  }
+
+  .site-header #bagCount{
+    min-width:15px;
+    height:15px;
+    font-size:8px;
+  }
+
+  .hero{
+    min-height:620px;
+    padding:12% 6%;
+    background-position:54% center;
+  }
+
   .hero::before{
     background:
       linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.2)),
       linear-gradient(0deg,rgba(0,0,0,.88),transparent 75%);
   }
+
   .hero h1{font-size:76px}
   .collection-grid{grid-template-columns:minmax(0,1fr)}
   .collection,.collection img{min-height:470px}
@@ -698,12 +1022,31 @@ img{max-width:100%;display:block}
 }
 
 @media(max-width:390px){
-  .header-inner{padding-left:3%;padding-right:3%;gap:4px}
-  .header-left,.header-right{gap:6px}
-  .brand{gap:4px}
-  .brand-emblem{width:36px;height:36px}
-  .brand-name{font-size:20px;letter-spacing:1.5px}
-  .header-action{font-size:7px;letter-spacing:0}
+  .site-header .header-inner{
+    padding-left:2%;
+    padding-right:2%;
+    gap:3px;
+  }
+
+  .site-header .brand-emblem{
+    width:31px;
+    height:31px;
+  }
+
+  .site-header .brand-name{
+    font-size:18px;
+    letter-spacing:.5px;
+  }
+
+  .site-header .header-actions{
+    gap:5px;
+  }
+
+  .site-header .header-action{
+    font-size:6.5px;
+  }
+
+  .hero h1{font-size:68px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -719,12 +1062,12 @@ img{max-width:100%;display:block}
 
 <body>
 
+<!-- SHARED HEADER -->
+
 <header class="site-header">
   <div class="header-inner">
 
-    <div class="header-left">
-      <button class="header-action menu-btn menu-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
+    <button class="menu-toggle menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 
     <a href="/" class="brand" id="brandLockup" aria-label="AURENAR home">
       <img src="/file_0000000037c4822f9f74fa5fff8ecd91.png" class="brand-emblem" alt="AURENAR compass emblem">
@@ -738,7 +1081,7 @@ img{max-width:100%;display:block}
       <a href="#tracking">Track Order</a>
     </nav>
 
-    <div class="header-right header-actions">
+    <div class="header-actions header-right">
       <button class="header-action" id="searchBtn" type="button">Search</button>
       <button class="header-action" id="accountBtn" type="button">Account</button>
       <button class="header-action" id="wishlistBtn" type="button">Wishlist</button>
@@ -747,7 +1090,7 @@ img{max-width:100%;display:block}
 
   </div>
 
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" hidden>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
     <a href="/">HOME</a>
     <a href="/men.html">MEN</a>
     <a href="/women.html">WOMEN</a>
@@ -763,6 +1106,8 @@ img{max-width:100%;display:block}
 
 <main>
 
+  <!-- MAIN HERO -->
+
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">A contemporary clothing label</div>
@@ -771,6 +1116,8 @@ img{max-width:100%;display:block}
       <a class="outline-link" href="/men.html">Explore Collection</a>
     </div>
   </section>
+
+  <!-- COLLECTIONS -->
 
   <section class="section">
     <div class="section-heading">
@@ -799,11 +1146,15 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
+  <!-- EDITORIAL -->
+
   <section class="section editorial">
     <div class="eyebrow">AURENAR / EDITORIAL</div>
     <h2>Form.<br>Fabric.<br>Function.</h2>
     <p>Explore clothing through considered details, modern silhouettes and carefully selected materials.</p>
   </section>
+
+  <!-- NEW ARRIVALS -->
 
   <section class="section" id="new-arrivals">
     <div class="section-heading">
@@ -814,6 +1165,8 @@ img{max-width:100%;display:block}
     <div id="productStatus">Loading products...</div>
     <div id="products" class="product-grid" data-product-grid></div>
   </section>
+
+  <!-- ORDER TRACKING -->
 
   <section class="tracking-section" id="tracking">
     <div class="tracking-inner">
@@ -839,6 +1192,8 @@ img{max-width:100%;display:block}
   </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer class="site-footer">
   <div>
@@ -925,10 +1280,14 @@ img{max-width:100%;display:block}
   <span class="vapour-word">AURENAR</span>
 </div>
 
+<!-- STORE CONTROLLER -->
+
 <script type="module" src="/store.js"></script>
 
 <script>
-/* REAPER: FLOAT, TAP, HOLD AND DRAG */
+/* =================================
+   REAPER FLOAT, TAP, HOLD AND DRAG
+================================= */
 
 const reaper = document.getElementById("reaperFloat");
 const reaperEffect = document.getElementById("reaperEffect");
@@ -1089,7 +1448,9 @@ setTimeout(()=>{
   }
 },1800);
 
-/* OCCASIONAL LOGO STRIKE */
+/* =================================
+   OCCASIONAL LOGO STRIKE
+================================= */
 
 function burstAt(x,y){
   const mist = document.createElement("i");
@@ -1123,7 +1484,8 @@ function performLogoAttack(){
     reaperPaused ||
     isDragging ||
     document.hidden ||
-    document.body.classList.contains("drawer-open")
+    document.body.classList.contains("drawer-open") ||
+    document.querySelector(".drawer.open")
   ) return;
 
   const br = brand.getBoundingClientRect();
@@ -1179,7 +1541,9 @@ function scheduleAttack(){
 
 scheduleAttack();
 
-/* TRACKING DISPLAY — NOT CONNECTED TO ORDER DATABASE YET */
+/* =================================
+   TRACKING DISPLAY — PLACEHOLDER
+================================= */
 
 const trackingForm = document.getElementById("trackingForm");
 const trackingResult = document.getElementById("trackingResult");
