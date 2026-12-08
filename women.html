@@ -2,667 +2,627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#21150f">
-<meta name="description" content="Shop AURENAR womenswear.">
-<title>Women — AURENAR</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="/styles.css">
-
-<style>
-/* =====================================
-   WOMEN PAGE — WIDTH & OVERFLOW FIX
-===================================== */
-
-*,
-*::before,
-*::after{
-  box-sizing:border-box;
-}
-
-html,
-body.women-page{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin:0;
-  overflow-x:clip;
-}
-
-body.women-page{
-  color:#fff;
-  font-family:Inter,sans-serif;
-  background-color:#24160f;
-  background-image:url("/leopard-background.webp");
-  background-size:100% auto;
-  background-position:center top;
-  background-repeat:repeat-y;
-  background-attachment:fixed;
-  position:relative;
-}
-
-.women-page img,
-.women-page video,
-.women-page iframe{
-  max-width:100%;
-}
-
-.women-page .women-main,
-.women-page .women-hero,
-.women-page .women-section,
-.women-page .women-panel,
-.women-page .women-editorial,
-.women-page .site-footer,
-.women-page .footer-inner{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin-left:0;
-  margin-right:0;
-}
-
-/* HEADER */
-
-.women-page .site-header{
-  position:relative;
-  z-index:20;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  background:rgba(15,10,8,.96);
-  border-bottom:1px solid rgba(255,255,255,.12);
-}
-
-.women-page .header-inner{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding-left:16px;
-  padding-right:16px;
-}
-
-.women-page .site-logo,
-.women-page .logo{
-  color:#fff;
-  letter-spacing:4px;
-  white-space:nowrap;
-}
-
-.women-page .header-actions{
-  display:flex;
-  align-items:center;
-  flex-shrink:0;
-  gap:6px;
-}
-
-.women-page .header-actions button,
-.women-page .menu-btn{
-  color:#fff;
-}
-
-.women-page .desktop-nav{
-  min-width:0;
-}
-
-.women-page .mobile-nav{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  background:#17100d;
-  z-index:30;
-}
-
-.women-page .mobile-nav[hidden]{
-  display:none!important;
-}
-
-/* HERO */
-
-.women-hero{
-  min-height:75vh;
-  display:flex;
-  align-items:flex-end;
-  padding:65px 7%;
-  position:relative;
-  overflow:hidden;
-  background:
-    linear-gradient(0deg,rgba(10,7,5,.88),transparent 75%),
-    url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85") center/cover;
-}
-
-.women-hero-content{
-  width:100%;
-  max-width:700px;
-  min-width:0;
-  position:relative;
-  z-index:1;
-}
-
-.women-eyebrow{
-  font-size:10px;
-  letter-spacing:4px;
-  color:#e0bd91;
-  margin-bottom:15px;
-}
-
-.women-hero h1{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(65px,12vw,135px);
-  line-height:.85;
-  font-weight:500;
-  margin:0;
-  max-width:100%;
-}
-
-.women-hero p{
-  font-size:10px;
-  letter-spacing:3px;
-  margin-top:22px;
-  text-transform:uppercase;
-}
-
-/* PRODUCT SECTION */
-
-.women-section{
-  padding:65px 5%;
-}
-
-.women-panel{
-  background:rgba(20,12,8,.94);
-  border:1px solid rgba(215,174,124,.4);
-  padding:clamp(20px,4vw,45px);
-  box-shadow:0 15px 45px rgba(0,0,0,.3);
-}
-
-.women-heading{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  margin-bottom:30px;
-  min-width:0;
-}
-
-.women-heading h2{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(40px,7vw,68px);
-  font-weight:500;
-  margin:0;
-}
-
-.women-heading span{
-  color:#c6a477;
-  font-size:10px;
-  letter-spacing:3px;
-}
-
-.women-filters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin-bottom:28px;
-}
-
-.women-filters button{
-  background:transparent;
-  color:#ead9c5;
-  border:1px solid #826044;
-  padding:10px 16px;
-  font-size:10px;
-  letter-spacing:1px;
-  cursor:pointer;
-}
-
-.women-filters button.active,
-.women-filters button:hover{
-  background:#c49a68;
-  color:#1b100a;
-}
-
-.women-products{
-  display:grid;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-
-.women-products > *{
-  min-width:0;
-  max-width:100%;
-}
-
-/* EDITORIAL */
-
-.women-editorial{
-  min-height:380px;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  padding:35px;
-  margin-top:35px;
-  overflow:hidden;
-  background:
-    linear-gradient(90deg,transparent,rgba(12,8,6,.9)),
-    url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1500&q=85") center/cover;
-}
-
-.women-editorial-content{
-  text-align:right;
-  width:100%;
-  max-width:400px;
-  min-width:0;
-}
-
-.women-editorial h2{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(40px,7vw,75px);
-  font-weight:500;
-  line-height:.95;
-  margin:0 0 15px;
-}
-
-.women-editorial p{
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:#e0c6a7;
-}
-
-/* FOOTER */
-
-.women-page .site-footer{
-  background:#110b08;
-  border-top:1px solid #745238;
-  overflow:hidden;
-}
-
-.women-page .footer-inner{
-  min-width:0;
-}
-
-/* DRAWERS — KEEP EXISTING FUNCTIONALITY */
-
-.women-page .drawer{
-  max-width:100%;
-}
-
-.women-page .drawer-overlay{
-  max-width:100%;
-}
-
-/* =====================================
-   TABLET
-===================================== */
-
-@media(max-width:760px){
-
-  html,
-  body.women-page{
-    width:100%;
-    max-width:100%;
-    overflow-x:clip;
-  }
-
-  body.women-page{
-    background-size:100% auto;
-    background-attachment:scroll;
-  }
-
-  /* Mobile header width correction */
-
-  .women-page .header-inner{
-    width:100%;
-    max-width:100%;
-    min-width:0;
-    display:grid;
-    grid-template-columns:auto minmax(0,1fr) auto;
-    align-items:center;
-    gap:7px;
-    padding:12px 10px;
-  }
-
-  .women-page .menu-btn{
-    min-width:0;
-    padding:8px 9px;
-    margin:0;
-    flex-shrink:0;
-  }
-
-  .women-page .site-logo,
-  .women-page .logo{
-    justify-self:center;
-    min-width:0;
-    font-size:clamp(19px,5.8vw,29px);
-    letter-spacing:clamp(2px,.7vw,4px);
-    white-space:nowrap;
-    text-align:center;
-  }
-
-  .women-page .desktop-nav{
-    display:none!important;
-  }
-
-  .women-page .header-actions{
-    min-width:0;
-    display:flex;
-    justify-content:flex-end;
-    gap:4px;
-    flex-shrink:0;
-  }
-
-  .women-page .header-actions button{
-    min-width:0;
-    padding:7px 8px;
-    margin:0;
-    white-space:nowrap;
-    font-size:13px;
-  }
-
-  /* Hero */
-
-  .women-hero{
-    width:100%;
-    max-width:100%;
-    min-height:65vh;
-    padding:40px 6%;
-    background-position:center center;
-    background-size:cover;
-  }
-
-  .women-hero-content{
-    max-width:100%;
-    min-width:0;
-  }
-
-  .women-hero h1{
-    font-size:clamp(54px,14vw,100px);
-    overflow-wrap:normal;
-  }
-
-  .women-eyebrow{
-    letter-spacing:3px;
-  }
-
-  .women-hero p{
-    letter-spacing:2.5px;
-  }
-
-  /* Shop section */
-
-  .women-section{
-    width:100%;
-    max-width:100%;
-    padding:35px 4%;
-  }
-
-  .women-panel{
-    width:100%;
-    max-width:100%;
-    min-width:0;
-    padding:22px 14px;
-  }
-
-  .women-heading{
-    width:100%;
-    gap:8px;
-  }
-
-  .women-heading h2{
-    font-size:clamp(38px,9vw,58px);
-  }
-
-  .women-heading span{
-    font-size:9px;
-    letter-spacing:2px;
-  }
-
-  .women-filters{
-    width:100%;
-    max-width:100%;
-  }
-
-  .women-filters button{
-    padding:9px 11px;
-  }
-
-  .women-products{
-    width:100%;
-    max-width:100%;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-
-  /* Editorial */
-
-  .women-editorial{
-    width:100%;
-    max-width:100%;
-    min-height:320px;
-    padding:20px;
-    background-position:center;
-    background-size:cover;
-  }
-
-  .women-editorial-content{
-    max-width:100%;
-  }
-
-  /* Footer */
-
-  .women-page .footer-inner{
-    width:100%;
-    max-width:100%;
-    padding-left:16px;
-    padding-right:16px;
-  }
-}
-
-/* =====================================
-   SMALL PHONES
-===================================== */
-
-@media(max-width:380px){
-
-  .women-page .header-inner{
-    gap:5px;
-    padding-left:7px;
-    padding-right:7px;
-  }
-
-  .women-page .site-logo,
-  .women-page .logo{
-    font-size:19px;
-    letter-spacing:2px;
-  }
-
-  .women-page .header-actions{
-    gap:3px;
-  }
-
-  .women-page .header-actions button{
-    padding:6px;
-    font-size:12px;
-  }
-
-  .women-hero{
-    padding-left:18px;
-    padding-right:18px;
-  }
-
-  .women-hero h1{
-    font-size:clamp(52px,14vw,70px);
-  }
-
-  .women-section{
-    padding-left:12px;
-    padding-right:12px;
-  }
-
-  .women-panel{
-    padding:20px 12px;
-  }
-
-  .women-products{
-    gap:10px;
-  }
-}
-
-/* Desktop background behaviour */
-
-@media(min-width:761px){
-  .women-page .mobile-nav[hidden]{
-    display:none!important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21150f">
+  <meta name="description" content="Discover contemporary womenswear at AURENAR.">
+  <title>Women — AURENAR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    /* =====================================
+       AURENAR WOMEN — PAGE DESIGN
+    ===================================== */
+
+    body.women-page {
+      color: #fff;
+      font-family: Inter, sans-serif;
+      background-color: #24160f;
+      background-image: url("/leopard-background.webp");
+      background-size: 100% auto;
+      background-position: center top;
+      background-repeat: repeat-y;
+      background-attachment: fixed;
+      overflow-x: clip;
+    }
+
+    .women-page .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,10,8,.96);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .women-page .header-inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .women-page .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 4px;
+    }
+
+    .women-page .desktop-nav a.active {
+      color: #d8b58c;
+    }
+
+    .women-page .mobile-nav {
+      background: #17100d;
+    }
+
+    /* HERO */
+
+    .women-hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 65px 7%;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(0deg,rgba(10,7,5,.88),transparent 75%),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .women-hero-content {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .women-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #e0bd91;
+      margin-bottom: 15px;
+    }
+
+    .women-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(65px,12vw,135px);
+      line-height: .85;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .women-hero p {
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 22px;
+      text-transform: uppercase;
+    }
+
+    /* PRODUCT SECTION */
+
+    .women-section {
+      padding: 65px 5%;
+    }
+
+    .women-panel {
+      background: rgba(20,12,8,.94);
+      border: 1px solid rgba(215,174,124,.4);
+      padding: clamp(20px,4vw,45px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .women-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .women-heading h2 {
+      font-family: "Cormorant Garamond",serif;
+      font-size: clamp(40px,7vw,68px);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .women-heading span {
+      color: #c6a477;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .women-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    .women-filters button {
+      background: transparent;
+      color: #ead9c5;
+      border: 1px solid #826044;
+      padding: 10px 16px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .women-filters button.active,
+    .women-filters button:hover {
+      background: #c49a68;
+      color: #1b100a;
+    }
+
+    .women-products {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .women-products > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* EDITORIAL */
+
+    .women-editorial {
+      min-height: 380px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 35px;
+      margin-top: 35px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg,transparent,rgba(12,8,6,.9)),
+        url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1500&q=85") center/cover;
+    }
+
+    .women-editorial-content {
+      text-align: right;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .women-editorial h2 {
+      font-family: "Cormorant Garamond",serif;
+      font-size: clamp(40px,7vw,75px);
+      font-weight: 500;
+      line-height: .95;
+      margin: 0 0 15px;
+    }
+
+    .women-editorial p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e0c6a7;
+    }
+
+    /* WOMEN FOOTER */
+
+    .women-page .site-footer {
+      background: #110b08;
+      border-top: 1px solid #745238;
+    }
+
+    .women-page .footer-links a:hover {
+      color: #d8b58c;
+    }
+
+    /* DRAWERS */
+
+    .women-page .drawer {
+      max-width: 100%;
+    }
+
+    /* =====================================
+       TABLET AND MOBILE
+    ===================================== */
+
+    @media(max-width:760px) {
+      body.women-page {
+        background-size: 100% auto;
+        background-attachment: scroll;
+      }
+
+      .women-page .header-inner {
+        padding: 10px;
+        gap: 7px;
+      }
+
+      .women-page .brand {
+        font-size: clamp(19px,5.8vw,29px);
+        letter-spacing: clamp(2px,.7vw,4px);
+      }
+
+      .women-hero {
+        min-height: 65vh;
+        padding: 40px 6%;
+        background-position: center;
+      }
+
+      .women-hero h1 {
+        font-size: clamp(54px,14vw,100px);
+      }
+
+      .women-eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .women-hero p {
+        letter-spacing: 2.5px;
+      }
+
+      .women-section {
+        padding: 35px 4%;
+      }
+
+      .women-panel {
+        padding: 22px 14px;
+      }
+
+      .women-heading {
+        gap: 8px;
+      }
+
+      .women-heading h2 {
+        font-size: clamp(38px,9vw,58px);
+      }
+
+      .women-heading span {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .women-filters button {
+        padding: 9px 11px;
+      }
+
+      .women-products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+      }
+
+      .women-editorial {
+        min-height: 320px;
+        padding: 20px;
+        background-position: center;
+      }
+
+      .women-editorial-content {
+        max-width: 100%;
+      }
+    }
+
+    @media(max-width:380px) {
+      .women-page .header-inner {
+        gap: 5px;
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+
+      .women-page .brand {
+        font-size: 19px;
+        letter-spacing: 2px;
+      }
+
+      .women-hero {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .women-hero h1 {
+        font-size: clamp(52px,14vw,70px);
+      }
+
+      .women-section {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .women-panel {
+        padding: 20px 12px;
+      }
+
+      .women-products {
+        gap: 10px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .women-page *,
+      .women-page *::before,
+      .women-page *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
-<body class="women-page">
+<body class="women-page" data-category="women">
 
-<header class="site-header">
-  <div class="header-inner">
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  <!-- HEADER -->
 
-    <a href="/" class="site-logo logo">AURENAR</a>
+  <header class="site-header">
+    <div class="header-inner">
 
-    <nav class="desktop-nav">
-      <a href="/men.html">MEN</a>
-      <a href="/women.html" class="active">WOMEN</a>
+      <button
+        class="menu-toggle"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >☰</button>
+
+      <a href="/" class="brand">AURENAR</a>
+
+      <nav class="desktop-nav">
+        <a href="/">HOME</a>
+        <a href="/men.html">MEN</a>
+        <a href="/women.html" class="active">WOMEN</a>
+        <a href="/#discover">DISCOVER</a>
+      </nav>
+
+      <div class="header-actions">
+
+        <button
+          class="icon-button"
+          id="searchBtn"
+          type="button"
+          aria-label="Search"
+        >⌕</button>
+
+        <button
+          class="icon-button"
+          id="wishlistBtn"
+          type="button"
+          aria-label="Wishlist"
+        >♡</button>
+
+        <button
+          class="icon-button"
+          id="bagBtn"
+          type="button"
+          aria-label="Shopping bag"
+        >
+          ♧
+          <span id="bagCount">0</span>
+        </button>
+
+        <button
+          class="icon-button"
+          id="accountBtn"
+          type="button"
+          aria-label="My account"
+        >♙</button>
+
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden>
+      <a href="/">HOME</a>
+      <a href="/men.html">MEN'S COLLECTION</a>
+      <a href="/women.html">WOMEN'S COLLECTION</a>
+      <a href="/#discover">DISCOVER ALL PIECES</a>
+      <a href="#products">NEW ARRIVALS</a>
     </nav>
+  </header>
 
-    <div class="header-actions">
-      <button id="searchBtn" type="button" aria-label="Search">⌕</button>
-      <button id="wishlistBtn" type="button" aria-label="Wishlist">♡</button>
-      <button id="bagBtn" type="button">BAG <span id="bagCount">0</span></button>
-    </div>
-  </div>
 
-  <nav class="mobile-nav" id="mobileNav" hidden>
-    <a href="/">HOME</a>
-    <a href="/men.html">MEN</a>
-    <a href="/women.html">WOMEN</a>
-    <a href="/search.html">SEARCH</a>
-  </nav>
-</header>
+  <!-- MAIN CONTENT -->
 
-<main class="women-main">
+  <main class="women-main">
 
-  <section class="women-hero">
-    <div class="women-hero-content">
-      <div class="women-eyebrow">AURENAR WOMENSWEAR</div>
-      <h1>WOMEN</h1>
-      <p>Clothing · New Arrivals</p>
-    </div>
-  </section>
+    <section class="women-hero">
+      <div class="women-hero-content">
+        <div class="women-eyebrow">AURENAR WOMENSWEAR</div>
+        <h1>WOMEN</h1>
+        <p>Clothing · New Arrivals</p>
+      </div>
+    </section>
 
-  <section class="women-section">
 
-    <div class="women-panel">
+    <!-- WOMEN PRODUCTS -->
 
-      <div class="women-heading">
-        <h2>Shop Women</h2>
-        <span>WOMENSWEAR</span>
+    <section class="women-section" id="products">
+
+      <div class="women-panel">
+
+        <div class="women-heading">
+          <h2>Shop Women</h2>
+          <span>WOMENSWEAR</span>
+        </div>
+
+        <div class="women-filters">
+          <button
+            class="filter-button active"
+            data-filter="women"
+            type="button"
+          >ALL</button>
+        </div>
+
+        <div id="productStatus" class="product-status">
+          Loading products...
+        </div>
+
+        <div
+          class="women-products product-grid"
+          id="products"
+        ></div>
+
       </div>
 
-      <div class="women-filters">
-        <button class="filter-button active" data-filter="women" type="button">ALL</button>
+
+      <!-- EDITORIAL -->
+
+      <div class="women-editorial">
+        <div class="women-editorial-content">
+          <h2>Women's Clothing</h2>
+          <p>Explore AURENAR womenswear</p>
+        </div>
       </div>
 
-      <div id="productStatus" class="product-status">Loading products...</div>
+    </section>
 
-      <div id="products" class="women-products product-grid"></div>
+  </main>
 
-    </div>
 
-    <div class="women-editorial">
-      <div class="women-editorial-content">
-        <h2>Women's Clothing</h2>
-        <p>Explore AURENAR womenswear</p>
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="/" class="brand">AURENAR</a>
+        <p>Contemporary clothing.</p>
       </div>
+
+      <div class="footer-links">
+        <h4>COLLECTIONS</h4>
+        <a href="/men.html">Men</a>
+        <a href="/women.html">Women</a>
+        <a href="/#discover">Discover</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>INFORMATION</h4>
+        <a href="/info.html#shipping">Shipping</a>
+        <a href="/info.html#returns">Returns</a>
+        <a href="/info.html#contact">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>CONTACT</h4>
+        <a href="mailto:aurenar.co@gmail.com">Email AURENAR</a>
+      </div>
+
     </div>
 
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-
-    <div class="footer-brand">
-      <a href="/" class="site-logo">AURENAR</a>
-      <p>Contemporary clothing.</p>
+    <div class="footer-bottom">
+      <p>© 2026 AURENAR. ALL RIGHTS RESERVED.</p>
+      <p>WOMENSWEAR</p>
     </div>
 
-    <div class="footer-links">
-      <a href="/men.html">MEN</a>
-      <a href="/women.html">WOMEN</a>
-      <a href="/info.html#shipping">SHIPPING</a>
-      <a href="/info.html#returns">RETURNS</a>
-      <a href="/info.html#contact">CONTACT</a>
+  </footer>
+
+
+  <!-- SHARED OVERLAY -->
+
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- SEARCH DRAWER -->
+
+  <aside class="drawer" id="searchDrawer" aria-hidden="true">
+
+    <div class="drawer-head">
+      <h2>Search</h2>
+      <button class="close-btn" type="button" data-close-drawer aria-label="Close">×</button>
     </div>
 
-    <p class="footer-copyright">© 2026 AURENAR. ALL RIGHTS RESERVED.</p>
+    <div class="drawer-body">
 
-  </div>
-</footer>
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search clothing..."
+          autocomplete="off"
+        >
+      </div>
 
-<div class="drawer" id="searchDrawer" aria-hidden="true">
-  <button type="button" data-close-drawer>×</button>
-  <h2>Search</h2>
-  <input id="searchInput" type="search" placeholder="Search clothing...">
-  <div id="searchResults"></div>
-</div>
+      <div id="searchResults"></div>
 
-<div class="drawer" id="bagDrawer" aria-hidden="true">
-  <button type="button" data-close-drawer>×</button>
-  <h2>Your Bag</h2>
-  <div id="bagBody"></div>
-  <div id="bagFoot"></div>
-</div>
+    </div>
 
-<div class="drawer" id="accountDrawer" aria-hidden="true">
-  <button type="button" data-close-drawer>×</button>
-  <h2>Account</h2>
-  <div id="accountBody">
-    <p>Account access will be available soon.</p>
-  </div>
-</div>
+  </aside>
 
-<div class="drawer" id="checkoutDrawer" aria-hidden="true">
-  <button type="button" data-close-drawer>×</button>
-  <h2>Checkout</h2>
-  <form id="checkoutForm">
-    <p>Checkout and payment setup is not yet active.</p>
-  </form>
-</div>
 
-<div class="drawer-overlay" id="overlay"></div>
-<div class="toast" id="toast"></div>
+  <!-- BAG DRAWER -->
 
-<script type="module" src="/store.js"></script>
+  <aside class="drawer" id="bagDrawer" aria-hidden="true">
 
-<script>
-window.addEventListener("load",function(){
-  const filter=document.querySelector('[data-filter="women"]');
-  if(filter) filter.click();
-});
-</script>
+    <div class="drawer-head">
+      <h2>Your Bag</h2>
+      <button class="close-btn" type="button" data-close-drawer aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body" id="bagBody"></div>
+
+    <div class="drawer-foot" id="bagFoot"></div>
+
+  </aside>
+
+
+  <!-- WISHLIST DRAWER -->
+
+  <aside class="drawer" id="wishlistDrawer" aria-hidden="true">
+
+    <div class="drawer-head">
+      <h2>Your Wishlist</h2>
+      <button class="close-btn" type="button" data-close-drawer aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body" id="wishlistBody"></div>
+
+  </aside>
+
+
+  <!-- ACCOUNT DRAWER -->
+
+  <aside class="drawer" id="accountDrawer" aria-hidden="true">
+
+    <div class="drawer-head">
+      <h2>My Account</h2>
+      <button class="close-btn" type="button" data-close-drawer aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body" id="accountBody"></div>
+
+  </aside>
+
+
+  <!-- CHECKOUT DRAWER -->
+
+  <aside class="drawer drawer--checkout" id="checkoutDrawer" aria-hidden="true">
+
+    <div class="drawer-head">
+      <h2>Checkout</h2>
+      <button class="close-btn" type="button" data-close-drawer aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+
+      <div id="checkoutSummary"></div>
+
+      <div id="checkoutForm">
+        <p>Payment integration is not active yet.</p>
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- TOAST -->
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- STORE SCRIPT -->
+
+  <script type="module" src="/store.js"></script>
 
 </body>
 </html>
