@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#efe6d5">
+<meta name="theme-color" content="#f8f4ee">
 <title>AURENAR — Contemporary Clothing</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/theme.css">
 </head>
@@ -35,7 +35,7 @@
 <section class="tracking-section" id="tracking">
 <h2>Where is your order?</h2>
 <form class="tracking-form" id="trackingForm"><input id="trackingOrderId" placeholder="Order ID" required autocomplete="off"><button type="submit">Track order</button></form>
-<div class="track"><div class="road"><svg class="rabbit" id="rabbit" viewBox="0 0 64 56" aria-hidden="true"><g fill="#fff"><ellipse cx="27" cy="39" rx="19" ry="13"/><circle cx="46" cy="28" r="10"/><ellipse cx="41" cy="11" rx="4" ry="12" transform="rotate(-20 41 11)"/><ellipse cx="50" cy="11" rx="4" ry="12"/><ellipse cx="20" cy="51" rx="11" ry="4"/><ellipse cx="43" cy="51" rx="7" ry="3"/></g><circle cx="8" cy="36" r="5" fill="#fff"/><circle cx="50" cy="26" r="2.4" fill="#ff0000"/></svg></div><div class="steps"><span>Ordered</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div></div>
+<div class="track"><div class="road"><svg class="rabbit" id="rabbit" viewBox="0 0 64 56" aria-hidden="true"><g fill="#fff"><ellipse cx="27" cy="39" rx="19" ry="13"/><circle cx="46" cy="28" r="10"/><ellipse cx="41" cy="11" rx="4" ry="12" transform="rotate(-20 41 11)"/><ellipse cx="50" cy="11" rx="4" ry="12"/><ellipse cx="20" cy="51" rx="11" ry="4"/><ellipse cx="43" cy="51" rx="7" ry="3"/></g><circle cx="8" cy="36" r="5" fill="#fff"/><circle cx="50" cy="26" r="2" fill="#6e0b1a"/></svg></div><div class="steps"><span>Ordered</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div></div>
 <p id="trackingMessage" aria-live="polite"></p>
 </section>
 </main>
@@ -49,10 +49,14 @@
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module" src="/store.js"></script>
 <script>
-const rabbit=document.getElementById("rabbit"),msg=document.getElementById("trackingMessage");
+let rabbit=document.getElementById("rabbit"),msg=document.getElementById("trackingMessage");
+// Uses the real hare photo once /aurenar-hare.webp is uploaded.
+const photo=new Image();
+photo.onload=()=>{photo.id="rabbit";photo.alt="";photo.setAttribute("class",rabbit.getAttribute("class"));photo.style.left=rabbit.style.left;rabbit.replaceWith(photo);rabbit=photo;};
+photo.src="/aurenar-hare.webp";
 // stage 0-3. Call this with the real order status once orders are connected.
 function setOrderStage(n){
-  rabbit.style.left="calc("+(n/3*100)+"% - "+(n*52/3)+"px)";
+  rabbit.style.left="calc("+(n/3*100)+"% - "+(n*64/3)+"px)";
   document.querySelectorAll(".steps span").forEach((s,i)=>s.classList.toggle("on",i<=n));
 }
 document.getElementById("trackingForm").addEventListener("submit",e=>{
