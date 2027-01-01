@@ -1,701 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="/theme.css">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta name="description" content="Explore AURENAR Men's Collection — experimental streetwear, dark silhouettes and contemporary essentials.">
-  <title>Men's Collection — AURENAR</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/styles.css">
-
-  <style>
-    /* =====================================
-       MEN PAGE — CAMPAIGN DESIGN
-    ===================================== */
-
-    .men-page {
-      background: #080808;
-      color: #f3f0ed;
-      font-family: Inter, sans-serif;
-    }
-
-    .men-page .announcement-bar {
-      background: #a30d18;
-    }
-
-    .men-page .brand {
-      font-family: "Cormorant Garamond", Georgia, serif;
-    }
-
-    .men-page .desktop-nav a.active {
-      color: #fff;
-    }
-
-    /* HERO */
-
-    .men-hero {
-      position: relative;
-      min-height: min(760px, 82vh);
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      isolation: isolate;
-      background: #171619;
-    }
-
-    .men-hero::before {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background-image:
-        linear-gradient(90deg, rgba(5,5,6,.78), rgba(5,5,6,.16) 75%),
-        linear-gradient(0deg, rgba(5,5,6,.76), transparent 70%),
-        url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=85");
-      background-size: cover;
-      background-position: center 35%;
-      content: "";
-      transform: scale(1.01);
-    }
-
-    .men-hero-content {
-      width: min(760px, 90%);
-      padding: 100px 7% 85px;
-    }
-
-    .men-hero .eyebrow {
-      color: #d0c5c5;
-      letter-spacing: 3px;
-    }
-
-    .men-hero h1 {
-      max-width: 760px;
-      margin: 0;
-      color: #f3f0ed;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(76px, 12vw, 155px);
-      font-weight: 400;
-      line-height: .78;
-      letter-spacing: -3px;
-      text-transform: uppercase;
-    }
-
-    .men-hero h1 span {
-      display: block;
-      margin-top: 12px;
-      color: #a9a4a3;
-      font-size: .48em;
-      letter-spacing: 8px;
-    }
-
-    .men-hero-copy {
-      max-width: 390px;
-      margin: 30px 0 26px;
-      color: #c9c3c2;
-      font-size: 11px;
-      line-height: 2;
-      letter-spacing: .3px;
-    }
-
-    .men-hero-meta {
-      position: absolute;
-      right: 28px;
-      bottom: 25px;
-      color: rgba(255,255,255,.7);
-      font-size: 8px;
-      letter-spacing: 2px;
-    }
-
-    /* INTRO */
-
-    .men-intro {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: end;
-      padding: 75px 7% 65px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .men-intro h2 {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(43px, 6vw, 76px);
-      font-weight: 400;
-      line-height: .98;
-    }
-
-    .men-intro p {
-      max-width: 430px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 2;
-    }
-
-    /* EDITORIAL */
-
-    .men-editorial {
-      position: relative;
-      min-height: 450px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      isolation: isolate;
-      background: #171619;
-    }
-
-    .men-editorial::before {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background-image:
-        linear-gradient(90deg, rgba(5,5,6,.82), rgba(5,5,6,.25)),
-        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85");
-      background-position: center 35%;
-      background-size: cover;
-      content: "";
-    }
-
-    .men-editorial-copy {
-      max-width: 620px;
-      padding: 65px 8%;
-    }
-
-    .men-editorial-copy h2 {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(55px, 8vw, 94px);
-      font-weight: 400;
-      line-height: .9;
-      text-transform: uppercase;
-    }
-
-    .men-editorial-copy p {
-      max-width: 340px;
-      margin: 22px 0 26px;
-      color: #c6c0c0;
-      font-size: 11px;
-      line-height: 1.9;
-    }
-
-    /* PRODUCTS */
-
-    .men-products {
-      padding: 75px 6% 90px;
-    }
-
-    .men-products .section-heading {
-      margin-bottom: 25px;
-    }
-
-    .men-filter-note {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .men-products .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
-
-    .men-products .filter-button {
-      padding: 10px 17px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: transparent;
-      color: #ddd;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-    }
-
-    .men-products .filter-button.active,
-    .men-products .filter-button:hover {
-      background: white;
-      color: black;
-    }
-
-    .men-bottom-note {
-      padding: 65px 20px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .men-bottom-note h2 {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(38px, 6vw, 65px);
-      font-weight: 400;
-    }
-
-    .men-bottom-note p {
-      max-width: 450px;
-      margin: 15px auto 24px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.9;
-    }
-
-    /* ACCESSIBILITY */
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 720px) {
-      .men-hero {
-        min-height: min(720px, 88svh);
-      }
-
-      .men-hero::before {
-        background-position: 56% center;
-      }
-
-      .men-hero-content {
-        width: 100%;
-        padding: 60px 22px 70px;
-      }
-
-      .men-hero h1 {
-        font-size: clamp(70px, 17vw, 110px);
-        letter-spacing: -2px;
-      }
-
-      .men-hero h1 span {
-        margin-top: 13px;
-        font-size: .4em;
-        letter-spacing: 5px;
-      }
-
-      .men-hero-copy {
-        max-width: 300px;
-        margin: 23px 0;
-      }
-
-      .men-hero-meta {
-        right: 14px;
-        bottom: 14px;
-        font-size: 7px;
-      }
-
-      .men-intro {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 55px 22px;
-      }
-
-      .men-intro h2 {
-        font-size: 54px;
-      }
-
-      .men-editorial {
-        min-height: 400px;
-      }
-
-      .men-editorial::before {
-        background-position: 58% center;
-      }
-
-      .men-editorial-copy {
-        padding: 55px 23px;
-      }
-
-      .men-editorial-copy h2 {
-        font-size: 65px;
-      }
-
-      .men-products {
-        padding: 55px 15px 65px;
-      }
-
-      .men-products .section-heading {
-        display: block;
-      }
-    }
-  </style>
+<link rel="stylesheet" href="/theme.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Explore AURENAR Men's Collection — experimental streetwear, dark silhouettes and contemporary essentials.">
+<title>Men's Collection — AURENAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.men-page{background:#080808;color:#f3f0ed;font-family:Inter,sans-serif}.men-page .announcement-bar{background:#a30d18}.men-page .brand{font-family:"Cormorant Garamond",Georgia,serif}.men-page .desktop-nav a.active{color:#fff}
+.men-hero{position:relative;min-height:min(760px,82vh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#171619}
+.men-hero::before{position:absolute;z-index:-2;inset:0;background-image:linear-gradient(90deg,rgba(5,5,6,.78),rgba(5,5,6,.16) 75%),linear-gradient(0deg,rgba(5,5,6,.76),transparent 70%),url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=85");background-size:cover;background-position:center 35%;content:"";transform:scale(1.01)}
+.men-hero-content{width:min(760px,90%);padding:100px 7% 85px}.men-hero .eyebrow{color:#d0c5c5;letter-spacing:3px}
+.men-hero h1{max-width:760px;margin:0;color:#f3f0ed;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(76px,12vw,155px);font-weight:400;line-height:.78;letter-spacing:-3px;text-transform:uppercase}
+.men-hero h1 span{display:block;margin-top:12px;color:#a9a4a3;font-size:.48em;letter-spacing:8px}
+.men-hero-copy{max-width:390px;margin:30px 0 26px;color:#c9c3c2;font-size:11px;line-height:2;letter-spacing:.3px}
+.men-hero-meta{position:absolute;right:28px;bottom:25px;color:rgba(255,255,255,.7);font-size:8px;letter-spacing:2px}
+.men-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;padding:75px 7% 65px;border-bottom:1px solid var(--border)}
+.men-intro h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(43px,6vw,76px);font-weight:400;line-height:.98}.men-intro p{max-width:430px;margin:0;color:var(--muted);font-size:11px;line-height:2}
+.men-editorial{position:relative;min-height:450px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:#171619}
+.men-editorial::before{position:absolute;z-index:-2;inset:0;background-image:linear-gradient(90deg,rgba(5,5,6,.82),rgba(5,5,6,.25)),url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85");background-position:center 35%;background-size:cover;content:""}
+.men-editorial-copy{max-width:620px;padding:65px 8%}.men-editorial-copy h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(55px,8vw,94px);font-weight:400;line-height:.9;text-transform:uppercase}
+.men-editorial-copy p{max-width:340px;margin:22px 0 26px;color:#c6c0c0;font-size:11px;line-height:1.9}
+.men-products{padding:75px 6% 90px}.men-products .section-heading{margin-bottom:25px}.men-filter-note{color:var(--muted);font-size:10px;letter-spacing:1px}
+.men-products .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.men-products .filter-button{padding:10px 17px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#ddd;font-size:9px;letter-spacing:1.5px;cursor:pointer}
+.men-products .filter-button.active,.men-products .filter-button:hover{background:white;color:black}
+.men-bottom-note{padding:65px 20px;border-top:1px solid var(--border);text-align:center}.men-bottom-note h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,6vw,65px);font-weight:400}
+.men-bottom-note p{max-width:450px;margin:15px auto 24px;color:var(--muted);font-size:11px;line-height:1.9}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){.men-hero{min-height:min(720px,88svh)}.men-hero::before{background-position:56% center}.men-hero-content{width:100%;padding:60px 22px 70px}.men-hero h1{font-size:clamp(70px,17vw,110px);letter-spacing:-2px}.men-hero h1 span{margin-top:13px;font-size:.4em;letter-spacing:5px}.men-hero-copy{max-width:300px;margin:23px 0}.men-hero-meta{right:14px;bottom:14px;font-size:7px}.men-intro{grid-template-columns:1fr;gap:18px;padding:55px 22px}.men-intro h2{font-size:54px}.men-editorial{min-height:400px}.men-editorial::before{background-position:58% center}.men-editorial-copy{padding:55px 23px}.men-editorial-copy h2{font-size:65px}.men-products{padding:55px 15px 65px}.men-products .section-heading{display:block}}
+</style>
 </head>
-
 <body class="men-page" data-category="men">
-
-  <!-- ANNOUNCEMENT -->
-
-  <div class="announcement-bar">
-    A DIFFERENT FORM OF EXPRESSION — AURENAR
-  </div>
-
-
-  <!-- SHARED HEADER -->
-
-  <header class="site-header">
-    <div class="header-inner">
-
-      <button
-        class="menu-toggle"
-        id="menuBtn"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobileNav"
-      >☰</button>
-
-      <a class="brand" href="/" aria-label="AURENAR homepage">
-        AURENAR
-      </a>
-
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a class="active" href="/men.html">Men</a>
-        <a href="/women.html">Women</a>
-        <a href="/#discover">Discover</a>
-      </nav>
-
-      <div class="header-actions">
-
-        <button class="icon-button" id="searchBtn" type="button" aria-label="Search">
-          ⌕
-        </button>
-
-        <button class="icon-button" id="wishlistBtn" type="button" aria-label="Wishlist">
-          ♡
-        </button>
-
-        <button class="icon-button" id="bagBtn" type="button" aria-label="Shopping bag">
-          ♧
-          <span id="bagCount">0</span>
-        </button>
-
-        <button class="icon-button" id="accountBtn" type="button" aria-label="My account">
-          ♙
-        </button>
-
-      </div>
-    </div>
-
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="/">Home</a>
-      <a href="/men.html">Men's Collection</a>
-      <a href="/women.html">Women's Collection</a>
-      <a href="/#discover">Discover All Pieces</a>
-      <a href="#men-products">New Arrivals</a>
-    </nav>
-  </header>
-
-
-  <!-- MAIN -->
-
-  <main>
-
-    <!-- MAIN MEN'S CAMPAIGN -->
-
-    <section class="men-hero">
-
-      <div class="men-hero-content">
-
-        <p class="eyebrow">AURENAR / MEN'S COLLECTION</p>
-
-        <h1>
-          BEYOND
-          <span>ORDINARY</span>
-        </h1>
-
-        <p class="men-hero-copy">
-          Defined by attitude. Built around individuality.
-          A study of darker tones, unconventional silhouettes
-          and contemporary expression.
-        </p>
-
-        <a class="button button-dark" href="#men-products">
-          EXPLORE THE COLLECTION
-        </a>
-
-      </div>
-
-      <span class="men-hero-meta">
-        AURENAR — COLLECTION 001
-      </span>
-
-    </section>
-
-
-    <!-- COLLECTION INTRODUCTION -->
-
-    <section class="men-intro">
-
-      <div>
-        <p class="eyebrow">THE AURENAR POINT OF VIEW</p>
-        <h2>Not made to<br>blend in.</h2>
-      </div>
-
-      <p>
-        A contemporary wardrobe shaped by contrast.
-        Relaxed proportions, expressive textures and
-        considered details come together in pieces
-        that make their own statement.
-      </p>
-
-    </section>
-
-
-    <!-- EDITORIAL FEATURE -->
-
-    <section class="men-editorial">
-
-      <div class="men-editorial-copy">
-
-        <p class="eyebrow">01 / THE DARKER SIDE</p>
-
-        <h2>OWN YOUR<br>SHADOW.</h2>
-
-        <p>
-          An exploration of the unconventional.
-          Dark palettes, raw character and silhouettes
-          that refuse to follow the expected.
-        </p>
-
-        <a class="button button-light" href="#men-products">
-          DISCOVER THE EDIT
-        </a>
-
-      </div>
-
-    </section>
-
-
-    <!-- PRODUCT COLLECTION -->
-
-    <section class="men-products" id="men-products">
-
-      <div class="section-heading">
-
-        <div>
-          <p class="eyebrow">AURENAR / MEN</p>
-          <h2 class="section-title">The Collection</h2>
-        </div>
-
-        <p class="men-filter-note">
-          CONTEMPORARY STREETWEAR
-        </p>
-
-      </div>
-
-      <div class="filter-row" aria-label="Men's collection filter">
-        <button
-          class="filter-button active"
-          type="button"
-          data-filter="men"
-          aria-pressed="true"
-        >
-          ALL MEN
-        </button>
-      </div>
-
-      <p id="productStatus" class="empty-state" aria-live="polite">
-        Discovering the collection...
-      </p>
-
-      <div class="product-grid" id="products" aria-live="polite"></div>
-
-    </section>
-
-
-    <!-- BRAND STATEMENT -->
-
-    <section class="men-bottom-note">
-
-      <p class="eyebrow">AURENAR</p>
-
-      <h2>Wear what defines you.</h2>
-
-      <p>
-        More than a wardrobe. An individual point of view.
-        Explore pieces designed to exist beyond the ordinary.
-      </p>
-
-      <a class="button button-light" href="/women.html">
-        EXPLORE WOMENSWEAR
-      </a>
-
-    </section>
-
-  </main>
-
-
-  <!-- SHARED OVERLAY -->
-
-  <div class="overlay" id="overlay"></div>
-
-
-  <!-- SEARCH DRAWER -->
-
-  <aside class="drawer" id="searchDrawer" aria-label="Search panel" aria-hidden="true">
-
-    <div class="drawer-head">
-      <h2>Search</h2>
-      <button class="close-btn" type="button" data-close-drawer aria-label="Close search">
-        ×
-      </button>
-    </div>
-
-    <div class="drawer-body">
-
-      <div class="search-wrap">
-        <label class="visually-hidden" for="searchInput">Search products</label>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Search the collection..."
-          autocomplete="off"
-        >
-      </div>
-
-      <div id="searchResults"></div>
-
-    </div>
-
-  </aside>
-
-
-  <!-- BAG DRAWER -->
-
-  <aside class="drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true">
-
-    <div class="drawer-head">
-      <h2>Your Bag</h2>
-      <button class="close-btn" type="button" data-close-drawer aria-label="Close bag">
-        ×
-      </button>
-    </div>
-
-    <div class="drawer-body" id="bagBody"></div>
-
-    <div class="drawer-foot" id="bagFoot"></div>
-
-  </aside>
-
-
-  <!-- WISHLIST DRAWER -->
-
-  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist" aria-hidden="true">
-
-    <div class="drawer-head">
-      <h2>Your Wishlist</h2>
-      <button class="close-btn" type="button" data-close-drawer aria-label="Close wishlist">
-        ×
-      </button>
-    </div>
-
-    <div class="drawer-body" id="wishlistBody"></div>
-
-  </aside>
-
-
-  <!-- ACCOUNT DRAWER -->
-
-  <aside class="drawer" id="accountDrawer" aria-label="Account" aria-hidden="true">
-
-    <div class="drawer-head">
-      <h2>My Account</h2>
-      <button class="close-btn" type="button" data-close-drawer aria-label="Close account">
-        ×
-      </button>
-    </div>
-
-    <div class="drawer-body" id="accountBody"></div>
-
-  </aside>
-
-
-  <!-- CHECKOUT DRAWER -->
-
-  <aside class="drawer drawer--checkout" id="checkoutDrawer" aria-label="Checkout" aria-hidden="true">
-
-    <div class="drawer-head">
-      <h2>Checkout</h2>
-      <button class="close-btn" type="button" data-close-drawer aria-label="Close checkout">
-        ×
-      </button>
-    </div>
-
-    <div class="drawer-body">
-
-      <div id="checkoutSummary"></div>
-
-      <div id="checkoutForm">
-        <p>Payment integration is not active yet.</p>
-      </div>
-
-    </div>
-
-  </aside>
-
-
-  <!-- TOAST -->
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-
-  <!-- FOOTER -->
-
-  <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-        <a class="brand" href="/">AURENAR</a>
-        <p>Contemporary expression. Individual identity.</p>
-      </div>
-
-      <div class="footer-links">
-        <h4>COLLECTIONS</h4>
-        <a href="/men.html">Men</a>
-        <a href="/women.html">Women</a>
-        <a href="/#discover">Discover</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>INFORMATION</h4>
-        <a href="/info.html#shipping">Shipping</a>
-        <a href="/info.html#returns">Returns</a>
-        <a href="/info.html#contact">Contact</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>CONTACT</h4>
-        <a href="mailto:aurenar.co@gmail.com">Email AURENAR</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 AURENAR. ALL RIGHTS RESERVED.</p>
-      <p>MEN'S COLLECTION</p>
-    </div>
-
-  </footer>
-
-
-  <!-- STORE SCRIPT -->
-
-  <script type="module" src="/store.js"></script>
-
+<div class="announcement-bar">A DIFFERENT FORM OF EXPRESSION — AURENAR</div>
+<header class="site-header">
+<div class="header-inner">
+<button class="menu-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+<a href="/" class="brand">AURENAR</a>
+<nav class="desktop-nav"><a href="/women.html">Women</a><a href="/men.html" class="active">Men</a><a href="#men-products">New in</a><a href="/#tracking">Track order</a></nav>
+<div class="header-actions">
+<button class="header-action" id="searchBtn" type="button">Search</button>
+<button class="header-action" id="accountBtn" type="button">Account</button>
+<button class="header-action" id="wishlistBtn" type="button">Wishlist</button>
+<button class="header-action" id="bagBtn" type="button">Bag <span id="bagCount">0</span></button>
+</div></div>
+<nav class="mobile-nav" id="mobileNav" hidden><a href="/women.html">Women</a><a href="/men.html" class="active">Men</a><a href="#men-products">New in</a><a href="/#tracking">Track order</a><a href="/info.html">Information</a><a href="#" data-open-wishlist>Wishlist</a><a href="#" data-open-account>Account</a></nav>
+</header>
+<main>
+<section class="men-hero">
+<div class="men-hero-content">
+<p class="eyebrow">AURENAR / MEN'S COLLECTION</p>
+<h1>BEYOND <span>ORDINARY</span></h1>
+<p class="men-hero-copy">Defined by attitude. Built around individuality. A study of darker tones, unconventional silhouettes and contemporary expression.</p>
+<a class="button button-dark" href="#men-products">EXPLORE THE COLLECTION</a>
+</div>
+<span class="men-hero-meta">AURENAR — COLLECTION 001</span>
+</section>
+<section class="men-intro">
+<div><p class="eyebrow">THE AURENAR POINT OF VIEW</p><h2>Not made to<br>blend in.</h2></div>
+<p>A contemporary wardrobe shaped by contrast. Relaxed proportions, expressive textures and considered details come together in pieces that make their own statement.</p>
+</section>
+<section class="men-editorial">
+<div class="men-editorial-copy">
+<p class="eyebrow">01 / THE DARKER SIDE</p>
+<h2>OWN YOUR<br>SHADOW.</h2>
+<p>An exploration of the unconventional. Dark palettes, raw character and silhouettes that refuse to follow the expected.</p>
+<a class="button button-light" href="#men-products">DISCOVER THE EDIT</a>
+</div>
+</section>
+<section class="men-products" id="men-products">
+<div class="section-heading">
+<div><p class="eyebrow">AURENAR / MEN</p><h2 class="section-title">The Collection</h2></div>
+<p class="men-filter-note">CONTEMPORARY STREETWEAR</p>
+</div>
+<div class="filter-row" aria-label="Men's collection filter"><button class="filter-button active" type="button" data-filter="men" aria-pressed="true">ALL MEN</button></div>
+<p id="productStatus" class="empty-state" aria-live="polite">Discovering the collection...</p>
+<div class="product-grid" id="products" aria-live="polite"></div>
+</section>
+<section class="men-bottom-note">
+<p class="eyebrow">AURENAR</p>
+<h2>Wear what defines you.</h2>
+<p>More than a wardrobe. An individual point of view. Explore pieces designed to exist beyond the ordinary.</p>
+<a class="button button-light" href="/women.html">EXPLORE WOMENSWEAR</a>
+</section>
+</main>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="searchDrawer" aria-label="Search panel" aria-hidden="true">
+<div class="drawer-head"><h2>Search</h2><button class="close-btn" type="button" data-close-drawer aria-label="Close search">×</button></div>
+<div class="drawer-body"><div class="search-wrap"><label class="visually-hidden" for="searchInput">Search products</label><input id="searchInput" type="search" placeholder="Search the collection..." autocomplete="off"></div><div id="searchResults"></div></div>
+</aside>
+<aside class="drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true">
+<div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" type="button" data-close-drawer aria-label="Close bag">×</button></div>
+<div class="drawer-body" id="bagBody"></div><div class="drawer-foot" id="bagFoot"></div>
+</aside>
+<aside class="drawer" id="wishlistDrawer" aria-label="Wishlist" aria-hidden="true">
+<div class="drawer-head"><h2>Your Wishlist</h2><button class="close-btn" type="button" data-close-drawer aria-label="Close wishlist">×</button></div>
+<div class="drawer-body" id="wishlistBody"></div>
+</aside>
+<aside class="drawer" id="accountDrawer" aria-label="Account" aria-hidden="true">
+<div class="drawer-head"><h2>My Account</h2><button class="close-btn" type="button" data-close-drawer aria-label="Close account">×</button></div>
+<div class="drawer-body" id="accountBody"></div>
+</aside>
+<aside class="drawer drawer--checkout" id="checkoutDrawer" aria-label="Checkout" aria-hidden="true">
+<div class="drawer-head"><h2>Checkout</h2><button class="close-btn" type="button" data-close-drawer aria-label="Close checkout">×</button></div>
+<div class="drawer-body"><div id="checkoutSummary"></div><div id="checkoutForm"><p>Payment integration is not active yet.</p></div></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+<div class="footer-main">
+<div class="footer-brand"><a class="brand" href="/">AURENAR</a><p>Contemporary expression. Individual identity.</p></div>
+<div class="footer-links"><h4>COLLECTIONS</h4><a href="/men.html">Men</a><a href="/women.html">Women</a><a href="/#discover">Discover</a></div>
+<div class="footer-links"><h4>INFORMATION</h4><a href="/info.html#shipping">Shipping</a><a href="/info.html#returns">Returns</a><a href="/info.html#contact">Contact</a></div>
+<div class="footer-links"><h4>CONTACT</h4><a href="mailto:aurenar.co@gmail.com">Email AURENAR</a></div>
+</div>
+<div class="footer-bottom"><p>© 2026 AURENAR. ALL RIGHTS RESERVED.</p><p>MEN'S COLLECTION</p></div>
+</footer>
+<script type="module" src="/store.js"></script>
 </body>
 </html>
