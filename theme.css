@@ -91,3 +91,7 @@ html body .site-header .header-action{background:none;border:0;font-size:10px;le
 .footer-links{display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
 @media(max-width:760px){html body .site-header .header-inner{padding:0 3%}html body .site-header .brand{font-size:19px;letter-spacing:3px}html body .site-header .header-action{font-size:8px;letter-spacing:0}html body .site-header .header-actions{gap:6px}#wishlistBtn,#accountBtn{display:none}}
 @media(prefers-reduced-motion:reduce){.rabbit,.rabbit.hop{animation:none;transition:none}}
+
+/* header logo: identical on Home, Men and Women */
+html body .site-header .header-inner a.brand{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:500!important;font-style:normal!important;font-synthesis:none;font-size:24px!important;letter-spacing:5px!important;text-transform:uppercase!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+@media(max-width:760px){html body .site-header .header-inner a.brand{font-size:19px!important;letter-spacing:3px!important}}
