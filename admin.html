@@ -1,16 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#f8f4ee">
   <meta name="robots" content="noindex, nofollow">
   <title>AURENAR — Admin Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/admin.css">
+  <style>
+    /* latest AURENAR ivory + wine colours */
+    :root{color-scheme:light;--bg:#f8f4ee;--panel:#fff;--panel2:#f0e9e0;--text:#241a17;--muted:#756c65;--line:#e4ddd4;--accent:#5e1a2b;--red:#5e1a2b}
+    .eyebrow,.form-message,.admin-form label,.status{color:var(--muted)}
+    .admin-form input:not([type="checkbox"]):not([type="file"]),.admin-form textarea,.admin-form select,#productFilter{background:#fff;color:var(--text);border:1px solid #cfc6bb}
+    .admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus{border-color:var(--accent)}
+    .checkbox-label input{accent-color:var(--accent)}
+    .primary-btn{background:#5e1a2b;border-color:#5e1a2b;color:#fff}
+    .primary-btn:hover{background:#471320}
+    .secondary-btn{border-color:#cfc6bb}
+    .secondary-btn:hover{border-color:var(--text)}
+    .status{border-color:#cfc6bb}
+    .status.archived{border-color:#5e1a2b;color:#5e1a2b}
+    .admin-product-image,.media-card img{background:#e9dfd3}
+    .admin-empty{border-color:#cfc6bb}
+    .admin-login{background:var(--bg)}
+  </style>
+  <script>
+    /* agar admin load na ho to error screen par dikhao */
+    function showStartError(text){
+      const app=document.getElementById("app");
+      if(!app||app.children.length)return;
+      const p=document.createElement("p");
+      p.style.cssText="padding:24px;word-break:break-word";
+      p.textContent="Admin load error: "+text;
+      app.append(p);
+    }
+    window.addEventListener("error",e=>showStartError(e.message||"File load nahi hui: "+(e.target.src||e.target.href||"unknown")),true);
+    window.addEventListener("unhandledrejection",e=>showStartError(String(e.reason)));
+  </script>
   <script type="module" src="/admin.js"></script>
 </head>
 <body>
